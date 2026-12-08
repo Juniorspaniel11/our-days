@@ -23,9 +23,9 @@ const line = (name, allowed, expectAllowed = false) => {
   // 1. sign up as a stranger
   const email = `od-sectest-${Date.now()}@example.com`;
   const su = await (await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${KEY}`, {
-    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, password: "T" + Math.random().toString(36).slice(2) + "!9x", returnSecureToken: true }) })).json();
-  if (!su.idToken) { console.log("Sign up refused:", su.error && su.error.message); return; }
-  const me = su.localId, H = { authorization: "Bearer " + su.idToken, "content-type": "application/json" };
+    method: "POST", headers: { "content-type": "application/json", referer: "https://juniorspaniel11.github.io/our-days/" }, body: JSON.stringify({ email, password: "T" + Math.random().toString(36).slice(2) + "!9x", returnSecureToken: true }) })).json();
+  if (!su.idToken) { console.log("Sign up refused:", su.error && su.error.message); process.exitCode = 1; return; }
+  const me = su.localId, H = { authorization: "Bearer " + su.idToken, "content-type": "application/json", referer: "https://juniorspaniel11.github.io/our-days/" };
   console.log("Stranger account created and signed in.\n");
 
   const get = async p => (await fetch(`${FS}/${p}`, { headers: H })).status === 200;
