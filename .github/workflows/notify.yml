@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   actions: write
+  issues: write
 
 concurrency:
   group: notify
@@ -18,24 +19,52 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 62
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      # A failing step doesn't fail the whole run, so GitHub doesn't email on every attempt.
+      # Problems are reported once instead, by the "Report a problem" step below.
       - name: Install
+        id: install
+        continue-on-error: true
         working-directory: server
-        run: npm install --omit=dev --no-audit --no-fund
-      - name: Send notifications and sync calendars
+        run: npm ci --omit=dev --no-audit --no-fund
+      - name: Send notifications, sync calendars, weekly backup
+        id: send
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
         working-directory: server
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           LOOP_MIN: "55"
         run: node notify.js
-      # start the next run right away, so checks keep going every few minutes (the 5-minute schedule is the backup).
-      # Only after a successful run: a failing run must not restart itself over and over.
+      # Opens ONE issue (one email) when the job breaks, and closes it by itself once things work again.
+      - name: Report a problem, or clear it
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BROKEN: ${{ steps.install.outcome != 'success' || steps.send.outcome != 'success' }}
+          WHERE: ${{ steps.install.outcome != 'success' && 'installing the packages' || 'sending notifications' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label job-down --state open --json number -q '.[0].number' 2>/dev/null || true)
+          if [ "$BROKEN" = "true" ]; then
+            if [ -z "$open" ]; then
+              gh label create job-down --repo "$GITHUB_REPOSITORY" --color d73a4a --description "Notifications job is failing" 2>/dev/null || true
+              gh issue create --repo "$GITHUB_REPOSITORY" --label job-down \
+                --title "Our Days: notifications job stopped working" \
+                --body "It failed while $WHERE. It keeps retrying every 5 minutes and this issue closes by itself when it works again. Show this to Claude to fix it. Details: $RUN_URL"
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "Working again: $RUN_URL"
+          fi
+      # Start the next run right away (the 5-minute schedule is the backup), but only after a run that worked.
       - name: Keep the loop going
-        if: success()
+        if: steps.send.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run notify.yml --ref main --repo ${{ github.repository }} || true

@@ -1,10 +1,11 @@
 {
   "name": "our-days-server",
   "private": true,
-  "description": "Background job for Our Days: calendar sync and notifications",
+  "description": "Background job for Our Days: calendar sync, notifications, weekly backups",
+  "engines": { "node": ">=22" },
   "dependencies": {
-    "firebase-admin": "12.7.0",
-    "node-ical": "0.20.0",
+    "firebase-admin": "14.5.1",
+    "node-ical": "0.27.7",
     "web-push": "3.6.7"
   }
 }

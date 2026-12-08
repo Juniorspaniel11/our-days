@@ -318,6 +318,73 @@ async function socialEvents(db, cid, members, people, now) {
 }
 
 /* ---------- main ---------- */
+/* ---------- weekly backups ----------
+   Every 7 days, copy every document of the space into backups/{cid}_{date}/docs.
+   Nothing in the app can read or change backups (no security rule allows it), only this job and restore.js.
+   The last 8 weekly copies are kept. Hourly safety snapshots (extra/hist-*) are left out: the backup already holds everything they hold. */
+const BACKUP_EVERY = 7 * 864e5, BACKUP_KEEP = 8;
+async function allDocs(ref, out) {
+  for (const col of await ref.listCollections()) {
+    for (const d of await col.listDocuments()) {
+      if (/\/extra\/hist-/.test(d.path)) continue;
+      const s = await d.get(); if (s.exists) out.push([d.path, s.data()]);
+      await allDocs(d, out);
+    }
+  }
+  return out;
+}
+async function backupCouple(db, cid, now) {
+  const metaRef = db.doc(`backups/${cid}`), meta = (await metaRef.get()).data() || {};
+  if (meta.lastAt && now - meta.lastAt < BACKUP_EVERY) return null;
+  const root = db.doc(`couples/${cid}`), top = await root.get();
+  const docs = await allDocs(root, top.exists ? [[root.path, top.data()]] : []);
+  const date = new Date(now).toISOString().slice(0, 10), id = `${cid}_${date}`, ref = db.doc(`backups/${id}`);
+  let bw = db.batch(), n = 0, bytes = 0;
+  for (const [path, data] of docs) {
+    bw.set(ref.collection("docs").doc(path.replace(/\//g, "|")), { path, data });
+    bytes += JSON.stringify(data).length;
+    if (++n % 400 === 0) { await bw.commit(); bw = db.batch(); }
+  }
+  await bw.commit();
+  await ref.set({ cid, at: now, date, docs: docs.length, bytes, complete: true });
+  const old = (await db.collection("backups").where("cid", "==", cid).get()).docs.filter(d => d.id !== cid).sort((a, b) => b.data().at - a.data().at).slice(BACKUP_KEEP);
+  for (const d of old) await db.recursiveDelete(d.ref);
+  await metaRef.set({ lastAt: now, lastId: id, lastDocs: docs.length });
+  console.log("backup saved", id, docs.length, "documents");
+  return { id, docs: docs.length };
+}
+
+/* ---------- health: one push to Joel if a pass fails (at most once a day), and a short "all good" every Sunday evening ---------- */
+const HEALTH = { fails: 0, lastErr: "" };
+function ownerOf(members, people) { return members.find(u => /^joel/i.test((people[u] || {}).name || "")) || members[0]; }
+async function pushTo(db, uid, n) {
+  const userRef = db.doc(`users/${uid}`), user = (await userRef.get()).data() || {};
+  const logRef = db.doc(`users/${uid}/private/notifyLog`), log = ((await logRef.get()).data() || {}).sent || {};
+  if (log[n.key]) return false;
+  for (const [id, sub] of Object.entries(user.push || {})) {
+    try { await webpush.sendNotification(sub, JSON.stringify({ title: n.title, body: n.body, tag: n.key, url: APP_URL })); }
+    catch (e) { if (e.statusCode === 404 || e.statusCode === 410) await userRef.update({ ["push." + id]: admin.firestore.FieldValue.delete() }); }
+  }
+  log[n.key] = Date.now(); await logRef.set({ sent: log }, { merge: true });
+  return true;
+}
+async function healthCheck(db, pushOn, now) {
+  if (!pushOn) return;
+  const couples = await db.collection("couples").get();
+  for (const c of couples.docs) {
+    const members = c.data().members || [], people = {};
+    for (const u of members) { const s = await db.doc(`couples/${c.id}/people/${u}`).get(); if (s.exists) people[u] = s.data(); }
+    const uid = ownerOf(members, people); if (!uid) continue;
+    const tz = validTz((people[uid] || {}).tz) ? people[uid].tz : "America/Chicago", p = parts(now, tz);
+    await db.doc("system/health").set({ lastPassAt: now, fails: HEALTH.fails, lastErr: HEALTH.lastErr }, { merge: true });
+    if (HEALTH.fails >= 2) await pushTo(db, uid, { key: "sys-down:" + p.key, title: "⚠️ Our Days needs a fix", body: "Reminders hit a problem: " + HEALTH.lastErr.slice(0, 90) + ". Tell Claude." });
+    if (dow(p.key) === 0 && p.min >= 19 * 60) {
+      const b = (await db.doc(`backups/${c.id}`).get()).data() || {};
+      await pushTo(db, uid, { key: "sys-ok:" + p.key, title: "✅ Our Days weekly check", body: "Reminders and calendars are running." + (b.lastAt ? " Latest backup: " + new Date(b.lastAt).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: tz }) + ", " + b.lastDocs + " items." : "") });
+    }
+  }
+}
+
 async function main() {
   const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || "{}");
   if (!sa.project_id) throw new Error("FIREBASE_SERVICE_ACCOUNT secret is missing");
@@ -328,7 +395,8 @@ async function main() {
   /* stay alive and check every few minutes, so notifications arrive within minutes even though GitHub starts this job about hourly */
   const loopMin = +process.env.LOOP_MIN || 0, endAt = Date.now() + loopMin * 60000, every = 3 * 60000;
   for (;;) {
-    try { await runOnce(db, pushOn); } catch (e) { console.error("pass failed", e); }
+    try { await runOnce(db, pushOn); HEALTH.fails = 0; } catch (e) { console.error("pass failed", e); HEALTH.fails++; HEALTH.lastErr = String(e.message || e); }
+    try { await healthCheck(db, pushOn, Date.now()); } catch (e) { console.warn("health", e.message); }
     if (Date.now() + every > endAt) break;
     await new Promise(r => setTimeout(r, every));
   }
@@ -339,6 +407,7 @@ async function runOnce(db, pushOn) {
   let sent = 0;
   for (const c of couples.docs) {
     const cid = c.id, members = c.data().members || [];
+    try { await backupCouple(db, cid, now); } catch (e) { console.warn("backup failed", e.message); HEALTH.lastErr = "backup: " + e.message; }
     const sharedSnap = await db.doc(`couples/${cid}/shared/main`).get();
     const shared = sharedSnap.exists ? sharedSnap.data() : {};
     const people = {};
@@ -398,5 +467,5 @@ async function runOnce(db, pushOn) {
   console.log("done, notifications sent:", sent);
 }
 
-module.exports = { socialEvents, cycleEvents, deadlineHeadsUps, cycCalc, cyclePubFor, dueNotifications, fetchCalendar, wallToMs, parts };
+module.exports = { backupCouple, allDocs, healthCheck, socialEvents, cycleEvents, deadlineHeadsUps, cycCalc, cyclePubFor, dueNotifications, fetchCalendar, wallToMs, parts };
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });

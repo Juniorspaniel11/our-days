@@ -1,0 +1,38 @@
+name: Restore from a backup
+
+# Run by hand from the Actions tab. With no inputs it lists the backups.
+# With a backup id it shows what's inside. Writing back needs a path and the "apply" box ticked.
+on:
+  workflow_dispatch:
+    inputs:
+      backup:
+        description: "Backup id, e.g. ABC123_2026-12-06 (leave empty to list them)"
+        required: false
+      path:
+        description: "Only restore paths starting with this, e.g. couples/ABC123/people/UID/extra/papers"
+        required: false
+      apply:
+        description: "Actually write it back (the current version is saved first, so it can be undone)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - working-directory: server
+        run: npm ci --omit=dev --no-audit --no-fund
+      - working-directory: server
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          BACKUP: ${{ inputs.backup }}
+          ONLY: ${{ inputs.path }}
+          APPLY: ${{ inputs.apply && '--apply' || '' }}
+        run: node restore.js "$BACKUP" "$ONLY" $APPLY
