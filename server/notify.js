@@ -4,7 +4,8 @@
  2. Sends the notifications each person switched on in Settings.
  Needs two repository secrets: FIREBASE_SERVICE_ACCOUNT (the JSON key) and VAPID_PRIVATE_KEY.
 */
-const admin = require("firebase-admin");
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const webpush = require("web-push");
 const ical = require("node-ical");
 
@@ -363,7 +364,7 @@ async function pushTo(db, uid, n) {
   if (log[n.key]) return false;
   for (const [id, sub] of Object.entries(user.push || {})) {
     try { await webpush.sendNotification(sub, JSON.stringify({ title: n.title, body: n.body, tag: n.key, url: APP_URL })); }
-    catch (e) { if (e.statusCode === 404 || e.statusCode === 410) await userRef.update({ ["push." + id]: admin.firestore.FieldValue.delete() }); }
+    catch (e) { if (e.statusCode === 404 || e.statusCode === 410) await userRef.update({ ["push." + id]: FieldValue.delete() }); }
   }
   log[n.key] = Date.now(); await logRef.set({ sent: log }, { merge: true });
   return true;
@@ -388,8 +389,8 @@ async function healthCheck(db, pushOn, now) {
 async function main() {
   const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || "{}");
   if (!sa.project_id) throw new Error("FIREBASE_SERVICE_ACCOUNT secret is missing");
-  admin.initializeApp({ credential: admin.credential.cert(sa) });
-  const db = admin.firestore();
+  initializeApp({ credential: cert(sa) });
+  const db = getFirestore();
   const pushOn = !!process.env.VAPID_PRIVATE_KEY;
   if (pushOn) webpush.setVapidDetails(APP_URL, VAPID_PUBLIC, process.env.VAPID_PRIVATE_KEY);
   /* stay alive and check every few minutes, so notifications arrive within minutes even though GitHub starts this job about hourly */
@@ -453,11 +454,11 @@ async function runOnce(db, pushOn) {
       for (const n of fresh) {
         for (const [id, sub] of Object.entries(subs)) {
           try { await webpush.sendNotification(sub, JSON.stringify({ title: n.title, body: n.body, tag: n.key, url: APP_URL })); sent++; }
-          catch (e) { if (e.statusCode === 404 || e.statusCode === 410) await userRef.update({ ["push." + id]: admin.firestore.FieldValue.delete() }); else console.warn("push failed", e.statusCode || e.message); }
+          catch (e) { if (e.statusCode === 404 || e.statusCode === 410) await userRef.update({ ["push." + id]: FieldValue.delete() }); else console.warn("push failed", e.statusCode || e.message); }
         }
         log[n.key] = now;
       }
-      if (user.testPushAt) await userRef.update({ testPushAt: admin.firestore.FieldValue.delete() });
+      if (user.testPushAt) await userRef.update({ testPushAt: FieldValue.delete() });
       if (fresh.length) {
         for (const k of Object.keys(log)) if (now - log[k] > 4 * 864e5) delete log[k];
         await logRef.set({ sent: log });

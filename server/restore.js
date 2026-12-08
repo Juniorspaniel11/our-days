@@ -6,12 +6,13 @@
           e.g. couples/ABC/people/UID/extra/papers  (one document)
           or   couples/ABC/people/UID               (that person, all of it)
    Before writing, the current version of each document is saved to backups/<backupId>/before/... so a restore can be undone. */
-const admin = require("firebase-admin");
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 const [id, prefix, flag] = process.argv.slice(2);
 (async () => {
   const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || "{}");
-  admin.initializeApp({ credential: admin.credential.cert(sa) });
-  const db = admin.firestore();
+  initializeApp({ credential: cert(sa) });
+  const db = getFirestore();
   if (!id) {
     const L = (await db.collection("backups").get()).docs.filter(d => d.data().complete);
     L.sort((a, b) => b.data().at - a.data().at).forEach(d => console.log(d.id, "·", d.data().docs, "documents"));
