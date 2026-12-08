@@ -260,6 +260,12 @@ async function socialEvents(db, cid, members, people, now) {
   for (const m of await recent("moments")) if (other(m.from)) out.push({ to: other(m.from), key: "moment:" + m.id, at: m.at,
     title: m.kind === "doodle" ? name(m.from) + " sent you a doodle" : m.kind === "paint" ? name(m.from) + " saved your painting" : m.kind === "daily" ? name(m.from) + " shared today's photo" : name(m.from) + " shared a moment",
     body: m.kind === "daily" ? "Share yours to see it." : "It's in the frame in your room." });
+  /* a time-locked letter opens today */
+  for (const d of (await db.collection(`couples/${cid}/letters`).where("openedAt", "==", 0).get()).docs) {
+    const l = d.data(), tz = validTz((people[l.to] || {}).tz) ? people[l.to].tz : "America/Chicago";
+    if (l.unlockAt && l.to && parts(now, tz).key >= l.unlockAt && parts(now, tz).min >= 8 * 60)
+      out.push({ to: l.to, key: "letterunlock:" + d.id, at: now, title: "💌 A letter from " + name(l.from) + " just unlocked", body: l.openWhen ? "Open when " + l.openWhen : "It was sealed until today. Go read it." });
+  }
   for (const j of await recent("jar")) if (other(j.from)) out.push({ to: other(j.from), key: "jar:" + j.id, at: j.at, title: name(j.from) + " added a note to your jar", body: "Pull it out whenever you need it." });
   const home = (await db.doc(`couples/${cid}/us/home`).get()).data() || {};
   for (const x of home.log || []) if (x && x.at > lo && other(x.by)) out.push({ to: other(x.by), key: "home:" + x.at + ":" + x.by, at: x.at, title: "Your dream home", body: name(x.by) + " " + x.text });

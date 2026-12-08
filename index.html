@@ -1211,6 +1211,51 @@ html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .vgh2 .shi{--shc:rgba(255,255,255,.25);width:34px;height:34px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);box-shadow:none}
 .cyou .sh3{font-size:18px!important}
 .sechead>button.link{background:var(--acc)!important;color:#fff!important;font-weight:850!important;border-radius:99px!important;padding:7px 14px!important;text-decoration:none!important;box-shadow:0 8px 16px -8px var(--acc)}
+/* right now: hold to touch, I did it, focus together */
+.rnow{display:flex;flex-direction:column;gap:12px}
+.tch{position:relative;display:flex;align-items:center;gap:16px;padding:16px;border-radius:26px;overflow:hidden;color:#fff;background:radial-gradient(120% 120% at 0 0,rgba(255,255,255,.18),transparent 50%),linear-gradient(135deg,#3a1d5c,#7a2d6b 55%,#b8406f);box-shadow:0 18px 36px -18px #b8406f,0 1px 0 rgba(255,255,255,.25) inset;transition:background .6s}
+.tch[data-st="them"]{background:radial-gradient(120% 120% at 0 0,rgba(255,255,255,.22),transparent 50%),linear-gradient(135deg,#5b1f6e,#c2387a 55%,#ff6f91)}
+.tch[data-st="both"]{background:radial-gradient(120% 120% at 30% 40%,rgba(255,255,255,.35),transparent 55%),linear-gradient(135deg,#ff4f8b,#ff8a5c 60%,#ffc861);box-shadow:0 0 0 2px rgba(255,255,255,.5) inset,0 20px 50px -10px #ff4f8b}
+.tchb{position:relative;flex:0 0 auto;width:96px;height:96px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff9cb9,#e0306f 60%,#a3164f);box-shadow:0 12px 26px -8px rgba(0,0,0,.5),0 2px 0 rgba(255,255,255,.45) inset,0 -6px 14px rgba(0,0,0,.25) inset;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.tchb svg{width:46px;height:46px;position:relative;z-index:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.tch[data-st="me"] .tchb,.tch[data-st="both"] .tchb{transform:scale(.92)}
+.tch[data-st="both"] .tchb svg,.tch[data-st="them"] .tchb svg{animation:tbeat 1s ease-in-out infinite}
+@keyframes tbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.tchr{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0;pointer-events:none}
+.tch[data-st="them"] .tchr,.tch[data-st="both"] .tchr,.tch[data-st="me"] .tchr.r1{animation:tring 2s ease-out infinite}
+.tch .r2{animation-delay:.6s!important}.tch .r3{animation-delay:1.2s!important}
+@keyframes tring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.tchtx{display:flex;flex-direction:column;gap:4px;min-width:0}.tcht{font-size:20px;font-weight:850;letter-spacing:-.01em}.tchs{font-size:14px;opacity:.9;line-height:1.35}
+.rngrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rnt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border-radius:22px;border:0;font:inherit;text-align:left;color:#fff;min-height:150px;overflow:hidden}
+.rnt b{font-size:17px;font-weight:850}.rnt small{font-size:13px;opacity:.9}.rne{margin-bottom:2px}
+.rnt.win{cursor:pointer;background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.3),transparent 50%),linear-gradient(140deg,#ff8a3d,#ff4f9a);box-shadow:0 14px 28px -14px #ff4f9a}
+.rnl{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}.rnl i{font-style:normal;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.18)}
+.rnt.focus{background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.28),transparent 50%),linear-gradient(140deg,#2f6fe0,#6a4cf0);box-shadow:0 14px 28px -14px #4b5cf0}
+.fbtns{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}.fq{border:0;border-radius:99px;padding:7px 10px;font:inherit;font-size:13.5px;font-weight:850;background:#fff;color:#3b4fd8;cursor:pointer}.fq.gh{background:rgba(255,255,255,.2);color:#fff}
+.frings{display:flex;gap:6px}.fring{position:relative;width:38px;height:38px;display:grid;place-items:center}.fring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.fring i{font-style:normal;font-size:13px;font-weight:900}.fr0{fill:none;stroke:rgba(255,255,255,.25);stroke-width:3.5}.fr1{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;transition:stroke-dasharray .9s}
+.fring.off{opacity:.35}.fct{font-size:26px!important;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.didit{border:0;border-radius:99px;width:38px;height:38px;font-size:18px;cursor:pointer;background:linear-gradient(140deg,#ff8a3d,#ff4f9a);box-shadow:0 6px 14px -6px #ff4f9a}
+.wingrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wink{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px;font:inherit;font-size:14px;font-weight:750;text-align:left;cursor:pointer}.wink span{font-size:22px}
+.wink[aria-pressed="true"]{background:linear-gradient(140deg,#ff8a3d,#ff4f9a);border-color:transparent;color:#fff}
+.winov{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:24px;background:rgba(10,6,25,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fadeIn .3s}
+.wincard{width:min(380px,100%);text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;padding:26px 22px;border-radius:30px;color:#fff;background:radial-gradient(120% 100% at 50% 0,rgba(255,255,255,.35),transparent 55%),linear-gradient(160deg,#ff8a3d,#ff4f9a 55%,#8f4bea);box-shadow:0 30px 80px -20px #ff4f9a;animation:popIn .5s cubic-bezier(.2,.9,.3,1.3)}
+.wincard h2{margin:0;font-size:30px;font-weight:900;letter-spacing:-.02em}.wincard b{font-size:18px}.wincard p{margin:0;font-size:16px;opacity:.95}.wincard .primary{width:100%;margin-top:8px;background:#fff!important;color:#d63a7a!important}.wincard .btn.gh{color:#fff}
+@keyframes popIn{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes fadeIn{from{opacity:0}}
+.livepill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));z-index:8000;border:0;border-radius:99px;padding:11px 18px;font:inherit;font-weight:850;color:#fff;background:linear-gradient(120deg,#c2387a,#ff6f91);box-shadow:0 12px 30px -8px #ff4f8b;animation:popIn .4s}
+.lockrow{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:14px;border:1px dashed var(--line)}.lockrow span{font-weight:800}.lockrow small{color:var(--muted)}
+/* our map */
+.maptop{display:flex;align-items:center;gap:8px;margin-bottom:10px}.maptop .link{flex:0 0 auto}
+.mapchips{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}.mapchips::-webkit-scrollbar{display:none}
+.mchip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.mchip[aria-pressed="true"]{background:#3fb6d6;border-color:#3fb6d6;color:#062530}
+.omap{height:360px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#1b2233;box-shadow:0 16px 34px -20px rgba(0,0,0,.6);z-index:0}
+@media (min-width:1000px){.omap{height:480px}}
+.opin span{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--pc);box-shadow:0 6px 14px -4px rgba(0,0,0,.5),0 0 0 2.5px #fff;font-size:16px}
+.opin b{transform:rotate(45deg);line-height:1}
+.ohome span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(140deg,#ff6f91,#8f6bff);box-shadow:0 0 0 3px #fff,0 0 0 8px rgba(255,111,145,.35),0 8px 18px -4px rgba(0,0,0,.5)}
+.leaflet-container{font:inherit}.leaflet-control-attribution{background:rgba(10,12,24,.55)!important;color:#c9cbe0!important;border-radius:8px 0 0 0}.leaflet-control-attribution a{color:#9fd8ff!important}.geores{display:flex;flex-direction:column;gap:6px}.geob{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;text-align:left;cursor:pointer}.geob small{color:var(--muted)}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -2525,7 +2570,7 @@ function tasksBlock(pid,k,editable){
 function dayCard(pid,k,title){
   const open=day(pid,k).tasks.filter(x=>x.t&&!x.d).length;
   return h("section",{class:"panel"},
-    h("div",{class:"sechead"},h("h2",{class:"sh3",style:"--shc:#3fd0a6"},h("span",{class:"shi"},emo("✅",24,false)),"To do "+(title==="Today"||title==="Tomorrow"?title.toLowerCase():"· "+title)),h("button",{type:"button",class:"primary",onclick:()=>itemSheet(pid,k,null)},"+ Add")),
+    h("div",{class:"sechead"},h("h2",{class:"sh3",style:"--shc:#3fd0a6"},h("span",{class:"shi"},emo("✅",24,false)),"To do "+(title==="Today"||title==="Tomorrow"?title.toLowerCase():"· "+title)),h("span",{class:"row",style:"gap:6px;flex-wrap:nowrap"},pid===ME?h("button",{type:"button",class:"didit tap",onclick:winSheet,"aria-label":"I did it, celebrate a win"},"🎉"):null,h("button",{type:"button",class:"primary",onclick:()=>itemSheet(pid,k,null)},"+ Add"))),
     pid===ME&&k===tzNow(P(pid).tz).key?null:(()=>{const it=itemsFor(pid,k).filter(x=>!x.skip),ts=day(pid,k).tasks.filter(x=>x.t),tot=it.length+ts.length,dn=it.filter(x=>x.done).length+ts.filter(x=>x.d).length;
       return tot?h("div",{class:"dprog"},h("span",null,h("i",{style:"width:"+Math.round(dn/tot*100)+"%"})),h("b",null,dn===tot?"All done 🎉":dn+" of "+tot+" done")):h("p",{class:"hint",style:"margin:-4px 0 10px"},"Give it a time to put it on your schedule, or leave the time empty for anytime")})(),
     pid===ME?null:nowNext(pid,k),
@@ -3943,6 +3988,137 @@ function somedayPlans(){
 
 const gameById=id=>id==="flirty"?FLIRTY_GAME:GAMES.find(g=>g.id===id);
 
+/* ---------- right now, together: hold to touch, I did it!, focus together (live state in us/live) ---------- */
+const LIVE={d:{}};let liveTick=0;
+const liveRef=()=>DB.doc("couples/"+CID+"/us/live");
+const saveLive=o=>{if(DB&&CID)liveRef().set(o,{merge:true}).catch(syncErr)};
+function watchLive(){unsubs.push(liveRef().onSnapshot(sn=>{LIVE.d=sn.exists?sn.data():{};liveUpdate()},e=>console.warn(e)));
+  if(!liveTick)liveTick=setInterval(liveUpdate,1000)}
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const realPartner=()=>PARTNER&&P(PARTNER)&&!P(PARTNER).placeholder;
+
+/* hold to touch */
+const TOUCH_WIN=4500;let touchIv=0,touchAt=0,bothSince=0;
+const touching=u=>u===ME?!!touchIv:Date.now()-(((LIVE.d.touch||{})[u])||0)<TOUCH_WIN;
+function touchDown(ev){if(ev){ev.preventDefault();try{ev.currentTarget.setPointerCapture(ev.pointerId)}catch(e){}}if(touchIv||!realPartner())return;
+  touchAt=Date.now();saveLive({touch:{[ME]:Date.now()}});buzz(20);
+  touchIv=setInterval(()=>{saveLive({touch:{[ME]:Date.now()}});
+    if(!touching(PARTNER)&&Date.now()-touchAt>3000&&Date.now()-lsGet("od-touchnudge",0)>15*60e3){lsSet("od-touchnudge",Date.now());
+      addTo("nudges",{from:ME,at:Date.now(),kind:"touch",title:plainNm(ME)+" is reaching for your hand 💓",body:"Open Our Days and hold the heart too."})}},1500);liveUpdate()}
+function touchUp(){if(!touchIv)return;clearInterval(touchIv);touchIv=0;saveLive({touch:{[ME]:0}});
+  if(bothSince&&Date.now()-bothSince>2000)saveUs({counts:{holds:INC(1)}});bothSince=0;liveUpdate()}
+function touchCard(){const o=PARTNER,on=plainNm(o);
+  const btn=h("button",{type:"button",class:"tchb","aria-label":"Hold to touch "+on,oncontextmenu:e=>e.preventDefault()},h("i",{class:"tchr r1"}),h("i",{class:"tchr r2"}),h("i",{class:"tchr r3"}),svgEl(HEART.replace("currentColor","#fff")));
+  btn.addEventListener("pointerdown",touchDown);["pointerup","pointercancel","lostpointercapture"].forEach(t=>btn.addEventListener(t,touchUp));
+  btn.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();touchDown()}});btn.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")touchUp()});
+  return h("div",{class:"tch","data-st":"idle"},btn,h("div",{class:"tchtx"},h("b",{class:"tcht"},"Hold to touch"),h("small",{class:"tchs"},"Press and hold the heart. When "+on+" holds hers at the same time, you'll both feel it.")))}
+function touchPaint(){const st=touching(ME)&&touching(PARTNER)?"both":touching(ME)?"me":touching(PARTNER)?"them":"idle",on=plainNm(PARTNER);
+  if(st==="both"){if(!bothSince){bothSince=Date.now();buzz([40,60,40])}}else bothSince=0;
+  const secs=bothSince?Math.floor((Date.now()-bothSince)/1000):0;
+  const T={idle:["Hold to touch","Press and hold the heart. When "+on+" holds hers at the same time, you'll both feel it."],
+    me:["Holding… 💗","Waiting for "+on+". If she isn't in the app, she'll get a little nudge."],
+    them:[on+" is holding the heart 💓","Right now. Press and hold yours too."],
+    both:["You're holding hands 💞",secs<60?secs+" seconds together":Math.floor(secs/60)+" min "+(secs%60)+" s together"]}[st];
+  document.querySelectorAll(".tch").forEach(c=>{if(c.dataset.st!==st)c.dataset.st=st;const t=c.querySelector(".tcht"),s=c.querySelector(".tchs");if(t.textContent!==T[0])t.textContent=T[0];if(s.textContent!==T[1])s.textContent=T[1]});
+  /* anywhere else in the app: a small pill when she's holding and you're not looking at the heart */
+  let pill=el("livepill");const show=st==="them"&&!document.querySelector(".tch");
+  if(show&&!pill){pill=h("button",{type:"button",id:"livepill",class:"livepill tap",onclick:()=>{setUsPage("together");go("us");setTimeout(()=>{const c=document.querySelector(".tch");c&&c.scrollIntoView({behavior:"smooth",block:"center"})},120)}},"💓 "+on+" is holding the heart · hold too");document.body.appendChild(pill)}
+  else if(!show&&pill)pill.remove()}
+
+/* I did it! */
+const WINK=[["submit","📤","Submitted it"],["data","🧪","Experiment worked"],["write","✍️","Hit my writing goal"],["paper","📄","Paper accepted"],["pass","🎓","Passed or defended"],["fixed","🛠️","Fixed the bug"],["hard","💪","Survived a hard day"],["other","🌟","Something else"]];
+const winK=k=>WINK.find(x=>x[0]===k)||WINK[7];
+const winsAll=()=>Object.entries(LIVE.d.wins||{}).map(([id,x])=>({id,...x})).filter(x=>x&&x.at).sort((a,b)=>b.at-a.at);
+function winSheet(){let k="submit";juSheet("🎉 I did it!",()=>{
+  const t=h("input",{type:"text",class:"inp",maxlength:"120",placeholder:"What did you do? e.g. Sent the abstract to AHA","aria-label":"What you did"});
+  const g=h("div",{class:"wingrid"},WINK.map(x=>h("button",{type:"button",class:"wink tap","aria-pressed":String(x[0]===k),onclick:ev=>{k=x[0];g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===ev.currentTarget)))}},h("span",null,x[1]),x[2])));
+  return [h("form",{class:"body",onsubmit:e=>{e.preventDefault();const id=uid(),w={from:ME,at:Date.now(),k,t:t.value.trim()};if(w.t&&!noSensitive(w.t))return;
+      saveLive({wins:{[id]:w}});const K=winK(k);
+      if(realPartner())addTo("nudges",{from:ME,at:Date.now(),kind:"win",title:"🎉 "+plainNm(ME)+" did it! "+K[1]+" "+K[2],body:w.t||"Open Our Days and cheer them on."});
+      closeSheet();fireworks();toast("🎉 So proud of you",realPartner()?"Fireworks are going off on "+plainNm(PARTNER)+"'s screen":"Saved to your wins")}},
+    h("p",{class:"hint",style:"margin:0"},"Big or small, it counts."),g,t,h("button",{type:"submit",class:"primary"},"🎆 Celebrate it"))]})}
+function winCard(){const W=winsAll(),mo=tzNow(P(ME).tz).key.slice(0,7),inMo=W.filter(x=>new Date(x.at).toISOString().slice(0,7)===mo);
+  return h("button",{type:"button",class:"rnt win tap",onclick:winSheet},h("span",{class:"rne"},emo("🎉",34,true)),h("b",null,"I did it!"),
+    h("small",null,inMo.length?inMo.length+(inMo.length===1?" win":" wins")+" this month":"Celebrate a win"),
+    W.length?h("span",{class:"rnl"},W.slice(0,2).map(x=>h("i",null,winK(x.k)[1]+" "+(x.from===ME?"You":plainNm(x.from))))):null)}
+function winCheck(){if(!realPartner())return;const seenAt=lsGet("od-winseen",0),W=winsAll().filter(x=>x.from===PARTNER&&x.at>seenAt&&Date.now()-x.at<36*3600e3);
+  if(!W.length||document.querySelector(".winov"))return;const x=W[0];lsSet("od-winseen",x.at);const K=winK(x.k),on=plainNm(PARTNER);
+  const ov=h("div",{class:"winov",role:"dialog","aria-label":on+" did it"},h("div",{class:"wincard"},h("div",{class:"wine"},emo(K[1],84,true)),h("small",null,ago(x.at)),h("h2",null,on+" did it!"),h("b",null,K[2]),x.t?h("p",null,"“"+x.t+"”"):null,
+    h("button",{type:"button",class:"primary",onclick:ev=>{addTo("nudges",{from:ME,at:Date.now(),kind:"big",title:plainNm(ME)+" is so proud of you 👏",body:"You did it! "+K[1]+" "+(x.t||K[2])});hearts(ev.currentTarget,16);toast("Cheer sent 👏",on+" will see it");setTimeout(()=>ov.remove(),700)}},"👏 Cheer "+on+" on"),
+    h("button",{type:"button",class:"btn gh",onclick:()=>ov.remove()},"Close")));
+  document.body.appendChild(ov);setTimeout(()=>{fireworks();buzz([60,40,60,40,120])},250)}
+
+/* focus together */
+const FOCUS_BRK=10;
+function focusNow(){const f=LIVE.d.focus;if(!f||!f.start)return null;const t=Date.now()-f.start,F=f.mins*60e3,B=FOCUS_BRK*60e3;
+  if(t>F+B)return null;const inn=u=>!!(f.ppl||{})[u]&&!((f.left||{})[u]);return {f,phase:t<F?"focus":"break",left:t<F?F-t:F+B-t,pct:Math.min(1,t/F),inn}}
+function focusStart(mins){const now=Date.now();saveLive({focus:{id:uid(),start:now,mins,by:ME,ppl:{[ME]:now},left:{}}});
+  if(realPartner())addTo("nudges",{from:ME,at:now,kind:"focus",title:"⏱️ "+plainNm(ME)+" started a "+mins+" min focus session",body:"Join and work side by side."});toast("Focus on ⏱️",mins+" minutes. Phone down, you've got this.")}
+const focusJoin=()=>{saveLive({focus:{ppl:{[ME]:Date.now()},left:{[ME]:firebase.firestore.FieldValue.delete()}}});toast("You joined ⏱️","Side by side")};
+const focusLeave=()=>{saveLive({focus:{left:{[ME]:Date.now()}}})};
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function focusCard(){return h("div",{class:"rnt focus","data-fk":""})}
+function focusPaint(){const z=focusNow(),on=plainNm(PARTNER);
+  if(z&&z.phase==="break"&&z.inn(ME)){const id=z.f.id;if(!lsGet("od-focusdone",{})[id]){const d=lsGet("od-focusdone",{});d[id]=1;lsSet("od-focusdone",d);confetti(90);buzz([80,50,80]);
+    saveUs({counts:{focusMin:INC(z.f.mins)}});toast("Session done 🎉",(z.inn(PARTNER)?"You two":"You")+" focused "+z.f.mins+" minutes. Take 10.")}}
+  document.querySelectorAll(".rnt.focus").forEach(c=>{const key=z?z.f.id+z.phase+z.inn(ME)+z.inn(PARTNER):"none";
+    if(c.dataset.fk!==key){c.dataset.fk=key;c.innerHTML="";
+      if(!z){c.append(h("span",{class:"rne"},emo("⏱️",34,true)),h("b",null,"Focus together"),h("small",null,"Work side by side"),h("span",{class:"fbtns"},[25,50,90].map(m=>h("button",{type:"button",class:"fq tap",onclick:()=>focusStart(m)},m+"m"))))}
+      else{const ring=(u,lab)=>h("span",{class:"fring"+(z.inn(u)?"":" off")},svgEl('<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="fr0"/><circle cx="18" cy="18" r="15.5" class="fr1" pathLength="100" stroke-dasharray="0 100"/></svg>'),h("i",null,lab));
+        c.append(h("span",{class:"frings"},ring(ME,(nm(ME)[0]||"Y")),ring(PARTNER,(nm(PARTNER)[0]||"P"))),h("b",{class:"fct"},""),
+          h("small",{class:"fcs"},z.phase==="break"?"☕ Break · stretch, water, then back":z.inn(ME)&&z.inn(PARTNER)?"Side by side with "+on:z.inn(ME)?"Waiting for "+on+" to join":on+" is focusing"),
+          z.inn(ME)?h("button",{type:"button",class:"fq gh tap",onclick:focusLeave},z.phase==="break"?"Done":"Stop for me"):h("button",{type:"button",class:"fq tap",onclick:focusJoin},"Join "+on))}}
+    if(z){const t=c.querySelector(".fct");if(t)t.textContent=(z.phase==="break"?"☕ ":"")+mmss(z.left);c.querySelectorAll(".fr1").forEach(r=>r.setAttribute("stroke-dasharray",(z.phase==="break"?100:Math.round(z.pct*100))+" 100"))}})}
+function liveUpdate(){if(!DB||!CID||!PARTNER)return;try{touchPaint();focusPaint();winCheck()}catch(e){console.warn(e)}}
+function rightNow(){return chapter("💞","Right now",h("section",{class:"ju rnow"},touchCard(),h("div",{class:"rngrid"},winCard(),focusCard())))}
+
+/* ---------- our map: places together, dream trips, cities we might live in (us/map) ---------- */
+const PINK={been:["💞","Been together","#ff5d8f"],dream:["✈️","Dream trip","#8f6bff"],live:["🏡","Could live here","#1fb37a"],spot:["📍","Our spot","#ffae3d"]};
+let LMAP=null,LMAPEL=null,LLAYER=null,LLOAD=null,LTILE=null,mapFilter="all";
+/* the app already has a global named L, so Leaflet is loaded into its own name, LF */
+let LF=null;
+function loadLeaflet(){if(LF)return Promise.resolve();if(LLOAD)return LLOAD;
+  document.head.appendChild(h("link",{rel:"stylesheet",href:"vendor/leaflet-1.9.4/leaflet.css"}));
+  return LLOAD=fetch("vendor/leaflet-1.9.4/leaflet.js").then(r=>{if(!r.ok)throw new Error("leaflet "+r.status);return r.text()}).then(code=>{const ex={};new Function("exports","module",code)(ex,{exports:ex});LF=ex;if(!LF.map)throw new Error("leaflet empty")}).catch(e=>{LLOAD=null;throw e})}
+const darkNow=()=>S.theme==="dark"||((S.theme||"system")==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
+const MAPD=()=>US.map||{},pinsAll=()=>Object.entries(MAPD().pins||{}).map(([id,x])=>({id,...x})).filter(x=>x&&!x.removed&&isFinite(x.lat));
+function pinIcon(k){const K=PINK[k]||PINK.spot;return LF.divIcon({className:"opin",html:'<span style="--pc:'+K[2]+'"><b>'+K[0]+'</b></span>',iconSize:[34,34],iconAnchor:[17,30]})}
+async function mapPaint(){if(!LMAP)return;LLAYER.clearLayers();const B=[];
+  for(const u of [ME,PARTNER].filter(x=>x&&P(x)&&!P(x).placeholder)){const g=await geo(P(u).city);if(!g)continue;B.push([g.lat,g.lng]);
+    LF.marker([g.lat,g.lng],{icon:LF.divIcon({className:"ohome",html:"<span>"+(nm(u)[0]||"?")+"</span>",iconSize:[38,38],iconAnchor:[19,19]}),zIndexOffset:900}).addTo(LLAYER).on("click",()=>toast(nm(u)+" · "+P(u).city,"Home right now"))}
+  if(B.length===2){const a={lat:B[0][0],lng:B[0][1]},b={lat:B[1][0],lng:B[1][1]},mid=[(a.lat+b.lat)/2+Math.abs(a.lng-b.lng)*.18,(a.lng+b.lng)/2],pts=[];
+    for(let i=0;i<=40;i++){const t=i/40,q=1-t;pts.push([q*q*a.lat+2*q*t*mid[0]+t*t*b.lat,q*q*a.lng+2*q*t*mid[1]+t*t*b.lng])}
+    LF.polyline(pts,{color:"#ff7aa8",weight:2.5,dashArray:"6 8",opacity:.9}).addTo(LLAYER).bindTooltip(miles(a,b).toLocaleString()+" miles apart, for now 💞",{sticky:true})}
+  pinsAll().filter(x=>mapFilter==="all"||x.kind===mapFilter).forEach(x=>{B.push([x.lat,x.lng]);LF.marker([x.lat,x.lng],{icon:pinIcon(x.kind),title:x.name}).addTo(LLAYER).on("click",()=>placeSheet(x))});
+  if(B.length&&!LMAP._odFit){LMAP._odFit=1;LMAP.fitBounds(B,{padding:[36,36],maxZoom:6})}}
+function mapTiles(){const d=darkNow(),k=d?"dark":"light";if(LTILE&&LTILE._odk===k)return;if(LTILE)LTILE.remove();
+  LTILE=LF.tileLayer("https://{s}.basemaps.cartocdn.com/"+(d?"dark_all":"rastertiles/voyager")+"/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'});LTILE._odk=k;LTILE.addTo(LMAP)}
+function mapSection(){if(!LMAPEL){LMAPEL=h("div",{class:"omap","aria-label":"Our map"});
+    loadLeaflet().then(()=>{LMAP=LF.map(LMAPEL,{zoomControl:false,attributionControl:true,worldCopyJump:true}).setView([33,-100],3);LF.control.zoom({position:"bottomright"}).addTo(LMAP);
+      LLAYER=LF.layerGroup().addTo(LMAP);mapTiles();LMAP.on("click",e=>placeSheet({lat:e.latlng.lat,lng:e.latlng.lng}));mapPaint()}).catch(()=>{LMAPEL.textContent="The map couldn't load. Check your connection."})}
+  else if(LMAP)setTimeout(()=>{LMAP.invalidateSize();mapTiles();mapPaint()},60);
+  const P0=pinsAll(),cnt=k=>P0.filter(x=>x.kind===k).length;
+  const chips=h("div",{class:"mapchips"},[["all","🗺️","All",P0.length]].concat(Object.entries(PINK).map(([k,v])=>[k,v[0],v[1],cnt(k)])).map(([k,e,l,n])=>h("button",{type:"button",class:"mchip tap","aria-pressed":String(mapFilter===k),onclick:()=>{mapFilter=k;if(LMAP)LMAP._odFit=0;softRender()}},e+" "+l+(n?" · "+n:""))));
+  return h("section",{class:"ju omapw"},h("div",{class:"maptop"},chips,h("button",{type:"button",class:"link",onclick:()=>placeSheet(null)},"+ Add a place")),LMAPEL,h("small",{class:"fhint",style:"display:block;margin-top:6px"},P0.length?"Tap a pin to see it. Tap anywhere on the map to drop a new one.":"Pin the places you've been together, dream trips, and cities you might live in after the PhDs. Tap the map or search."))}
+function placeSheet(x0){const x=Object.assign({kind:"dream"},x0||{}),isNew=!x.id;juSheet(isNew?"Add a place":(PINK[x.kind]||PINK.spot)[0]+" "+x.name,()=>{
+  const n=h("input",{type:"text",class:"inp",maxlength:"60",placeholder:"Place, e.g. Santorini, Accra, Boston","aria-label":"Place name"});n.value=x.name||"";
+  const res=h("div",{class:"geores"});let tmr=0;
+  if(x.lat==null)n.oninput=()=>{clearTimeout(tmr);const q=n.value.trim();if(q.length<2){res.innerHTML="";return}tmr=setTimeout(async()=>{try{const j=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=6&language=en&format=json&name="+encodeURIComponent(q))).json();res.innerHTML="";
+      (j.results||[]).forEach(r=>res.append(h("button",{type:"button",class:"geob tap",onclick:()=>{x.lat=r.latitude;x.lng=r.longitude;n.value=r.name;x.name=r.name;res.innerHTML="";res.append(h("small",{class:"fhint"},"📍 "+[r.name,r.admin1,r.country].filter(Boolean).join(", ")))}},h("b",null,r.name),h("small",null,[r.admin1,r.country].filter(Boolean).join(", ")))));
+      if(!(j.results||[]).length)res.append(h("small",{class:"fhint"},"No match. Try a city name, or tap the map to drop a pin."))}catch(e){res.innerHTML="";res.append(h("small",{class:"fhint"},"Search needs internet."))}},350)};
+  else res.append(h("small",{class:"fhint"},"📍 Pinned at "+x.lat.toFixed(3)+", "+x.lng.toFixed(3)));
+  const kc=h("div",{class:"chips"},Object.entries(PINK).map(([k,v])=>h("button",{type:"button","aria-pressed":String(k===x.kind),onclick:ev=>{x.kind=k;kc.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===ev.currentTarget)))}},v[0]+" "+v[1])));
+  const note=h("textarea",{class:"inp",maxlength:"300",placeholder:"A note: when, why, what we'll do there","aria-label":"Note",style:"min-height:80px"});note.value=x.note||"";
+  return [h("form",{class:"body",onsubmit:e=>{e.preventDefault();const nm0=n.value.trim();if(!nm0){n.focus();return}if(x.lat==null){toast("Pick a place","Choose a search result, or tap the map");return}
+      const id=x.id||uid(),rec={name:nm0,lat:+x.lat,lng:+x.lng,kind:x.kind,note:note.value.trim(),by:x.by||ME,at:x.at||Date.now()};
+      saveUsDoc("map",{pins:{[id]:rec}});closeSheet();if(LMAP){LMAP.setView([rec.lat,rec.lng],Math.max(LMAP.getZoom(),5))}toast((PINK[rec.kind]||PINK.spot)[0]+" Pinned",nm0)}},
+    n,res,h("p",{class:"hint",style:"margin:4px 0 0"},"What is it?"),kc,note,
+    x.by&&!isNew?h("small",{class:"fhint"},"Added by "+(x.by===ME?"you":nm(x.by))+" · "+new Date(x.at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})):null,
+    h("button",{type:"submit",class:"primary"},isNew?"Pin it":"Save")),
+    !isNew?confirmBtn("Remove this pin",()=>{saveUsDoc("map",{pins:{[x.id]:{removed:true}}});closeSheet();toast("Removed",x.name)}):null]})}
+const saveUsDoc=(d,o)=>{if(DB&&CID)DB.doc("couples/"+CID+"/us/"+d).set(o,{merge:true}).catch(syncErr)};
+
 /* ---------- Us data: couples/{cid}/us/main plus moments, letters, jar, nudges ---------- */
 const usRef=()=>DB.doc("couples/"+CID+"/us/main");
 const US={main:{},moments:[],letters:[],jar:[],nudges:[]};
@@ -3950,8 +4126,9 @@ function watchUs(){
   const col=n=>DB.collection("couples/"+CID+"/"+n);
   const list=(n,lim,key)=>unsubs.push(col(n).orderBy("at","desc").limit(lim).onSnapshot(q=>{US[key]=q.docs.map(d=>({id:d.id,...d.data()}));usRefresh()},e=>console.warn(e)));
   unsubs.push(usRef().onSnapshot(sn=>{US.main=sn.exists?sn.data():{};usRefresh()},e=>console.warn(e)));
-  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};usRefresh()},e=>console.warn(e))));
+  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map"){mapPaint();if(S.tab==="home"&&el("sheet").hidden)softRender()}usRefresh()},e=>console.warn(e))));
   list("moments",30,"moments");list("letters",200,"letters");list("jar",500,"jar");list("nudges",20,"nudges");
+  watchLive();
 }
 function usRefresh(){
   if(el("sheet").hidden){if(S.tab==="us"||S.tab==="projects")softRender();return}
@@ -4073,16 +4250,21 @@ function lettersSheet(){juSheet("Love letters",()=>{
   const mine=US.letters.filter(l=>l.to===ME),sent=US.letters.filter(l=>l.from===ME);
   return [h("p",{class:"hint"},"Longer than a text, kept forever. Label one \"open when…\" and "+nm(PARTNER)+" saves it for the right moment."),
     ...(mine.length?mine.map(l=>h("button",{type:"button",class:"letter tap",onclick:()=>openLetter(l)},svgEl(ICON.mail(l.openedAt?"#b9a1ad":"#e2557c")),
-      h("div",null,h("b",null,l.openWhen?"Open when "+l.openWhen:"A letter for you"),h("span",{class:"hint",style:"font-size:14px"},(l.openedAt?"Opened · ":"Sealed · ")+ago(l.at))))):[h("p",{class:"hint"},"No letters for you yet.")]),
+      h("div",null,h("b",null,(letterLocked(l)?"🔒 ":"")+(l.openWhen?"Open when "+l.openWhen:"A letter for you")),h("span",{class:"hint",style:"font-size:14px"},letterLocked(l)?unlockTxt(l):(l.openedAt?"Opened · ":"Sealed · ")+ago(l.at))))):[h("p",{class:"hint"},"No letters for you yet.")]),
     h("button",{type:"button",class:"btn",onclick:writeLetter},"Write a letter to "+nm(PARTNER)),
     sent.length?h("p",{class:"hint"},"You've written "+sent.length+" letter"+(sent.length>1?"s":"")+". "+sent.filter(l=>l.openedAt).length+" opened."):null]})}
-function openLetter(l){if(!l.openedAt&&l.to===ME){DB.doc("couples/"+CID+"/letters/"+l.id).update({openedAt:Date.now()}).catch(syncErr);confetti(50)}
+const letterLocked=l=>!!(l.unlockAt&&l.to===ME&&tzNow(P(ME).tz).key<l.unlockAt);
+const unlockTxt=l=>{const d=daysBetween(tzNow(P(ME).tz).key,l.unlockAt);return "Opens "+parseKey(l.unlockAt).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+" · "+(d===1?"tomorrow":"in "+d+" days")};
+function openLetter(l){if(letterLocked(l)){toast("🔒 Still sealed",unlockTxt(l)+". No peeking 😄");return}
+  if(!l.openedAt&&l.to===ME){DB.doc("couples/"+CID+"/letters/"+l.id).update({openedAt:Date.now()}).catch(syncErr);confetti(50)}
   const b=()=>[h("div",{class:"paper"},l.body),h("p",{class:"hint"},"From "+nm(l.from)+" · "+new Date(l.at).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})),h("button",{type:"button",class:"btn gh",onclick:lettersSheet},"Back to letters")];
   juSheet(l.openWhen?"Open when "+l.openWhen:"A letter",b);sheetFn=null}
 function writeLetter(){let ow=DR.ow||"";juSheet("Write a letter",()=>{
   const ta=h("textarea",{class:"inp",placeholder:"Dear "+nm(PARTNER)+",","aria-label":"Your letter"});ta.value=DR.letter||"";ta.oninput=()=>{DR.letter=ta.value};
   const chips=h("div",{class:"chips"},["",...OPENWHEN].map(x=>h("button",{type:"button","aria-pressed":String(ow===x),onclick:e=>{ow=DR.ow=x;chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===e.currentTarget)))}},x?"Open when "+x:"Read anytime ✉️")));
-  return [chips,ta,h("button",{type:"button",class:"btn",onclick:e=>{if(!ta.value.trim()){ta.focus();return}addTo("letters",{from:ME,to:PARTNER,openWhen:ow,body:ta.value.trim(),at:Date.now(),openedAt:0});
+  const today0=tzNow(P(ME).tz).key,lk=h("input",{type:"date",class:"inp",min:addDays(today0,1),"aria-label":"Keep it locked until"});lk.value=DR.lock||"";lk.onchange=()=>{DR.lock=lk.value};
+  const lockRow=h("div",{class:"lockrow"},h("span",null,"🔒 Lock it until a date"),h("small",null,"Optional. A defense day, your anniversary, a birthday. It stays sealed until then."),lk);
+  return [chips,ta,lockRow,h("button",{type:"button",class:"btn",onclick:e=>{if(!ta.value.trim()){ta.focus();return}const lock=lk.value&&lk.value>today0?lk.value:"";addTo("letters",Object.assign({from:ME,to:PARTNER,openWhen:ow,body:ta.value.trim(),at:Date.now(),openedAt:0},lock?{unlockAt:lock}:{}));DR.lock="";
     DR.letter="";DR.ow="";hearts(e.currentTarget,10);toast("Letter sealed",nm(PARTNER)+" gets a new envelope in the letterbox");lettersSheet()}},"Seal and send")]})}
 
 function jarSheet(){juSheet("Love notes jar",()=>{
@@ -4477,7 +4659,7 @@ function home3dSheet(){const link=US.main.homeLink||"",inp=h("input",{type:"url"
     h("form",{class:"row",onsubmit:e=>{e.preventDefault();let l=inp.value.trim();if(l&&!/^https?:\/\//.test(l))l="https://"+l;saveUs({homeLink:l});closeSheet();toast(l?"Saved":"Removed","")}},h("div",{style:"flex:1 1 200px"},inp),h("button",{type:"submit",class:"ghost"},"Save"))))}
 /* a clear chapter header, so moving from one part of a tab to the next is obvious */
 function chapter(e,title,node,cls){if(!node)return null;return h("div",{class:"chapter"+(cls?" "+cls:"")},h("div",{class:"chaphd"},h("span",{class:"chape"},emo(e,28,false)),h("b",null,title),h("i")),node)}
-function viewHome(){return [ui.ovOpen?visionPoster():null,chapter("💰","Money",moneySection()),chapter("🏡","Dream home",homeDesignSection())]}
+function viewHome(){return [ui.ovOpen?visionPoster():null,chapter("💰","Money",moneySection()),chapter("🗺️","Our map",mapSection()),chapter("🏡","Dream home",homeDesignSection())]}
 /* The Aboagye home: one vision statement and the pillars you live by */
 const HOME0={stmt:"A home that belongs to God, where love is spoken every day, and where our science, music and faith lift the poor, the disabled, and the brilliant but needy.",
   pillars:[{id:"p1",e:"🙏",t:"God first",d:"We pray together every night. Big decisions start on our knees."},
@@ -5179,7 +5361,7 @@ function viewUs(){
   const av=done=>h("div",{class:"avs"},[ME,PARTNER].map(x=>h("i",{class:done(x)?"on":""},(nm(x)[0]||"?"))));
   const w=ME,oo=PARTNER,stat=(a,b,doneTxt,todo)=>a&&b?doneTxt:a?"Waiting for "+nm(oo):b?nm(oo)+" is done. Your turn":todo;
   const ttk=gkey(k,gameRound("tot",k)),tA=(tt[w]||[]).length===5,tB=(tt[oo]||[]).length===5,cards=[];let waitN=0;
-  US.letters.filter(l=>l.to===ME&&!l.openedAt).slice(0,2).forEach(l=>cards.push(h("button",{type:"button",class:"pc tap",style:"--c:#2d6fb8",onclick:()=>openLetter(l)},h("div",{class:"pcrow"},h("div",{class:"pctext"},h("span",{class:"k"},"Waiting for you"),h("span",{class:"tx"},"A letter from "+nm(l.from))),emo("💌",56,true)),h("div",{class:"foot"},h("span",{class:"hint"},l.openWhen?"Open when "+l.openWhen:"Read anytime"),h("span",{class:"go"},"Open")))));
+  US.letters.filter(l=>l.to===ME&&!l.openedAt&&!letterLocked(l)).slice(0,2).forEach(l=>cards.push(h("button",{type:"button",class:"pc tap",style:"--c:#2d6fb8",onclick:()=>openLetter(l)},h("div",{class:"pcrow"},h("div",{class:"pctext"},h("span",{class:"k"},"Waiting for you"),h("span",{class:"tx"},"A letter from "+nm(l.from))),emo("💌",56,true)),h("div",{class:"foot"},h("span",{class:"hint"},l.openWhen?"Open when "+l.openWhen:"Read anytime"),h("span",{class:"go"},"Open")))));
   if(weekDue()||weekReveal()){const st=checkinState("w"+curWk());cards.push(h("button",{type:"button",class:"pc tap",style:"--c:#3f8a4f",onclick:()=>weekSheet()},h("div",{class:"pcrow"},h("div",{class:"pctext"},h("span",{class:"k"},"Sunday check-in · "+wkLabel(curWk()).replace("Week of ","")),h("span",{class:"tx"},st.mine?"You both finished. See each other's week":"Look back on the week together")),emo("☀️",56,true)),h("div",{class:"foot"},h("span",{class:"hint"},st.mine?"Unlocked":st.theirs?nm(PARTNER)+" already did theirs":"About 10 minutes"),h("span",{class:"go"},st.mine?"See":"Start"))))}
   if(backupDue()&&!PREVIEW)cards.push(h("button",{type:"button",class:"pc tap",style:"--c:#2b7bb9",onclick:ev=>backupNow(ev.currentTarget.querySelector(".go"))},h("div",{class:"pcrow"},h("div",{class:"pctext"},h("span",{class:"k"},"Once a month"),h("span",{class:"tx"},"Back up everything you two have saved")),emo("💾",56,true)),h("div",{class:"foot"},h("span",{class:"hint"},lastBackup()?"Last one "+ago(lastBackup()):"Takes a few seconds"),h("span",{class:"go"},"Back up"))));
   {const rm=recapDue();if(rm)cards.push(h("button",{type:"button",class:"pc tap",style:"--c:#4b5bc4",onclick:()=>recapSheet(rm)},h("div",{class:"pcrow"},h("div",{class:"pctext"},h("span",{class:"k"},"Your "+monthName(rm).split(" ")[0]+" recap"),h("span",{class:"tx"},"Your month together in numbers")),emo("📊",56,true)),h("div",{class:"foot"},h("span",{class:"hint"},"Prayer, reading, wins"),h("span",{class:"go"},"See"))))}
@@ -5208,6 +5390,7 @@ function viewUs(){
     out.push(coupleStrip());
     {const bb=bigBanner();if(bb)out.push(bb)}
     if(gotEl)out.push(h("div",{class:"ju"},gotEl));
+    out.push(rightNow());
     out.push(librarySection());
     out.push(chapter("🙏","Pray and read",faithSection()));
   }
@@ -5452,7 +5635,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-a";
+const APP_VERSION="2026-12-08-b";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
