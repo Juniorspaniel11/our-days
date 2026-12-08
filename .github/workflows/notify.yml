@@ -23,8 +23,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: server/package-lock.json
       # A failing step doesn't fail the whole run, so GitHub doesn't email on every attempt.
       # Problems are reported once instead, by the "Report a problem" step below.
       - name: Install
