@@ -32,9 +32,10 @@ jobs:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           LOOP_MIN: "55"
         run: node notify.js
-      # start the next run right away, so checks keep going every few minutes (the hourly schedule is the backup)
+      # start the next run right away, so checks keep going every few minutes (the 5-minute schedule is the backup).
+      # Only after a successful run: a failing run must not restart itself over and over.
       - name: Keep the loop going
-        if: always()
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run notify.yml --ref main --repo ${{ github.repository }} || true
