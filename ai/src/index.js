@@ -66,16 +66,25 @@ Use TODAY from the app data to resolve words like tomorrow, Friday, next week, B
 function cleanMsgs(m) {
   return (Array.isArray(m) ? m : []).slice(-12).map(x => ({ role: x.role === "assistant" ? "assistant" : "user", content: String(x.content || "").slice(0, 4000) })).filter(x => x.content);
 }
-async function run(env, messages, maxTokens) {
-  let lastErr;
-  for (const model of MODELS) {
+function textOf(r) {
+  if (r == null) return "";
+  if (typeof r === "string") return r;
+  let t = r.response !== undefined ? r.response : r.choices && r.choices[0] && r.choices[0].message ? r.choices[0].message.content : r.output_text !== undefined ? r.output_text : r.result;
+  if (Array.isArray(t)) t = t.map(x => typeof x === "string" ? x : x.text || "").join("");
+  if (t && typeof t === "object") t = JSON.stringify(t);
+  return String(t || "").replace(/^```(?:json)?\s*|\s*```$/g, "").trim();
+}
+async function run(env, messages, maxTokens, only) {
+  const errs = [];
+  for (const model of only ? [only] : MODELS) {
     try {
-      const r = await env.AI.run(model, { messages, max_tokens: maxTokens, temperature: 0.6 });
-      const t = r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content) || r.output_text || r.result);
-      if (t && String(t).trim()) return { text: String(t).trim(), model };
-    } catch (e) { lastErr = e; }
+      const t0 = Date.now(), r = await env.AI.run(model, { messages, max_tokens: maxTokens, temperature: 0.6 });
+      const t = textOf(r);
+      if (t) return { text: t, model, ms: Date.now() - t0 };
+      errs.push(model + ": empty " + JSON.stringify(r).slice(0, 200));
+    } catch (e) { errs.push(model + ": " + String(e.message || e).slice(0, 200)); }
   }
-  throw lastErr || new Error("no answer");
+  const e = new Error("no answer"); e.errs = errs; throw e;
 }
 
 export default {
@@ -99,10 +108,12 @@ export default {
     const mode = MODES[body.mode] ? body.mode : "us";
     const sys = BASE + "\n\n" + MODES[mode] + "\n\nAPP DATA (JSON):\n" + String(body.context || "{}").slice(0, 14000);
     try {
-      const out = await run(env, [{ role: "system", content: sys }, ...cleanMsgs(body.messages)], mode === "say" ? 300 : 700);
-      return json({ text: out.text, model: out.model }, 200, cors);
+      const only = body.model && /^@cf\/[\w.\/-]+$/.test(body.model) ? body.model : null;
+      const out = await run(env, [{ role: "system", content: sys }, ...cleanMsgs(body.messages)], mode === "say" ? 600 : 1200, only);
+      return json({ text: out.text, model: out.model, ms: out.ms }, 200, cors);
     } catch (e) {
-      return json({ error: "The assistant is busy or out of free answers for today. Try again in a bit." }, 503, cors);
+      console.log("AI failed", JSON.stringify(e.errs || String(e)));
+      return json({ error: "The assistant is busy or out of free answers for today. Try again in a bit.", detail: e.errs }, 503, cors);
     }
   }
 };
