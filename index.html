@@ -1484,6 +1484,15 @@ body:has(#sheet:not([hidden])) .aifab,body:has(.yrov) .aifab,body:has(.winov) .a
 .rdsc{font-size:11px;color:#ffd36b;letter-spacing:1px}.rdfoot{display:flex;justify-content:space-between;align-items:center;margin-top:4px}.rddl{font-style:normal;font-size:12px;font-weight:850;padding:3px 9px;border-radius:99px;background:rgba(125,255,196,.15)}.rddl.soon{background:#ff8a3d;color:#fff}.rdopen{font-style:normal;font-weight:900;font-size:13px;color:#7dffc4}
 .rdact{display:flex;border-top:1px solid rgba(125,255,196,.15)}.rdact button{flex:1;border:0;background:none;color:#cfffe8;font:inherit;font-size:13px;font-weight:800;padding:9px;cursor:pointer}.rdact button+button{border-left:1px solid rgba(125,255,196,.15)}
 .rdedit{position:relative;align-self:flex-start;border:0;background:none;color:#9fe9c8;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:0}
+/* coming up: one compact row */
+.cuw .sechead{margin-bottom:8px}.cucount{font-size:12px;font-weight:900;padding:3px 9px;border-radius:99px;background:rgba(255,111,145,.18);color:#ff8fb1}
+.curow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;scroll-snap-type:x proximity}.curow::-webkit-scrollbar{display:none}
+.cut{flex:0 0 auto;width:124px;min-height:118px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;border-radius:20px;padding:10px 11px;font:inherit;text-align:left;color:#fff;cursor:pointer;
+ background:radial-gradient(120% 90% at 0 0,rgba(255,255,255,.25),transparent 50%),linear-gradient(150deg,var(--cdc),color-mix(in srgb,var(--cdc) 55%,#120a30));box-shadow:0 10px 20px -12px var(--cdc)}
+.cut.soon{box-shadow:0 0 0 2px #ffd36b,0 10px 22px -10px var(--cdc)}.cut.pers{background:radial-gradient(120% 90% at 0 0,rgba(255,255,255,.25),transparent 50%),linear-gradient(150deg,#c2387a,#7d4bea)}
+.cue{margin-bottom:2px}.cun{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.1}.cun.pin{font-size:15px;color:#ffd27a}
+.cutl{font-size:13px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cud{font-size:11.5px;opacity:.8;margin-top:auto}
+.cut.add{align-items:center;justify-content:center;background:transparent;border:2px dashed var(--line);color:var(--muted);box-shadow:none;width:96px}.cut.add b{font-size:26px}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -2460,28 +2469,15 @@ function countdownStrip(pid){
   if(pid===ME)inMoney(ME,()=>toBuy()).filter(x=>!x.bought&&x.when&&x.when>=t).forEach(x=>{const n=daysBetween(t,x.when);all.push({c:{date:x.when,title:x.name,kind:"personal",e:"🛍️"},n,title:x.name,col:"#d9468f",kick:"🎉 To buy",pers:true,open:()=>{ui.mctxSheet=ME;toBuySheet(x)}})});
   all.forEach(x=>{if(x.c&&(x.c.kind==="personal"||x.c.kind==="holiday")){x.pers=true;if(!/^🎉/.test(x.kick||""))x.kick="🎉 "+(x.c.kind==="holiday"?"Holiday":"Personal")}});
   all.sort((a,b)=>(a.pin?-1:0)-(b.pin?-1:0)||(a.n??-1)-(b.n??-1));
-  {const hol=nextHoliday(t);if(hol){const n=daysBetween(t,hol.date),it={c:{date:hol.date,title:hol.name,kind:"holiday",e:HOLE[hol.name]||"🇺🇸"},n,title:hol.name,col:"#3a4a8c",kick:"US holiday",open:holidaysSheet};
-    let ix=all.findIndex(x=>!x.pin&&x.c&&x.c.date>hol.date);if(ix<0)ix=all.length;all.splice(ix,0,it)}}
   const used=new Set(all.filter(x=>x.col).map(x=>x.col));let pi=0;
   all.forEach(x=>{if(x.col)return;let tries=0;while(used.has(PAL[pi%PAL.length])&&tries<PAL.length){pi++;tries++}x.col=PAL[pi%PAL.length];used.add(x.col);pi++});
-  const big=all.slice(0,2),rest=all.slice(2);
-  const sec=h("section",null,h("div",{class:"sechead"},h("h2",{class:"sh3",style:"--shc:#ff6f91"},h("span",{class:"shi"},emo("⏳",24,false)),"Coming up"),h("button",{type:"button",class:"link",onclick:()=>addCountdownSheet(pid)},"+ Countdown")));
-  if(!all.length){sec.appendChild(h("p",{class:"empty"},"No countdowns yet. Add a deadline, presentation or visit."));return sec}
-  sec.appendChild(h("div",{class:"cdgrid"},big.map(it=>it.pin
-    ?h("button",{type:"button",class:"cd pin",style:"--cdc:"+it.col,onclick:it.open},h("span",{class:"kick",style:"color:#ffd27a"},"Priority · no deadline"),
-      h("span",{class:"ttl"},it.title),h("span",{class:"dt"},it.proj.next?"Next: "+it.proj.next:"Tap to add the next step"))
-    :h("button",{type:"button",class:"cd"+(it.pers?" pers":""),style:"--cdc:"+it.col,onclick:it.open},
-      it.n<=7?h("span",{class:"soonchip"},it.n===0?"Today":"This week"):null,h("span",{class:"cdemo"},emo(it.c.e||kwEmoji(it.title)||CD_EMOJI[it.c.src==="project"?"project":(CDT[it.c.kind]?it.c.kind:"other")],34,false)),h("span",{class:"kick"},it.kick),
-      h("span",{class:"num"},it.n===0?"Today":String(it.n)),it.n===0?null:h("span",{class:"unit"},it.n===1?"day left":"days left"),
-      h("span",{class:"ttl"},it.title),h("span",{class:"dt"},shortDate(it.c.date))))));
-  if(rest.length){
-    const shown=ui.cdAll?rest:rest.slice(0,4),list=h("div",{class:"cdlist"});
-    shown.forEach(it=>list.appendChild(h("button",{type:"button",class:"cdrow"+(it.pers?" pers":""),style:"--cdc:"+it.col,onclick:it.open},
-      h("span",{class:"ttl"},h("span",{class:"inemo"},emo((it.c&&it.c.e)||kwEmoji(it.title)||(it.pin?"📌":CD_EMOJI[it.c&&CDT[it.c.kind]?it.c.kind:"other"]),22,false)),it.title,h("small",null,it.pin?"Priority · no deadline":it.kick+" · "+longDate(it.c.date))),
-      it.pin?h("span",{class:"n"},"Pinned"):h("span",{class:"n"},it.n===0?"Today":String(it.n),it.n===0?null:h("small",null,it.n===1?"day left":"days left")))));
-    if(rest.length>4)list.appendChild(h("button",{type:"button",class:"link",style:"align-self:flex-start",onclick:()=>{ui.cdAll=!ui.cdAll;render()}},ui.cdAll?"Show less":"Show "+(rest.length-4)+" more"));
-    sec.appendChild(list);
-  }
+  const sec=h("section",{class:"cuw"},h("div",{class:"sechead"},h("h2",{class:"sh3",style:"--shc:#ff6f91"},h("span",{class:"shi"},emo("⏳",24,false)),"Coming up"),h("span",{class:"cucount"},all.length?all.length+"":"")));
+  const add=h("button",{type:"button",class:"cut add tap",onclick:()=>addCountdownSheet(pid),"aria-label":"Add a countdown"},h("b",null,"＋"),h("small",null,"Countdown"));
+  if(!all.length){sec.appendChild(h("div",{class:"curow"},add,h("p",{class:"empty",style:"margin:0;align-self:center"},"Deadlines, talks and trips land here.")));return sec}
+  sec.appendChild(h("div",{class:"curow"},all.map(it=>{const e=it.pin?"📌":(it.c.e||kwEmoji(it.title)||CD_EMOJI[it.c.src==="project"?"project":(CDT[it.c.kind]?it.c.kind:"other")]),soon=!it.pin&&it.n<=7;
+    return h("button",{type:"button",class:"cut tap"+(soon?" soon":"")+(it.pers?" pers":""),style:"--cdc:"+it.col,onclick:it.open},
+      h("span",{class:"cue"},emo(e,24,false)),it.pin?h("span",{class:"cun pin"},"Priority"):h("span",{class:"cun"},it.n===0?"Today":it.n===1?"1 day":it.n<60?it.n+" days":ymLeft(t,it.c.date)),
+      h("span",{class:"cutl"},it.title),h("small",{class:"cud"},it.pin?(it.proj.next?"Next: "+it.proj.next:"No deadline"):shortDate(it.c.date)))}),add));
   return sec;
 }
 function pinProjSheet(pid,x){
@@ -2603,7 +2599,7 @@ function todayHero(pid){
   return h("section",{class:"dhero"},
     h("div",{class:"dhtop"},h("div",null,h("small",null,(ro?nm(pid)+"'s day":"Your day")+" · "+DAYS[parseKey(k).getDay()]),h("h2",null,!tot?"A fresh day":left?left+(left===1?" thing to go":" things to go"):"All done 🎉"),
         h("span",{class:"dsub"},!tot?(ro?"Nothing added yet. "+nm(pid)+" sees these examples.":"Here's how your day can look. Tap ＋ on an example or add your own below."):left?dn+" done so far."+(ro?"":" Tap ✓ to tick or untick, ⋯ for more 💪"):"Everything ticked. Enjoy your evening.")),
-      h("div",{class:"dhr"},h("div",{class:"dring",style:"--p:"+pc},h("span",null,pc+"%")),ro?null:h("button",{type:"button",class:"didit2 tap"+(tot&&!left?" pulse":""),onclick:winSheet,"aria-label":"I did it, celebrate a win"},"🎉 I did it"))),
+      h("div",{class:"dhr"},h("div",{class:"dring",style:"--p:"+pc},h("span",null,pc+"%")))),
     list.length?tiles:h("div",{class:"dtiles"},[["Morning quiet time","Morning","todo"],["Read for class","To do · anytime","todo"],["Call "+(partnerOf(pid)&&P(partnerOf(pid))?nm(partnerOf(pid)):"someone")+" 💞","Evening","todo"]].map(([t,sub],i)=>
       h("div",{class:"dt exmp",style:"--tc:"+DPAL[i]},h("button",{type:"button",class:"dtick",disabled:ro,"aria-label":"Add "+t+" to today",onclick:()=>{if(ro)return;addTask(pid,k,t);render();toast("Added for today ✓",t)}},"＋"),
         h("div",{class:"dtx"},h("small",null,sub),h("b",null,t),h("span",{class:"exl"},ro?"Example · "+nm(pid)+" sees this until adding their own":"Example · tap ＋ to add"))))),
@@ -4303,8 +4299,8 @@ function focusPaint(){const z=focusNow(),on=plainNm(PARTNER);
           h("small",{class:"fcs"},z.phase==="break"?"☕ Break · stretch, water, then back":z.inn(ME)&&z.inn(PARTNER)?"Side by side with "+on:z.inn(ME)?"Waiting for "+on+" to join":on+" is focusing"),
           z.inn(ME)?h("button",{type:"button",class:"fq gh tap",onclick:focusLeave},z.phase==="break"?"Done":"Stop for me"):h("button",{type:"button",class:"fq tap",onclick:focusJoin},"Join "+on))}}
     if(z){const t=c.querySelector(".fct");if(t)t.textContent=(z.phase==="break"?"☕ ":"")+mmss(z.left);c.querySelectorAll(".fr1").forEach(r=>r.setAttribute("stroke-dasharray",(z.phase==="break"?100:Math.round(z.pct*100))+" 100"))}})}
-function liveUpdate(){if(!DB||!CID||!PARTNER)return;try{touchPaint();focusPaint();focusRoomPaint();focusPill();document.querySelectorAll(".froom").forEach(c=>{const z=focusNow(),k=z?z.f.id+z.phase+z.inn(ME)+z.inn(PARTNER)+Math.floor(z.left/60000):"none";if(c.dataset.k!==k){c.dataset.k=k;c.replaceWith(focusCardBig())}});winCheck();annivCheck();aiFab()}catch(e){console.warn(e)}}
-function rightNow(){return chapter("💞","Right now",h("section",{class:"ju rnow"},touchCard(),focusCardBig(),h("div",{class:"rngrid one"},winCard()),h("button",{type:"button",class:"notebtn tap",onclick:noteLaterSheet},h("span",null,"💌"),h("b",null,"Send a note"),h("small",null,"now or later"))))}
+function liveUpdate(){if(!DB||!CID||!PARTNER)return;try{touchPaint();focusPaint();focusRoomPaint();focusPill();document.querySelectorAll(".froom").forEach(c=>{const z=focusNow(),k=z?z.f.id+z.phase+z.inn(ME)+z.inn(PARTNER)+Math.floor(z.left/60000):"none";if(c.dataset.k===undefined){c.dataset.k=k;return}if(c.dataset.k!==k){const n=focusCardBig();n.dataset.k=k;c.replaceWith(n)}});winCheck();annivCheck();aiFab()}catch(e){console.warn(e)}}
+function rightNow(){return chapter("💞","Right now",h("section",{class:"ju rnow"},touchCard(),h("button",{type:"button",class:"notebtn tap",onclick:noteLaterSheet},h("span",null,"💌"),h("b",null,"Send a note"),h("small",null,"now or later"))))}
 
 /* ---------- our map: places together, dream trips, cities we might live in (us/map) ---------- */
 const PINK={been:["💞","Been together","#ff5d8f"],dream:["✈️","Dream trip","#8f6bff"],live:["🏡","Could live here","#1fb37a"],spot:["📍","Our spot","#ffae3d"]};
@@ -6249,7 +6245,6 @@ function viewUs(){
     out.push(chapter("🏠","Our room",top));
     out.push(chapter("🎯","Do together",growSection()));
     out.push(chapter("🧪","Lab of us",labSection()));
-    out.push(chapter("🎵","Just us",justUs()));
     out.push(chapter("🎲","Games",playSection(k)));
   }else{
     out.push(coupleStrip());
@@ -6504,7 +6499,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-n";
+const APP_VERSION="2026-12-08-o";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
