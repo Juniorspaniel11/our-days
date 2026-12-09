@@ -1313,6 +1313,26 @@ html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .annivbn.big{background:linear-gradient(120deg,#b8860b,#e0306f 55%,#8f4bea)}.annivbn .anve{font-size:28px}.annivbn div{flex:1}.annivbn b{display:block;font-size:17px}.annivbn small{opacity:.92}.annivbn button{border:0;background:rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer}
 @media (min-width:1000px){.annivbn{left:auto;right:24px;width:380px}}
 body.anniv{background-image:radial-gradient(60% 40% at 10% 0,rgba(255,111,145,.22),transparent 60%),radial-gradient(50% 40% at 100% 10%,rgba(224,162,30,.2),transparent 60%)!important;background-attachment:fixed}
+/* ✨ ask our days */
+.aifab{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:7000;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 45%),conic-gradient(from 200deg,#ff5fa2,#ffb03b,#8f6bff,#3fd0c9,#ff5fa2);box-shadow:0 14px 30px -8px rgba(143,107,255,.8),0 0 0 3px rgba(255,255,255,.18)}
+.aifab img,.aifab .emo{filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+@media (min-width:1000px){.aifab{bottom:28px;right:28px}}
+body:has(#sheet:not([hidden])) .aifab,body:has(.yrov) .aifab,body:has(.winov) .aifab{display:none}
+.aiscope{display:flex;gap:6px;padding:4px;border-radius:99px;background:rgba(127,127,160,.14);width:max-content}.aiscope button{border:0;border-radius:99px;padding:7px 14px;font:inherit;font-weight:800;font-size:13.5px;background:none;color:var(--muted);cursor:pointer}.aiscope button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.aimodes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}.aimodes::-webkit-scrollbar{display:none}
+.aimode{flex:0 0 auto;display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 13px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}.aimode[aria-pressed="true"]{border-color:transparent;color:#fff;background:linear-gradient(120deg,#8f6bff,#ff5fa2)}
+.ailist{display:flex;flex-direction:column;gap:8px;max-height:52vh;min-height:220px;overflow-y:auto;padding:6px 2px}
+.aib{max-width:86%;padding:10px 13px;border-radius:18px;font-size:15px;line-height:1.45}.aib p{margin:0 0 6px}.aib p:last-child{margin:0}
+.aib.me{align-self:flex-end;color:#fff;background:linear-gradient(120deg,#8f6bff,#c46bff);border-bottom-right-radius:6px}
+.aib.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.aiwho{display:block;font-size:11px;font-weight:850;opacity:.85;margin-bottom:2px}
+.aib.act{display:flex!important;flex-direction:row!important;text-align:left;align-items:center;gap:10px;max-width:100%;width:100%;border:1.5px solid #8f6bff;background:linear-gradient(120deg,rgba(143,107,255,.14),rgba(255,95,162,.1))}.aiae{font-size:24px}.aiat{flex:1;display:flex;flex-direction:column}.aiat small{color:var(--muted)}
+.aiadd{border:0;border-radius:99px;padding:8px 14px;font:inherit;font-weight:850;color:#fff;cursor:pointer;background:linear-gradient(120deg,#8f6bff,#ff5fa2)}.aiok{font-weight:850;color:#1fae7a}
+.typing{display:flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:tdot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes tdot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.aiempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 6px}.aiempty b{font-size:19px}.aiempty small{color:var(--muted);max-width:300px}
+.aisugs{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:8px}.aisug{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.aibar{display:flex;gap:8px;align-items:flex-end}.sheet .aiin,.aiin{flex:1;min-height:46px!important;height:46px;max-height:140px;resize:none}.aisend{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:0;color:#fff;font-size:20px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#8f6bff,#ff5fa2)}.aisend:disabled{opacity:.5}
+.aiclear{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;align-self:center}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -4128,7 +4148,7 @@ function focusPaint(){const z=focusNow(),on=plainNm(PARTNER);
           h("small",{class:"fcs"},z.phase==="break"?"☕ Break · stretch, water, then back":z.inn(ME)&&z.inn(PARTNER)?"Side by side with "+on:z.inn(ME)?"Waiting for "+on+" to join":on+" is focusing"),
           z.inn(ME)?h("button",{type:"button",class:"fq gh tap",onclick:focusLeave},z.phase==="break"?"Done":"Stop for me"):h("button",{type:"button",class:"fq tap",onclick:focusJoin},"Join "+on))}}
     if(z){const t=c.querySelector(".fct");if(t)t.textContent=(z.phase==="break"?"☕ ":"")+mmss(z.left);c.querySelectorAll(".fr1").forEach(r=>r.setAttribute("stroke-dasharray",(z.phase==="break"?100:Math.round(z.pct*100))+" 100"))}})}
-function liveUpdate(){if(!DB||!CID||!PARTNER)return;try{touchPaint();focusPaint();winCheck();annivCheck()}catch(e){console.warn(e)}}
+function liveUpdate(){if(!DB||!CID||!PARTNER)return;try{touchPaint();focusPaint();winCheck();annivCheck();aiFab()}catch(e){console.warn(e)}}
 function rightNow(){return chapter("💞","Right now",h("section",{class:"ju rnow"},touchCard(),h("div",{class:"rngrid"},winCard(),focusCard()),h("button",{type:"button",class:"notebtn tap",onclick:noteLaterSheet},h("span",null,"💌"),h("b",null,"Send a note"),h("small",null,"now or later"))))}
 
 /* ---------- our map: places together, dream trips, cities we might live in (us/map) ---------- */
@@ -4412,6 +4432,92 @@ function noteLaterSheet(){let when="now";const o=PARTNER,on=plainNm(o);juSheet("
       DR.nl="";closeSheet();toast(when==="later"?"⏰ Scheduled":"Sent 💌",when==="later"?on+" gets it "+new Date(at).toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"}):on+" gets it as a notification")}},when==="later"?"⏰ Schedule it":"💌 Send"),
     mine.length?h("div",{class:"rrpast"},h("small",{class:"lgq"},"Scheduled"),mine.map(n=>h("div",{class:"rragree"},h("small",null,new Date(n.sendAt).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})),h("span",null,n.body),
       h("button",{type:"button",class:"bkx",onclick:()=>{DB.doc("couples/"+CID+"/nudges/"+n.id).delete().catch(syncErr);toast("Cancelled","")}},"×")))):null]})}
+/* ===================== ✨ Ask Our Days: the AI assistant (talks to our private Cloudflare gateway) ===================== */
+let AI_URL="";/* set after the gateway is deployed */
+const AIMODES=[["us","💞","Us"],["say","⚡","Just say it"],["data","🗂️","Our data"],["research","🎓","Research"],["surprise","🎲","Surprise me"]];
+let aiMode="us",aiShared=false,aiBusy=false;
+const aiPriv=()=>lsGet("od-ai-"+ME,[]),aiPrivSet=a=>lsSet("od-ai-"+ME,a.slice(-30));
+const aiSharedMsgs=()=>((US.aichat||{}).msgs||[]).slice(-40);
+function aiContext(shared){const t=todayK(),o=PARTNER,safe=f=>{try{return f()}catch(e){return undefined}},cut=(a,n)=>(a||[]).slice(0,n);
+  const ctx={today:t,weekday:DAYS[parseKey(t).getDay()],asker:plainNm(ME),partner:plainNm(o),cities:{[plainNm(ME)]:P(ME).city,[plainNm(o)]:(P(o)||{}).city},
+    together_since:US.main.since||null,days_together:togetherDays(),next_visit:safe(()=>{const v=nextVisit();return v?{title:v.title,date:v.date}:null}),
+    needs_today:{[plainNm(ME)]:safe(()=>(needOf(ME)||[])[1]),[plainNm(o)]:safe(()=>(needOf(o)||[])[1])},
+    my_tasks_today:safe(()=>(day(ME,t).tasks||[]).map(x=>(x.d?"[done] ":"")+x.t)),
+    countdowns:safe(()=>[...(P(ME).countdowns||[]),...(S.shared.countdowns||[])].filter(c=>c.date&&c.date>=t).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,10).map(c=>({title:c.title,date:c.date,kind:c.kind}))),
+    my_money:safe(()=>{const m=myMoney(),mk=mKey(),L=ents(m.spend).filter(x=>x.mk===mk&&!x.skip),by={};L.forEach(x=>{by[x.cat]=(by[x.cat]||0)+(+x.amt||0)});
+      return {month:mk,income_monthly:ents(m.income).map(x=>({name:x.name,amt:x.amt})),bills:ents(m.bills).filter(b=>b.name).map(b=>({name:b.name,amt:b.amt,day:b.day,sub:!!b.sub})),
+        spent_this_month_by_category:by,spending_entries_this_month:cut(L.map(x=>({amt:x.amt,cat:x.cat,note:x.note})),40),to_buy:ents(m.tobuy).filter(x=>!x.bought).map(x=>({name:x.name,est:x.est,when:x.when}))}}),
+    partner_money_summary:safe(()=>(P(o)||{}).moneySum||null),
+    bible:safe(()=>{const pl=bplan();return pl?{reading:pl[1],chapters:pl[3],read_by_me:bRead(ME),read_by_partner:bRead(o)}:null}),
+    books_finished:safe(()=>ents(BIB().finished).filter(b=>b.name).map(b=>b.name)),
+    prayer_requests_open:safe(()=>cut(PP().filter(x=>!x.answered).map(x=>x.text),15)),
+    wins_last_30_days:safe(()=>winsAll().filter(w=>Date.now()-w.at<30*864e5).map(w=>({who:plainNm(w.from),what:winK(w.k)[2],note:w.t}))),
+    our_story:safe(()=>cut(storyAll().map(x=>({date:x.date,what:x.t,note:x.note})),20)),
+    bucket_list:safe(()=>ents(UD("bucket").items).map(x=>(x.done?"[done] ":"")+x.t)),
+    dictionary:safe(()=>ents(UD("dict").words).map(x=>x.w+": "+x.m)),
+    songs:safe(()=>ents(UD("songs").songs).map(x=>x.t+(x.a?" by "+x.a:""))),
+    big_decisions:safe(()=>ents(UD("decisions").items).map(x=>({q:x.q,options:x.opts,chosen:x.chosen||null}))),
+    places:safe(()=>pinsAll().map(x=>x.name+" ("+(PINK[x.kind]||PINK.spot)[1]+")")),
+    road_to_dr:safe(()=>({[plainNm(ME)]:DRD(ME).date||null,[plainNm(o)]:DRD(o).date||null})),
+    research_papers:safe(()=>cut((P(ME).papers||[]).map(x=>({title:x.title,stage:x.stage,journal:x.journal})),12))};
+  if(!shared){ctx.my_private_load_last_14_days=safe(()=>{const L=ledger(),out={};for(let i=0;i<14;i++){const k=addDays(t,-i);if(L[k])out[k]={sleep_h:L[k].s,day:L[k].l,mood_1to5:L[k].m!=null?L[k].m+1:null,tags:L[k].tags}}return out});
+    ctx.partner_care_phase_today=safe(()=>{const C=partnerCycle(o);return C?C.ph:null})}
+  return JSON.stringify(ctx,(k,v)=>v===undefined||v===null||(Array.isArray(v)&&!v.length)?undefined:v)}
+async function aiAsk(text){if(aiBusy)return;const msgs=(aiShared?aiSharedMsgs():aiPriv()).map(m=>({role:m.role,content:m.content}));
+  const mine={role:"user",content:text,by:ME,at:Date.now(),mode:aiMode};
+  if(aiShared)saveUsDoc("aichat",{msgs:aiSharedMsgs().concat(mine).slice(-40)});else aiPrivSet(aiPriv().concat(mine));
+  aiBusy=true;refreshSheet();
+  let reply;try{if(!AI_URL)throw new Error("The assistant is still being set up. Almost there.");
+    const tok=await firebase.auth().currentUser.getIdToken();
+    const r=await fetch(AI_URL+"/ask",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tok},body:JSON.stringify({cid:CID,mode:aiMode,context:aiContext(aiShared),messages:aiMode==="say"?[{role:"user",content:text}]:msgs.concat({role:"user",content:text})})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong ("+r.status+")");reply=j.text}
+  catch(e){reply="⚠️ "+(e.message||"Couldn't reach the assistant. Check your connection.")}
+  aiBusy=false;
+  const bot={role:"assistant",content:reply,at:Date.now(),mode:aiMode,for:ME};
+  if(aiShared)saveUsDoc("aichat",{msgs:aiSharedMsgs().concat(mine,bot).filter((m,i,a)=>a.findIndex(z=>z.at===m.at&&z.role===m.role)===i).slice(-40)});else aiPrivSet(aiPriv().concat(bot));
+  refreshSheet()}
+function aiAction(txt){let j;try{j=JSON.parse((txt.match(/\{[\s\S]*\}/)||[""])[0])}catch(e){return null}if(!j||!j.type)return null;return j}
+function aiActLabel(j){const $=v=>v!=null&&v!==""?money2(+v):"";const C=x=>((BCATS.find(c=>c[0]===x)||BCATS[8])[2]);
+  return {task:["✅","To do: "+j.title,j.date&&j.date!==todayK()?shortDate(j.date):"Today"],bill:["🔁","Bill: "+j.name,$(j.amount)+" a month · due day "+(j.day||1)+" "+C(j.category)],spend:["🛒","Spent: "+$(j.amount),(j.note||"")+" "+C(j.category)],
+    income:["💵","Money in: "+j.name,$(j.amount)+" a month"],tobuy:["🛍️","To buy: "+j.name,[j.estimate?"≈ "+$(j.estimate):"",j.date?shortDate(j.date):""].filter(Boolean).join(" · ")],
+    countdown:["⏳","Countdown: "+j.title,j.date?fullDate(j.date):""],bucket:["🪣","Bucket list: "+j.title,""],moment:["📖","Our story: "+j.title,j.date?fullDate(j.date):""]}[j.type]}
+function aiDo(j){const t=todayK(),okD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d:"",num=v=>Math.max(0,Math.round((+v||0)*100)/100),txt=v=>String(v||"").trim().slice(0,80);
+  const words=[j.title,j.name,j.note].filter(Boolean).join(" ");if(words&&!noSensitive(words))return false;
+  inMoney(ME,()=>{switch(j.type){
+    case "task":addTask(ME,okD(j.date)||t,txt(j.title));break;
+    case "bill":saveMoney({bills:{[uid()]:{name:txt(j.name),amt:num(j.amount),cat:j.category||"home",day:Math.min(31,Math.max(1,+j.day||1)),by:ME,at:Date.now(),from:mKey()}}});setTimeout(autoBills,600);break;
+    case "spend":saveMoney({spend:{[uid()]:{cat:j.category||"other",amt:num(j.amount),note:txt(j.note),by:ME,at:Date.now(),mk:mKey()}}});break;
+    case "income":saveMoney({income:{[uid()]:{name:txt(j.name),amt:num(j.amount),by:ME,at:Date.now()}}});break;
+    case "tobuy":saveMoney({tobuy:{[uid()]:{name:txt(j.name),est:num(j.estimate),when:okD(j.date),note:"",at:Date.now()}}});break;
+    case "countdown":P(ME).countdowns=P(ME).countdowns||[];P(ME).countdowns.push({id:uid(),by:ME,title:txt(j.title),date:okD(j.date)||t,time:"",kind:"personal",color:"",checkpoints:[]});persist();break;
+    case "bucket":saveUsDoc("bucket",{items:{[uid()]:{t:txt(j.title),e:kwEmoji(j.title)||"✨",by:ME,at:Date.now(),done:false}}});break;
+    case "moment":saveUsDoc("story",{events:{[uid()]:{t:txt(j.title),date:okD(j.date)||t,e:"💞",note:"",by:ME,at:Date.now()}}});break;
+    default:return false}});return true}
+function aiBubble(m){const me=m.role==="user",who0=me?(m.by===ME?"You":plainNm(m.by)):"✨";
+  if(!me&&m.mode==="say"){const j=aiAction(m.content);if(j&&j.type!=="unknown"){const L=aiActLabel(j);if(L){const done=lsGet("od-aidone",{})[m.at];
+    return h("div",{class:"aib bot act"},h("span",{class:"aiae"},L[0]),h("div",{class:"aiat"},h("b",null,L[1]),L[2]?h("small",null,L[2]):null),
+      done?h("span",{class:"aiok"},"Added ✓"):h("button",{type:"button",class:"aiadd tap",onclick:ev=>{if(aiDo(j)){const d=lsGet("od-aidone",{});d[m.at]=1;lsSet("od-aidone",d);hearts(ev.currentTarget,8);toast(L[0]+" Added",L[1]);refreshSheet()}}},"Add it"))}}
+    if(j&&j.reply)return h("div",{class:"aib bot"},j.reply)}
+  const box=h("div",{class:"aib "+(me?"me":"bot")},me&&aiShared?h("small",{class:"aiwho"},who0):null);
+  String(m.content||"").split(/\n+/).forEach(line=>{const p=h("p");line.replace(/^\s*[-*•]\s+/,"• ").split(/(\*\*[^*]+\*\*)/).forEach(seg=>p.append(/^\*\*.+\*\*$/.test(seg)?h("b",null,seg.slice(2,-2)):document.createTextNode(seg)));box.append(p)});return box}
+const AISUG={us:["Plan a FaceTime date for Friday","What can I do to cheer "+"her"+" up this week?","Write me an anniversary message"],say:["Rent 1200 on the 1st","GTA 6 around $70 on Black Friday","Call my mom tomorrow"],
+  data:["How much did I spend this month?","What are we praying for?","How many chapters have we read?"],research:["Ask me mock defense questions","Explain my research to a hospitality PhD","Challenge my main argument"],surprise:["Surprise me","An idea for tonight's call","Something sweet I can do today"]};
+function aiSheet(){juSheet("✨ Ask Our Days",()=>{
+  const thread=aiShared?aiSharedMsgs():aiPriv(),inp=h("textarea",{class:"inp aiin",rows:"1",placeholder:aiMode==="say"?"e.g. Rent 1200 on the 1st":"Ask anything…","aria-label":"Message"});
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+  const send=()=>{const v=inp.value.trim();if(!v||aiBusy)return;if(!noSensitive(v))return;inp.value="";aiAsk(v)};
+  const modes=h("div",{class:"aimodes"},AIMODES.map(([k,e,l])=>h("button",{type:"button",class:"aimode tap","aria-pressed":String(aiMode===k),onclick:()=>{aiMode=k;refreshSheet()}},h("span",null,e),l)));
+  const scope=h("div",{class:"aiscope"},[[false,"🔒 Just me"],[true,"💞 Both of us"]].map(([v,l])=>h("button",{type:"button","aria-pressed":String(aiShared===v),onclick:()=>{aiShared=v;refreshSheet()}},l)));
+  const list=h("div",{class:"ailist"},thread.length?thread.map(aiBubble):h("div",{class:"aiempty"},emo("✨",56,true),h("b",null,aiShared?"Ask together":"Hi "+plainNm(ME)),
+      h("small",null,aiShared?"Both of you see this chat. Your private load stays out of it.":"Only you see this chat. It knows what you can see in the app, nothing more."),
+      h("div",{class:"aisugs"},(AISUG[aiMode]||[]).map(s=>h("button",{type:"button",class:"aisug tap",onclick:()=>aiAsk(s.replace("her",plainNm(PARTNER)))},s.replace("her",plainNm(PARTNER)))))),
+    aiBusy?h("div",{class:"aib bot typing"},h("i"),h("i"),h("i")):null);
+  setTimeout(()=>{list.scrollTop=list.scrollHeight},30);
+  return [scope,modes,list,h("div",{class:"aibar"},inp,h("button",{type:"button",class:"aisend tap","aria-label":"Send",disabled:aiBusy,onclick:send},"↑")),
+    thread.length?h("button",{type:"button",class:"aiclear",onclick:()=>{if(!confirm("Clear this chat?"))return;if(aiShared)saveUsDoc("aichat",{msgs:[]});else aiPrivSet([]);refreshSheet()}},"Clear chat"):null,
+    h("small",{class:"fhint",style:"display:block;text-align:center"},"AI can be wrong. It never makes up papers on purpose, but check anything important.")]})}
+function aiFab(){let f=el("aifab");if(!DB||!CID||!PARTNER){if(f)f.remove();return}
+  if(!f){f=h("button",{type:"button",id:"aifab",class:"aifab tap","aria-label":"Ask Our Days",onclick:aiSheet},emo("✨",28,true));document.body.appendChild(f)}}
 
 /* ---------- Us data: couples/{cid}/us/main plus moments, letters, jar, nudges ---------- */
 const usRef=()=>DB.doc("couples/"+CID+"/us/main");
@@ -4420,7 +4526,7 @@ function watchUs(){
   const col=n=>DB.collection("couples/"+CID+"/"+n);
   const list=(n,lim,key)=>unsubs.push(col(n).orderBy("at","desc").limit(lim).onSnapshot(q=>{US[key]=q.docs.map(d=>({id:d.id,...d.data()})).filter(d=>!(d.sendAt&&d.sendAt>Date.now()&&d.from!==ME));usRefresh()},e=>console.warn(e)));
   unsubs.push(usRef().onSnapshot(sn=>{US.main=sn.exists?sn.data():{};usRefresh()},e=>console.warn(e)));
-  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map","story","bucket","dict","songs","repair","decisions"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map")mapPaint();if((n==="map"||n==="decisions")&&S.tab==="home"&&el("sheet").hidden)softRender();usRefresh()},e=>console.warn(e))));
+  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map","story","bucket","dict","songs","repair","decisions","aichat"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map")mapPaint();if((n==="map"||n==="decisions")&&S.tab==="home"&&el("sheet").hidden)softRender();if(n==="aichat"&&aiShared&&!el("sheet").hidden&&sheetFn)refreshSheet();usRefresh()},e=>console.warn(e))));
   list("moments",30,"moments");list("letters",200,"letters");list("jar",500,"jar");list("nudges",20,"nudges");
   watchLive();watchPriv();
 }
@@ -5937,7 +6043,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-d";
+const APP_VERSION="2026-12-08-e";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});

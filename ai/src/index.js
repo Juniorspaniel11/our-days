@@ -1,0 +1,108 @@
+/* Our Days AI: a small private gateway between the app and Cloudflare Workers AI.
+   Every request must carry a Firebase sign-in token for project our-days-be38e, and that person must be a member
+   of the couple space they name (checked by reading the space with their own token, so Firestore's rules decide).
+   The app sends only data the asker can already see. Nothing is stored here. */
+const PROJECT = "our-days-be38e";
+const ORIGINS = ["https://juniorspaniel11.github.io", "https://our-days-be38e.web.app", "https://our-days-be38e.firebaseapp.com", "http://127.0.0.1:8898"];
+const MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/meta/llama-3.1-8b-instruct-fast"];
+const DAILY_PER_PERSON = 120;
+
+let JWKS = null, JWKS_AT = 0;
+const members = new Map(), counts = new Map();
+
+const b64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+const json = (o, st, cors) => new Response(JSON.stringify(o), { status: st || 200, headers: { "content-type": "application/json", ...cors } });
+
+async function verify(tok) {
+  const [h, p, s] = (tok || "").split(".");
+  if (!s) throw new Error("no token");
+  const head = JSON.parse(new TextDecoder().decode(b64u(h))), body = JSON.parse(new TextDecoder().decode(b64u(p)));
+  if (!JWKS || Date.now() - JWKS_AT > 3600e3) { JWKS = (await (await fetch("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com")).json()).keys; JWKS_AT = Date.now(); }
+  const jwk = JWKS.find(k => k.kid === head.kid);
+  if (!jwk || head.alg !== "RS256") throw new Error("bad key");
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64u(s), new TextEncoder().encode(h + "." + p));
+  const now = Date.now() / 1000;
+  if (!ok || body.aud !== PROJECT || body.iss !== "https://securetoken.google.com/" + PROJECT || !body.sub || body.exp < now || body.iat > now + 300) throw new Error("bad token");
+  return body.sub;
+}
+async function isMember(uid, cid, tok) {
+  const k = uid + "|" + cid, hit = members.get(k);
+  if (hit && Date.now() - hit < 15 * 60e3) return true;
+  if (!/^[A-Za-z0-9_-]{4,40}$/.test(cid || "")) return false;
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/couples/${cid}?mask.fieldPaths=members`, { headers: { authorization: "Bearer " + tok } });
+  if (r.status !== 200) return false;
+  members.set(k, Date.now()); return true;
+}
+
+const BASE = `You are the private assistant inside "Our Days", an app shared by one couple: two PhD students in a long-distance relationship (biomedical engineering and hospitality management). You talk to one of them at a time, or to both in the shared chat.
+Rules:
+- Be warm, brief and concrete. Plain language. Short paragraphs or a few bullets. No hyphens used as dashes.
+- Use the APP DATA when it helps. It is what the person can already see in their app. If something is not in it, say you don't see it in the app; never invent facts, dates, amounts or memories.
+- Never invent papers, DOIs, citations or study results. If asked for sources, say what to search for instead.
+- In disagreements, never judge who is right. Help each person understand the other.
+- Faith matters to them (Christian). Respect it.
+- Money: give practical budgeting help, not investment advice.
+- Health: you are not a doctor. For anything worrying, suggest a professional.`;
+const MODES = {
+  us: "MODE: Relationship. Help them love each other well across the distance: date ideas for calls and visits, ways to cheer the other up, thoughtful messages, anniversary words. Tailor to the app data (needs today, wins, story, songs, dictionary, next visit).",
+  data: "MODE: Our data. Answer questions about their own app data precisely. Do the arithmetic carefully and show the numbers you used. If the data doesn't contain the answer, say so.",
+  research: "MODE: Research mentor. Be a rigorous but kind PhD mentor. Challenge arguments, find weak assumptions, ask mock defense questions one at a time, or explain one partner's field to the other in plain words. Do not cite specific papers.",
+  surprise: "MODE: Surprise me. Give exactly ONE fresh, specific idea (a date for a call or a visit, a small challenge, a 'date your mind' topic, or a sweet gesture), with 2 or 3 short steps. Make it fit the app data and today.",
+  say: `MODE: Just say it. Turn the person's sentence into ONE app action. Reply with ONLY a JSON object, no other text.
+Types and fields:
+{"type":"task","title":"...","date":"YYYY-MM-DD"}            (a to-do; date defaults to today)
+{"type":"bill","name":"...","amount":number,"day":1-31,"category":"home|food|out|move|give|fun|fam|shop|other"}
+{"type":"spend","note":"...","amount":number,"category":"..."}   (money already spent)
+{"type":"income","name":"...","amount":number}                  (monthly after tax)
+{"type":"tobuy","name":"...","estimate":number|null,"date":"YYYY-MM-DD"|null}
+{"type":"countdown","title":"...","date":"YYYY-MM-DD"}
+{"type":"bucket","title":"..."}
+{"type":"moment","title":"...","date":"YYYY-MM-DD"}             (a memory for Our story)
+{"type":"unknown","reply":"one short question asking what they meant"}
+Use TODAY from the app data to resolve words like tomorrow, Friday, next week, Black Friday.`
+};
+
+function cleanMsgs(m) {
+  return (Array.isArray(m) ? m : []).slice(-12).map(x => ({ role: x.role === "assistant" ? "assistant" : "user", content: String(x.content || "").slice(0, 4000) })).filter(x => x.content);
+}
+async function run(env, messages, maxTokens) {
+  let lastErr;
+  for (const model of MODELS) {
+    try {
+      const r = await env.AI.run(model, { messages, max_tokens: maxTokens, temperature: 0.6 });
+      const t = r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content) || r.output_text || r.result);
+      if (t && String(t).trim()) return { text: String(t).trim(), model };
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error("no answer");
+}
+
+export default {
+  async fetch(req, env) {
+    const origin = req.headers.get("origin") || "";
+    const cors = ORIGINS.includes(origin) ? { "access-control-allow-origin": origin, "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "POST,OPTIONS", "vary": "origin" } : {};
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    const url = new URL(req.url);
+    if (req.method === "GET" && url.pathname === "/health") return json({ ok: true, models: MODELS }, 200, cors);
+    if (req.method !== "POST" || url.pathname !== "/ask") return json({ error: "not found" }, 404, cors);
+    if (!cors["access-control-allow-origin"]) return json({ error: "origin" }, 403, cors);
+    const tok = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
+    let uid;
+    try { uid = await verify(tok); } catch (e) { return json({ error: "Please sign in again." }, 401, cors); }
+    let body;
+    try { body = await req.json(); } catch (e) { return json({ error: "bad request" }, 400, cors); }
+    if (!(await isMember(uid, body.cid, tok))) return json({ error: "Not part of this space." }, 403, cors);
+    const day = new Date().toISOString().slice(0, 10), ck = uid + "|" + day, n = (counts.get(ck) || 0) + 1;
+    if (n > DAILY_PER_PERSON) return json({ error: "That's a lot of questions today. Try again tomorrow." }, 429, cors);
+    counts.set(ck, n);
+    const mode = MODES[body.mode] ? body.mode : "us";
+    const sys = BASE + "\n\n" + MODES[mode] + "\n\nAPP DATA (JSON):\n" + String(body.context || "{}").slice(0, 14000);
+    try {
+      const out = await run(env, [{ role: "system", content: sys }, ...cleanMsgs(body.messages)], mode === "say" ? 300 : 700);
+      return json({ text: out.text, model: out.model }, 200, cors);
+    } catch (e) {
+      return json({ error: "The assistant is busy or out of free answers for today. Try again in a bit." }, 503, cors);
+    }
+  }
+};
