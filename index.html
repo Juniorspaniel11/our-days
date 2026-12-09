@@ -1567,6 +1567,12 @@ body:has(#sheet:not([hidden])) .aifab,body:has(.yrov) .aifab,body:has(.winov) .a
 .mhcd .mhtiles{flex:0 0 auto;gap:4px}.mhcd .mht{flex:0 0 auto;padding:5px 6px;min-width:34px;flex-direction:column;align-items:center;gap:0;line-height:1.1}.mhcd .mht b{font-size:15px}.mhcd .mht i{font-size:10px}
 .mhgo{font-style:normal;font-size:24px;opacity:.8}
 .mhero .mlhome{pointer-events:auto;cursor:pointer}.mlon{color:#6dffb6;font-weight:800}.mlseen{opacity:.75}
+.thgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+.thc{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;color:var(--ink);cursor:pointer}
+.thsw{position:relative;width:100%;aspect-ratio:1/1.15;border-radius:18px;padding:12px 10px;display:flex;align-items:flex-end;box-shadow:0 0 0 1px var(--line),0 8px 18px -10px rgba(0,0,0,.5);transition:.2s}
+.thsw i{display:flex;flex-direction:column;gap:5px;width:100%;padding:8px;border-radius:10px}.thsw i b{height:7px;width:70%;border-radius:4px}.thsw i em{height:7px;width:45%;border-radius:4px}
+.the{position:absolute;top:8px;right:9px;font-size:18px}
+.thc.on .thsw{box-shadow:0 0 0 3px var(--accent),0 10px 22px -10px var(--accent);transform:translateY(-2px)}.thc small{font-size:12.5px;font-weight:700}.thc.on small{color:var(--accent)}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -4384,7 +4390,7 @@ let LF=null;
 function loadLeaflet(){if(LF)return Promise.resolve();if(LLOAD)return LLOAD;
   document.head.appendChild(h("link",{rel:"stylesheet",href:"vendor/leaflet-1.9.4/leaflet.css"}));
   return LLOAD=fetch("vendor/leaflet-1.9.4/leaflet.js").then(r=>{if(!r.ok)throw new Error("leaflet "+r.status);return r.text()}).then(code=>{const ex={};new Function("exports","module",code)(ex,{exports:ex});LF=ex;if(!LF.map)throw new Error("leaflet empty")}).catch(e=>{LLOAD=null;throw e})}
-const darkNow=()=>S.theme==="dark"||((S.theme||"system")==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
+const darkNow=()=>themeBase(S.theme)==="dark"||((S.theme||"system")==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
 const MAPD=()=>US.map||{},pinsAll=()=>Object.entries(MAPD().pins||{}).map(([id,x])=>({id,...x})).filter(x=>x&&!x.removed&&isFinite(x.lat));
 function pinIcon(k){const K=PINK[k]||PINK.spot;return LF.divIcon({className:"opin",html:'<span style="--pc:'+K[2]+'"><b>'+K[0]+'</b></span>',iconSize:[34,34],iconAnchor:[17,30]})}
 /* ---------- 🗺️ our map v2: MapLibre + OpenFreeMap (free, no key): a globe, both homes, the line between you ---------- */
@@ -6480,6 +6486,32 @@ function pushBox(){
       on?h("button",{type:"button",class:"ghost",onclick:async()=>{try{await DB.doc("users/"+ME).set({testPushAt:Date.now()},{merge:true});msg.textContent="Test requested. It arrives within about 5 minutes."}catch(e){msg.textContent="Couldn't request a test."}}},"Send me a test"):null,msg));
   return box;
 }
+/* ---------- themes: Auto / Light / Dark plus named palettes (Rosé Pine, Tokyo Night, Catppuccin, Nord, Everforest and two of our own) ---------- */
+const SKINS={
+  rose:["Rosé Pine","dark","🌹",{g:"#26233a,#4a3a5e,#b4637a",bg:"#191724",card:"#1f1d2e",ink:"#e0def4",muted:"#908caa",line:"#2e2b45",accent:"#eb6f92",as:"#3a2232",calm:"#c4a7e7",cs:"#2a2440",done:"#9ccfd8",warn:"#f6c177",ws:"#3a2f1f",on:"#191724",glow:"#eb6f92"}],
+  tokyo:["Tokyo Night","dark","🌃",{g:"#16161e,#283457,#3d59a1",bg:"#1a1b26",card:"#222436",ink:"#c0caf5",muted:"#9aa5ce",line:"#2f334d",accent:"#f7768e",as:"#3b2233",calm:"#7aa2f7",cs:"#1f2a4d",done:"#9ece6a",warn:"#e0af68",ws:"#3a301c",on:"#1a1b26",glow:"#7aa2f7"}],
+  mocha:["Catppuccin","dark","☕",{g:"#181825,#45375e,#8a5fb8",bg:"#1e1e2e",card:"#272739",ink:"#cdd6f4",muted:"#a6adc8",line:"#3a3a52",accent:"#f5a3c7",as:"#3b2738",calm:"#cba6f7",cs:"#2d2645",done:"#a6e3a1",warn:"#fab387",ws:"#3d2c22",on:"#1e1e2e",glow:"#cba6f7"}],
+  nord:["Nord","dark","❄️",{g:"#2e3440,#3b4f66,#5e81ac",bg:"#2e3440",card:"#3b4252",ink:"#eceff4",muted:"#b5bdcc",line:"#4c566a",accent:"#88c0d0",as:"#2f4650",calm:"#b48ead",cs:"#433a4c",done:"#a3be8c",warn:"#ebcb8b",ws:"#4a4433",on:"#2e3440",glow:"#88c0d0"}],
+  forest:["Everforest","dark","🌲",{g:"#1e2326,#3a4a3e,#5a7a4e",bg:"#272e33",card:"#2f383e",ink:"#d3c6aa",muted:"#9da9a0",line:"#414b50",accent:"#e69875",as:"#45362c",calm:"#7fbbb3",cs:"#2c4140",done:"#a7c080",warn:"#dbbc7f",ws:"#433d2a",on:"#272e33",glow:"#a7c080"}],
+  kente:["Kente Gold","dark","🇬🇭",{g:"#1c1608,#6b4c0c,#1f6b3d",bg:"#15110a",card:"#211a0f",ink:"#fbf3dc",muted:"#cbb98c",line:"#3b2f16",accent:"#f2c230",as:"#3d300c",calm:"#3fbf6f",cs:"#163522",done:"#3fbf6f",warn:"#ef5a46",ws:"#3d1c16",on:"#1a1405",glow:"#f2c230"}],
+  sunset:["Vegas Sunset","dark","🌇",{g:"#2a0f2e,#7a2860,#e0603e",bg:"#1b1020",card:"#26162b",ink:"#ffeef3",muted:"#d4a9bb",line:"#40243f",accent:"#ff7a59",as:"#43221f",calm:"#c77dff",cs:"#33204a",done:"#5ee0a5",warn:"#ffc15e",ws:"#43311a",on:"#1b1020",glow:"#ff5e8a"}],
+  dawn:["Rosé Dawn","light","🌸",{g:"#575279,#907aa9,#d7827e",bg:"#faf4ed",card:"#fffaf3",ink:"#464261",muted:"#797593",line:"#ecdfd3",accent:"#b4637a",as:"#f6e3e6",calm:"#907aa9",cs:"#efe8f3",done:"#286983",warn:"#b56f12",ws:"#fbecd6",on:"#ffffff",glow:"#d7827e"}],
+  latte:["Latte","light","🥛",{g:"#4c4f69,#7c5cc4,#d7327a",bg:"#eff1f5",card:"#ffffff",ink:"#4c4f69",muted:"#6c6f85",line:"#dce0e8",accent:"#d7327a",as:"#fbe1ee",calm:"#8839ef",cs:"#efe5fd",done:"#40a02b",warn:"#c2560a",ws:"#fde9d9",on:"#ffffff",glow:"#8839ef"}],
+  sky:["Morning Sky","light","☁️",{g:"#12324a,#2b6ea8,#4fb0e0",bg:"#eef6fb",card:"#ffffff",ink:"#12324a",muted:"#557187",line:"#d6e6f0",accent:"#e0567a",as:"#fde6ec",calm:"#2b7bb9",cs:"#e2effa",done:"#18946e",warn:"#b8730f",ws:"#fcefd9",on:"#ffffff",glow:"#5fb4f0"}]};
+const themeBase=t=>SKINS[t]?SKINS[t][1]:t;
+(function(){const css=Object.entries(SKINS).map(([id,[,,,v]])=>`:root[data-skin="${id}"]{--bg:${v.bg};--card:${v.card};--ink:${v.ink};--muted:${v.muted};--line:${v.line};--accent:${v.accent};--accent-soft:${v.as};--calm:${v.calm};--calm-soft:${v.cs};--done:${v.done};--warn:${v.warn};--warn-soft:${v.ws};--on-accent:${v.on};--sglow:${v.glow}}
+:root[data-skin="${id}"][data-theme] body[class],:root[data-skin="${id}"][data-theme] body{--bg:${v.bg};--hdr:linear-gradient(135deg,${v.g.split(",")[0]},${v.g.split(",")[1]} 55%,${v.g.split(",")[2]})}
+:root[data-skin="${id}"] .dhero{background:radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,${v.glow} 35%,transparent),transparent 60%),linear-gradient(155deg,${v.g.split(",")[0]},${v.g.split(",")[1]} 55%,${v.g.split(",")[2]})}`).join("\n")+`
+:root[data-skin] body{background:radial-gradient(120% 60% at 100% 0,color-mix(in srgb,var(--sglow) 14%,transparent),transparent 60%),radial-gradient(90% 50% at 0 100%,color-mix(in srgb,var(--sglow) 9%,transparent),transparent 60%) fixed,var(--bg)}`;
+  document.head.appendChild(h("style",{id:"skincss"},css))})();
+function applyTheme(){const th=S.theme||"system",root=document.documentElement,base=themeBase(th);
+  if(th==="system")root.removeAttribute("data-theme");else root.setAttribute("data-theme",base);
+  if(SKINS[th])root.setAttribute("data-skin",th);else root.removeAttribute("data-skin");
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",SKINS[th]?SKINS[th][3].bg:base==="dark"?"#110e1a":base==="light"?"#f4f1f7":m.media.includes("dark")?"#110e1a":"#f4f1f7"))}
+function themePicker(){const cur=S.theme||"system",all=[["system","Auto","dark","📱",{bg:"linear-gradient(135deg,#f4f1f7 50%,#110e1a 50%)",card:"#ffffff",accent:"#cf3d66",calm:"#4a4fb3"}],["light","Classic light","light","☀️",{bg:"#f4f1f7",card:"#ffffff",accent:"#cf3d66",calm:"#4a4fb3"}],["dark","Classic dark","dark","🌙",{bg:"#110e1a",card:"#1b1727",accent:"#ff7d9d",calm:"#a3abff"}]]
+    .concat(Object.entries(SKINS).map(([id,[n,b,e,v]])=>[id,n,b,e,v]));
+  return h("div",{class:"thgrid",role:"radiogroup","aria-label":"Theme"},all.map(([id,n,b,e,v])=>h("button",{type:"button",role:"radio","aria-checked":String(cur===id),class:"thc tap"+(cur===id?" on":""),onclick:()=>{S.theme=id;persist();render();settingsSheet()}},
+    h("div",{class:"thsw",style:`background:${v.bg}`},h("i",{style:`background:${v.card}`},h("b",{style:`background:${v.accent}`}),h("em",{style:`background:${v.calm}`})),h("span",{class:"the"},e)),h("small",null,n))))}
 function settingsSheet(){
   const pid=ME,p=P(pid),o=P(partnerOf(pid)),nf=p.settings.notif;
   const body=h("div",{class:"body"});
@@ -6496,8 +6528,7 @@ function settingsSheet(){
     h("div",{class:"row"},h("span",{class:"ghost",style:"position:relative;overflow:hidden;display:inline-flex"},p.photo?"Change photo":"Add a photo",file),
       p.photo?h("button",{type:"button",class:"quiet",onclick:()=>{p.photo=null;persist();render();settingsSheet()}},"Remove"):null));
   const cur=S.theme||"system";
-  body.append(h("div",{class:"lbl"},"Appearance"),h("div",{class:"seg2",role:"group","aria-label":"Appearance"},[["system","Auto"],["light","Light"],["dark","Dark"]].map(([v,l])=>
-    h("button",{type:"button","aria-pressed":String(cur===v),onclick:()=>{S.theme=v;persist();render();settingsSheet()}},l))),h("p",{class:"hint"},"Auto follows your phone's light or dark setting."));
+  body.append(h("div",{class:"lbl"},"Theme"),themePicker(),h("p",{class:"hint"},"Auto follows your phone's light or dark setting. Each of you picks your own."));
   const sp=h("input",{type:"checkbox",checked:p.settings.shareProjects,onchange:()=>{p.settings.shareProjects=sp.checked;persist()}});
   body.append(h("div",{class:"lbl"},"Sharing"),h("label",{class:"check"},sp,"Let "+o.name+" see my projects"),h("p",{class:"hint"},o.name+" always sees your schedule, tasks and habits. Only you can change them."));
   body.appendChild(h("div",{class:"lbl"},"Notifications"));
@@ -6628,7 +6659,7 @@ function render(){
       row.appendChild(id===ME?h("button",{type:"button",class:"tzst mine",onclick:statusSheet,"aria-label":"Your status: "+st.t+". Tap to change",title:st.t},h("span",{class:"e"},st.e),h("span",{class:"t"},st.t),h("span",{class:"ed"},"✎"))
         :h("button",{type:"button",class:"tzst",onclick:()=>toast(nm(id)+(pr.on?" is online":" · "+(pr.text||"offline")),st.e+" "+st.t),title:st.t},h("span",{class:"e"},st.e),h("span",{class:"t"},st.t)))}
     sl.appendChild(row)});
-  const th=S.theme||"system";if(th==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",th);
+  applyTheme();
   const main=el("main");main.innerHTML="";document.body.classList.toggle("preview",!!PREVIEW);{const pb=previewBar();if(pb)main.appendChild(pb)}
   if(RO)main.appendChild(h("div",{class:"robar"},h("span",null,"Viewing "+p.name+"'s plan · read only"),
     h("div",{class:"robtns"},!PREVIEW&&pid===PARTNER?h("button",{type:"button",class:"pv",onclick:previewAs},"👀 See "+plainNm(pid)+"'s screen"):null,h("button",{type:"button",onclick:()=>{S.viewAs=ME;ui.sel=null;ui.weekOff=0;render();window.scrollTo({top:0})}},"Back to mine"))));
@@ -6643,7 +6674,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-q";
+const APP_VERSION="2026-12-08-r";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
