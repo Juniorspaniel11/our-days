@@ -1618,6 +1618,16 @@ body.tab-us{padding-bottom:calc(230px + env(safe-area-inset-bottom,0px))}
 .usnext{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:24px;padding:16px;font:inherit;text-align:left;color:#fff;cursor:pointer;margin-top:6px;
  background:radial-gradient(100% 90% at 0 0,rgba(255,255,255,.22),transparent 55%),linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#2a1660));box-shadow:0 14px 28px -14px var(--c)}
 .usnext div{flex:1;display:flex;flex-direction:column}.usnext small{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}.usnext b{font-size:22px;font-weight:900}.usnext span{font-size:13px;opacity:.9}.usnext>i{font-style:normal;font-size:30px;opacity:.85}
+.usfoldw{position:sticky;top:calc(env(safe-area-inset-top,0px));z-index:30;margin:0 -14px 16px;padding:8px 10px 0;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.usfold{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:end}
+.uf{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:50px;border:0;border-radius:18px 18px 0 0;font:inherit;color:#fff;cursor:pointer;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#1a1030),color-mix(in srgb,var(--c) 45%,#1a1030));opacity:.8;transition:height .25s,opacity .25s}
+.uf b{font-size:13.5px;font-weight:800}.ufe{font-size:17px;line-height:1}
+.uf.on{height:70px;opacity:1;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c));box-shadow:0 -6px 18px -8px var(--c)}.uf.on b{font-size:17px;font-weight:900}
+.uf:not(.on):hover{opacity:1}
+.ufdot{position:absolute;top:7px;right:10px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--c),0 0 10px #fff}
+.ufband{display:block;margin:0 -10px;padding:7px 16px 8px;background:var(--c);color:#fff;font-size:13px;font-weight:700;text-align:center;box-shadow:0 10px 22px -12px var(--c)}
+body.tab-us[data-uspg]{background-image:linear-gradient(color-mix(in srgb,var(--usc) 13%,transparent),transparent 520px)}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -4496,13 +4506,11 @@ function usPagesInfo(){const o=PARTNER,v=nextVisit(),left=v?Math.max(0,daysBetwe
     ["care","💛","Care",rr?"🤝 The Repair Room is open":need&&need[0]!=="normal"?plainNm(o)+" needs "+need[1].toLowerCase():bl!=null?plainNm(o)+"'s energy is "+bl+"%":"Energy, needs and the Repair Room","#ffa12b",!!(rr||(need&&need[0]!=="normal")||(bl!=null&&bl<35))],
     ["play","🎲","Play",mm?mm+" mind meld"+(mm===1?"":"s")+" waiting · room, games":"Room, games and the lab","#8f6bff",mm>0]]}
 const goUsPage=id=>{if(id===usPage())return;setUsPage(id);render();window.scrollTo({top:0})};
-/* top of the page: a clear title for the page you're on */
-function usDoors(page){const D=usPagesInfo(),cur=D.find(d=>d[0]===page)||D[0],ix=USPAGES.indexOf(cur[0]);
-  return h("header",{class:"ushd2",style:"--hc:"+cur[4]},h("div",{class:"ushdots","aria-hidden":"true"},USPAGES.map((_,i)=>h("i",{class:i===ix?"on":""}))),
-    h("h2",null,h("span",null,cur[1]),cur[2]),h("small",null,cur[3]))}
-/* bottom: the switcher sits right above the tab bar, where your thumb is */
-function usTray(page){const D=usPagesInfo();
-  return h("nav",{class:"ustray","aria-label":"Us pages"},D.map(([id,e,l,,c,dot])=>h("button",{type:"button",class:"ust"+(id===page?" on":""),"aria-current":id===page?"page":null,style:"--c:"+c,onclick:()=>goUsPage(id)},h("span",{class:"uste"},e),h("b",null,l),dot&&id!==page?h("i",{class:"ustdot"}):null)))}
+/* folder tabs: three colored tabs at the top; the open one grows and joins the colored page below it */
+function usDoors(page){const D=usPagesInfo(),cur=D.find(d=>d[0]===page)||D[0];document.body.dataset.uspg=cur[0];document.body.style.setProperty("--usc",cur[4]);
+  return h("div",{class:"usfoldw"},h("nav",{class:"usfold","aria-label":"Us pages",role:"tablist"},D.map(([id,e,l,,c,dot])=>h("button",{type:"button",role:"tab","aria-selected":String(id===page),class:"uf"+(id===page?" on":""),style:"--c:"+c,onclick:()=>goUsPage(id)},
+      h("span",{class:"ufe"},id===page?emo(e,30,true):e),h("b",null,l),dot&&id!==page?h("i",{class:"ufdot"}):null))),
+    h("div",{class:"ufband",style:"--c:"+cur[4]},h("span",null,cur[3])))}
 /* end of each page: invite to the next one */
 function usNext(page){const D=usPagesInfo(),ix=USPAGES.indexOf(page),n=D[(ix+1)%3];
   return h("button",{type:"button",class:"usnext tap",style:"--c:"+n[4],onclick:()=>goUsPage(n[0])},h("span",{class:"usne"},emo(n[1],34,false)),h("div",null,h("small",null,ix===2?"Back to the start":"Next page"),h("b",null,n[2]),h("span",null,n[3])),h("i",null,"›"))}
@@ -6455,7 +6463,7 @@ function viewUs(){
     out.push(librarySection());
     out.push(chapter("🙏","Pray and read",faithSection()));
   }
-  out.push(h("div",{class:"ju"},usNext(page)),usTray(page));
+  out.push(h("div",{class:"ju"},usNext(page)));
   setTimeout(usTick,0);
   return out;
 }
@@ -6804,7 +6812,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-t";
+const APP_VERSION="2026-12-08-u";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});

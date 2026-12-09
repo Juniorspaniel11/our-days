@@ -1,7 +1,7 @@
 /* Opens fast: the app page comes from the network when it answers within 2.5 seconds, otherwise the copy kept on the phone
    (the network answer still refreshes that copy for next time). Files that never change (Firebase, 3D emoji, icons) come
    straight from the phone. Fonts are kept too. Also shows notifications. */
-const CACHE = "ourdays-v163";
+const CACHE = "ourdays-v164";
 const FB = "./vendor/firebase-10.12.2/";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   FB + "firebase-app-compat.js", FB + "firebase-auth-compat.js", FB + "firebase-firestore-compat.js"];
