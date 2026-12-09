@@ -1493,6 +1493,59 @@ body:has(#sheet:not([hidden])) .aifab,body:has(.yrov) .aifab,body:has(.winov) .a
 .cue{margin-bottom:2px}.cun{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.1}.cun.pin{font-size:15px;color:#ffd27a}
 .cutl{font-size:13px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cud{font-size:11.5px;opacity:.8;margin-top:auto}
 .cut.add{align-items:center;justify-content:center;background:transparent;border:2px dashed var(--line);color:var(--muted);box-shadow:none;width:96px}.cut.add b{font-size:26px}
+/* Together hero: the real map */
+.mhero{position:relative;margin:0 -4px 6px;border-radius:28px;overflow:hidden;height:430px;background:#0c1430;box-shadow:0 18px 40px -20px rgba(20,10,60,.6)}
+.mlmap.hero{position:absolute;inset:0;height:100%!important;width:100%;border-radius:0}.mlmap.hero.off{background:linear-gradient(160deg,#1b2a5e,#0b1030)}
+.mhtop{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.mhs{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(12,16,40,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;max-width:49%;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.mhs.r{flex-direction:row-reverse;padding:6px 6px 6px 12px;text-align:right}
+.mhpic{position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:900;border:2px solid #fff}.mhpic img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.mhon{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#2fd18a;border:2px solid #fff}
+.mhtx{display:flex;flex-direction:column;min-width:0;line-height:1.2}.mhtx b{font-size:14px}.mhtx span{font-size:11.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mhtx small{font-size:10.5px;opacity:.75}.mhtx small.on{color:#6dffb6;opacity:1}
+.mhcd{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px;border:0;border-radius:22px;padding:14px 16px;text-align:left;font:inherit;color:#fff;cursor:pointer;
+ background:linear-gradient(135deg,rgba(255,95,151,.86),rgba(124,75,234,.86));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px -10px rgba(194,56,122,.7)}
+.mhrow{display:flex;align-items:center;gap:12px}.mhbig{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}.mhcd>.mhbig{font-size:24px}
+.mhlab{display:flex;flex-direction:column}.mhlab span{font-weight:800;font-size:15px}.mhlab small{font-size:12px;opacity:.85}
+.mhtiles{display:flex;gap:6px}.mht{flex:1;display:flex;align-items:baseline;justify-content:center;gap:4px;padding:6px;border-radius:12px;background:rgba(255,255,255,.16)}.mht b{font-size:18px;font-variant-numeric:tabular-nums}.mht i{font-style:normal;font-size:11px;opacity:.8}
+.mhctl{position:absolute;right:10px;top:68px;display:flex;flex-direction:column;gap:6px}.mhctl button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(12,16,40,.62);backdrop-filter:blur(10px);font-size:17px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+/* the three doors of Us */
+.usdoors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 14px}
+.udoor{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:104px;border:0;border-radius:22px;padding:11px 11px 10px;font:inherit;text-align:left;color:#fff;cursor:pointer;overflow:hidden;opacity:.78;transform:scale(.96);transition:.25s;
+ background:radial-gradient(110% 80% at 0 0,rgba(255,255,255,.3),transparent 55%),linear-gradient(150deg,var(--d1),var(--d2));box-shadow:0 8px 18px -12px var(--d2)}
+.udoor.on{opacity:1;transform:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--d1) 45%,transparent),0 14px 26px -12px var(--d2)}
+.udoor.on::after{content:"";position:absolute;left:50%;bottom:-1px;width:26px;height:5px;margin-left:-13px;border-radius:5px 5px 0 0;background:#fff}
+.udoor b{font-size:17px;font-weight:900}.udoor small{font-size:11px;line-height:1.25;opacity:.9}.ude{margin-bottom:2px}
+/* Repair Room hero */
+.rhero{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:26px;padding:18px 16px;font:inherit;text-align:left;color:#fff;cursor:pointer;
+ background:linear-gradient(135deg,#1f6f8b,#2b4fa8 55%,#5b3bb8);box-shadow:0 14px 30px -14px #2b4fa8}
+.rhero.live{background:linear-gradient(135deg,#d94a6a,#b03a9a 55%,#5b3bb8);animation:rhpulse 2.4s ease-in-out infinite}
+@keyframes rhpulse{50%{box-shadow:0 0 0 6px rgba(217,74,106,.25),0 14px 30px -14px #b03a9a}}
+.rhwaves i{position:absolute;left:-30%;width:160%;height:70px;border-radius:45%;background:rgba(255,255,255,.07);animation:rhw 9s linear infinite}.rhwaves i:nth-child(1){top:55%}.rhwaves i:nth-child(2){top:68%;animation-duration:12s}.rhwaves i:nth-child(3){top:80%;animation-duration:15s}
+@keyframes rhw{to{transform:rotate(360deg)}}
+.rhtx{position:relative;display:flex;flex-direction:column;gap:3px}.rhtx small{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.rhtx b{font-size:20px;font-weight:900}.rhtx span{font-size:13.5px;opacity:.92;line-height:1.35}
+.rhcta{font-style:normal;align-self:flex-start;margin-top:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.2);font-weight:800;font-size:13px}
+.rhe{position:relative;flex:0 0 auto}
+/* energy auras */
+.energy{display:flex;flex-direction:column;gap:12px}.apair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aura{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:var(--card);border-radius:24px;padding:16px 8px 12px;font:inherit;color:var(--ink);cursor:pointer;border:1px solid var(--line)}
+.aorb{position:relative;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;
+ background:radial-gradient(circle at 35% 30%,#fff8,transparent 40%),radial-gradient(circle,var(--ac),color-mix(in srgb,var(--ac) 30%,transparent) 70%);box-shadow:0 0 34px -2px var(--ac);animation:aorb 3.6s ease-in-out infinite}
+.aorb.off{filter:grayscale(1);opacity:.5;animation:none}@keyframes aorb{50%{transform:scale(1.05);box-shadow:0 0 50px 4px var(--ac)}}
+.aface{font-size:34px;line-height:1}.aorb b{position:absolute;bottom:-8px;padding:2px 9px;border-radius:99px;background:#0e1230;color:#fff;font-size:12.5px;border:2px solid var(--ac)}
+.aura strong{font-size:15px}.aura small{font-size:12px;color:var(--muted)}.atags{font-size:16px;letter-spacing:2px}
+.slwrap{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}.slhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}.slface{font-size:34px}.slhead small{display:block;color:var(--muted);font-size:12.5px}.slpct{font-size:22px}
+.slr{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:99px;background:linear-gradient(90deg,#ff4f6a,#ffab3d 35%,#c6d93a 60%,#2fd18a);outline:none}
+.slr::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #7c4bea;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:grab}
+.slr::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #7c4bea;cursor:grab}
+.etags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.etag{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer}.etag[aria-pressed="true"]{background:#7c4bea;border-color:#7c4bea;color:#fff}
+/* Mind meld */
+.mmcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:4px 0 6px}
+.mmhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.mmhead small{font-weight:800;letter-spacing:.04em;opacity:.85}.mmrate{font-size:12px;font-weight:900;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.18)}
+.mmq{font-size:21px;font-weight:900;line-height:1.2}.mmopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mmo{border:0;border-radius:16px;padding:13px 10px;font:inherit;font-weight:800;font-size:14px;color:#fff;background:rgba(255,255,255,.14);cursor:pointer;text-align:left;transition:.2s}
+.mmo.on{background:#fff;color:#3b1f8c;transform:scale(1.03)}.mmo:disabled:not(.on){opacity:.45}
+.mmstate{font-size:12.5px;opacity:.85}.mmres{display:flex;flex-direction:column;gap:6px}.mmr{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.1)}.mmr.ok{background:rgba(109,255,182,.2)}
+.mmr small{display:block;font-size:11px;opacity:.75}.mmr span{font-size:13.5px;font-weight:700}.mmnext{font-size:12px;opacity:.8}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -4347,6 +4400,86 @@ function mapSection(){if(!MLEL){MLEL=h("div",{class:"mlmap","aria-label":"Our ma
   return h("section",{class:"ju mlwrap"},h("div",{class:"mlframe"},MLEL,h("div",{class:"mlctl"},h("button",{type:"button",class:"tap",onclick:mlFit},"💞 Both"),h("button",{type:"button",class:"tap",onclick:()=>mlFly(ME)},"🏠 Me"),realPartner()?h("button",{type:"button",class:"tap",onclick:()=>mlFly(PARTNER)},"🌸 "+plainNm(PARTNER)):null)),
     h("small",{class:"fhint",style:"display:block;margin-top:8px"},"Pinch to zoom down to 3D buildings. Tell ✨ Ask \"we went to Santorini\" or \"pin Accra as a dream\" and it lands here."))}
 function mapPaint(){mlPaint()}
+/* ---------- Together's hero: the real map with your two homes, and the countdown floating on top ---------- */
+function mapHero(){const v=nextVisit(),today=todayK(),left=v?Math.max(0,daysBetween(today,v.date)):null,met=v&&left===0;
+  const side=u=>{const x=P(u),pr=presenceOf(u),me0=u===ME;return h("div",{class:"mhs"+(me0?"":" r")},h("div",{class:"mhpic",style:"--c:"+PCOL(u)[0]},x.avatar?h("img",{src:x.avatar,alt:""}):h("span",null,plainNm(u)[0]||"?"),pr.on?h("i",{class:"mhon"}):null),
+    h("div",{class:"mhtx"},h("b",null,me0?"You":plainNm(u)),h("span",null,fmt(tzNow(x.tz).min)+" · "+(x.city||"").split(",")[0]),!me0&&pr.text?h("small",{class:pr.on?"on":""},pr.on?"● Online now":pr.text.replace(/^Active/,"Last seen")):null))};
+  const cd=h("button",{type:"button",class:"mhcd tap",onclick:datesSheet,"aria-label":"Our dates"});
+  if(!v)cd.append(h("b",{class:"mhbig"},"Plan your next visit"),h("small",null,"Tap to add the date ›"));
+  else if(met){if(!seen("fw:"+v.date)){markSeen("fw:"+v.date);setTimeout(fireworks,700)}cd.append(h("b",{class:"mhbig"},"Together today 💞"),h("small",null,"Enjoy every minute"))}
+  else{const tile=(id,l)=>h("span",{class:"mht"},h("b",{id},"00"),h("i",null,l));
+    cd.append(h("div",{class:"mhrow"},h("b",{class:"mhbig"},String(left)),h("div",{class:"mhlab"},h("span",null,left===1?"day until we're together":"days until we're together"),h("small",{class:"mhmi"},"until "+shortDate(v.date)+" ›"))),
+      h("div",{class:"mhtiles",id:"vpill","data-date":v.date,"data-time":v.time||"00:00"},tile("hh","hrs"),tile("hm","min"),tile("hs","sec")))}
+  Promise.all([ME,PARTNER].map(x=>geo(P(x).city))).then(([a,b])=>{const m=cd.querySelector(".mhmi");if(a&&b&&m)m.textContent=miles(a,b).toLocaleString()+" miles apart"+(v&&!met?" · until "+shortDate(v.date):"")+" ›"});
+  if(!MLEL){MLEL=h("div",{class:"mlmap hero","aria-label":"Map of us"});
+    loadMapLibre().then(()=>{mlStyleKey=mlStyle();ML=new maplibregl.Map({container:MLEL,style:mlStyleKey,center:[-40,25],zoom:1.2,attributionControl:{compact:true},cooperativeGestures:true});
+      ML.on("style.load",()=>{try{ML.setProjection({type:"globe"})}catch(e){}mlPaint()});
+      ML.on("click",e=>{if(e.originalEvent&&e.originalEvent.target&&e.originalEvent.target.closest(".mlpin,.mlhome"))return;placeSheet({lat:e.lngLat.lat,lng:e.lngLat.lng})})}).catch(()=>{MLEL.classList.add("off")})}
+  else if(ML)setTimeout(()=>{ML.resize();mlPaint()},60);
+  return h("section",{class:"mhero"},MLEL,h("div",{class:"mhtop"},side(ME),side(PARTNER)),cd,
+    h("div",{class:"mhctl"},h("button",{type:"button",class:"tap",onclick:mlFit,"aria-label":"Show both"},"💞"),h("button",{type:"button",class:"tap",onclick:()=>mlFly(ME),"aria-label":"Fly to me"},"🏠"),h("button",{type:"button",class:"tap",onclick:()=>mlFly(PARTNER),"aria-label":"Fly to "+plainNm(PARTNER)},"🌸")))}
+
+/* ---------- the three doors of Us: big, colorful, with a live hint ---------- */
+function usDoors(page){const o=PARTNER,v=nextVisit(),left=v?Math.max(0,daysBetween(todayK(),v.date)):null,need=needOf(o),bl=battLevel(LOADD(o)[tzNow(P(o).tz).key]),rr=openRepair();
+  const D=[["together","💞","Together",left!=null?(left?left+" days to go":"Together today"):"Map, story, prayer","#ff5f97","#c2387a"],
+    ["care","💛","Care",rr?"🤝 Repair Room open":need&&need[0]!=="normal"?plainNm(o)+" needs "+need[1].toLowerCase():bl!=null?plainNm(o)+" at "+bl+"%":"How you're both doing","#ffb03b","#d9774a"],
+    ["play","🎲","Play",(()=>{const n=mmLeft();return n?n+" mind meld"+(n===1?"":"s")+" left":"Question, games, lab"})(),"#8f6bff","#4f3bd6"]];
+  return h("nav",{class:"usdoors","aria-label":"Us pages"},D.map(([id,e,l,sub,c1,c2])=>h("button",{type:"button",class:"udoor tap"+(page===id?" on":""),"aria-pressed":String(page===id),style:`--d1:${c1};--d2:${c2}`,onclick:()=>{setUsPage(id);render();window.scrollTo({top:0})}},
+    h("span",{class:"ude"},emo(e,30,page===id)),h("b",null,l),h("small",null,sub))))}
+/* ---------- 🧠 Mind meld: 3 rounds a day; you both pick in secret, then see if you matched ---------- */
+const MMQ=[["Perfect date night tonight",["🍝 Cook together","🎬 Movie night","🎲 Game night","🌙 Long talk"]],["Dream weekend",["🏖️ Beach","🏔️ Mountains","🏙️ Big city","🛋️ Stay home"]],
+ ["Comfort food right now",["🍕 Pizza","🍲 Light soup","🍫 Chocolate","🍗 Jollof & chicken"]],["Our future pet",["🐶 Dog","🐱 Cat","🐠 Fish","🙅 No pets"]],["Teleport there right now",["🇬🇭 Accra","🗼 Paris","🗽 New York","🌴 Bali"]],
+ ["Best Sunday",["⛪ Church then brunch","😴 Sleep in","🚶 Long walk","📚 Read together"]],["Today's vibe",["🔋 Energized","😮‍💨 Tired","🙂 Chill","🔥 Focused"]],["First thing at the airport",["🫂 Long hug","🍔 Food first","📸 Selfie","😭 Happy tears"]],
+ ["Our couple superpower",["🧠 Overthinking","😂 Laughing","🙏 Praying","💬 Talking for hours"]],["Pick a dessert",["🍰 Cake","🍦 Ice cream","🍩 Doughnut","🍓 Fruit"]],["Honeymoon",["🏝️ Maldives","🇬🇭 Home in Ghana","🇯🇵 Japan","🚢 Cruise"]],
+ ["Ideal wedding size",["👫 Just us","👨‍👩‍👧 Family only","🎉 100 guests","🏟️ Everyone"]],["Late night snack",["🍿 Popcorn","🍜 Noodles","🍪 Cookies","🥭 Mango"]],["Our first home",["🏡 House","🏢 City flat","🏰 Dream mansion","🚐 Van life"]],
+ ["Celebrate a big win",["🍽️ Fancy dinner","💃 Dance","🛍️ Shopping","😴 Nap"]],["Rainy day plan",["☕ Coffee & books","🎮 Video games","🛌 Stay in bed","🎨 Make something"]],["Road trip snack",["🍟 Fries","🍬 Candy","🥜 Nuts","🥤 Just drinks"]],
+ ["Morning person?",["🌅 Up early","😴 Snooze x5","☕ Coffee first","🏃 Workout"]],["Best gift",["💌 Handwritten letter","🎁 Surprise box","✈️ A trip","🫶 Quality time"]],["Movie genre tonight",["😂 Comedy","😱 Thriller","💕 Romance","🚀 Sci-fi"]],
+ ["Our anniversary dinner",["🥩 Steakhouse","🍣 Sushi","🍛 Ghanaian food","🍕 Pizza in bed"]],["Where to live after the PhD",["🤠 Texas","🎰 Nevada","🌲 Somewhere new","🇬🇭 Back home"]],["Sing in the car?",["🎤 Loudly","🎧 Quietly","🙊 Never","🎶 Only our song"]],["If we won $10,000",["💰 Save it","✈️ Travel","🏠 Home fund","🤲 Give a lot away"]]];
+const mmToday=()=>{const t=todayK(),b=hashN(t+"mm",MMQ.length);return [0,1,2].map(i=>MMQ[(b+i*7)%MMQ.length])};
+const MMD=()=>(UD("lab").mm||{});
+function mmLeft(){const d=MMD()[todayK()]||{};return [0,1,2].filter(i=>!((d[i]||{})[ME]!=null)).length}
+function mmStats(){const D=MMD(),o=PARTNER;let both=0,match=0,streak=0;Object.keys(D).sort().forEach(k=>{[0,1,2].forEach(i=>{const r=D[k][i]||{};if(r[ME]!=null&&r[o]!=null){both++;if(r[ME]===r[o]){match++;streak++}else streak=0}})});return {both,match,streak,rate:both?Math.round(match/both*100):null}}
+function mindMeld(){const t=todayK(),d=MMD()[t]||{},o=PARTNER,on=plainNm(o),Q=mmToday(),st=mmStats();
+  const both=k=>(d[k]||{})[ME]!=null&&(d[k]||{})[o]!=null,mineN=k=>(d[k]||{})[ME]==null;let i=[0,1,2].find(mineN);if(i===undefined)i=[0,1,2].find(k=>!both(k));const done=i===undefined;
+  const pick=(k,ix)=>{saveUsDoc("lab",{mm:{[t]:{[k]:{[ME]:ix}}}});const r=(d[k]||{});if(r[o]!=null){if(r[o]===ix){confetti(110);buzz([60,40,60]);toast("🧠⚡ Mind meld!","You both picked the same")}else toast("Not this time 😄",on+" picked something else")}else if(realPartner()&&k===0)addTo("nudges",{from:ME,at:Date.now(),kind:"lab",title:"🧠 "+plainNm(ME)+" started today's Mind meld",body:"Pick in secret and see if you match."})};
+  const card=h("div",{class:"mmcard"},h("div",{class:"mmhead"},h("small",null,"🧠 Mind meld · round "+(done?3:i+1)+" of 3"),st.rate!=null?h("span",{class:"mmrate"},"⚡ "+st.rate+"% in sync"):null));
+  if(done){const res=[0,1,2].map(k=>{const r=d[k]||{};return [Q[k][0],Q[k][1][r[ME]],Q[k][1][r[o]],r[ME]===r[o]]}),m=res.filter(x=>x[3]).length;
+    card.append(h("b",{class:"mmq"},m===3?"Perfect mind meld! 🤯":m?m+" of 3 matched today":"No matches today 😂"),h("div",{class:"mmres"},res.map(([q,a,b,ok])=>h("div",{class:"mmr"+(ok?" ok":"")},h("small",null,q),h("span",null,ok?"⚡ Both: "+a:"You: "+a+" · "+on+": "+b)))),h("small",{class:"mmnext"},"New rounds tomorrow"+(st.streak>1?" · "+st.streak+" matches in a row 🔥":"")));return card}
+  const r=d[i]||{},mine=r[ME],theirs=r[o];
+  card.append(h("b",{class:"mmq"},Q[i][0]),h("div",{class:"mmopts"},Q[i][1].map((opt,ix)=>h("button",{type:"button",class:"mmo tap"+(mine===ix?" on":""),disabled:mine!=null,onclick:()=>pick(i,ix)},opt))),
+    h("small",{class:"mmstate"},mine!=null?(theirs!=null?"":"🔒 Locked in. Waiting for "+on+"…"):theirs!=null?"🔒 "+on+" already picked. Your turn!":"Pick in secret. "+on+" can't see it until you both choose."));
+  return card}
+/* the Lab page: Mind meld on top, discoveries below */
+function labSection(){const D=labDiscoveries(),need=Math.max(0,5-Object.keys(LOADD(ME)).length);
+  return h("section",{class:"ju labx"},h("div",{class:"lxbub","aria-hidden":"true"},[...Array(8)].map((_,i)=>h("i",{style:`left:${8+i*11}%;animation-delay:${i*.7}s;width:${6+(i%3)*4}px;height:${6+(i%3)*4}px`}))),
+    mindMeld(),
+    h("div",{class:"lxdisc"},h("small",null,"Discoveries about you two"),D.length?D.slice(0,4).map(d=>h("div",{class:"lxd"},h("span",null,d[0]),h("div",null,h("b",null,d[1]),h("span",null,d[2]))))
+      :h("div",{class:"lxd locked"},h("span",null,"🔒"),h("div",null,h("b",null,"Discoveries unlock as you go"),h("span",null,need?"Check in your energy "+need+" more "+(need===1?"day":"days")+" on Care and patterns appear here by themselves.":"Patterns appear as you both check in.")))))}
+
+/* ---------- 💛 Care: energy auras with a one-swipe check-in ---------- */
+const auraFace=v=>v==null?"😶":v>=80?"🤩":v>=60?"🙂":v>=40?"😐":v>=20?"😮‍💨":"🥱";
+function battLevel(e){if(!e)return null;if(e.v!=null)return Math.round(e.v);const parts=[];
+  if(e.s)parts.push([.35,e.s>=8?1:e.s>=7?.85:e.s>=6?.65:e.s>=5?.45:.25]);if(e.l)parts.push([.25,{light:.9,normal:.75,lab:.45,write:.45,travel:.4,off:1}[e.l]||.7]);if(e.m!=null)parts.push([.4,e.m/4]);
+  if(!parts.length)return null;const w=parts.reduce((a,p)=>a+p[0],0);return Math.round(100*parts.reduce((a,p)=>a+p[0]*p[1],0)/w)}
+const ETAG=[["sleep","😴 Slept badly"],["lab","🧪 Long lab day"],["write","✍️ Writing"],["sick","🤒 Unwell"],["miss","🥺 Missing you"],["great","🎉 Great news"]];
+function loadCard(){const o=PARTNER,on=plainNm(o),t=todayK(),mine=LOADD(ME)[t]||{},theirs=LOADD(o)[tzNow(P(o).tz).key],mv=battLevel(mine),tv=battLevel(theirs);migrateLedger();
+  const aura=(u,nm0,v,e)=>h("button",{type:"button",class:"aura tap",style:"--ac:"+battCol(v),onclick:()=>loadHistory(u)},h("div",{class:"aorb"+(v==null?" off":"")},h("span",{class:"aface"},auraFace(v)),h("b",null,v==null?"?":v+"%")),h("strong",null,nm0),h("small",null,v==null?"Not checked in":battWord(v)),
+    e&&(e.tags||[]).length?h("span",{class:"atags"},(e.tags||[]).map(k=>(ETAG.find(x=>x[0]===k)||["",""])[1].split(" ")[0]).join(" ")):null);
+  let val=mv!=null?mv:60;const face=h("span",{class:"slface"},auraFace(val)),pct=h("b",{class:"slpct"},val+"%");
+  const rng=h("input",{type:"range",min:"0",max:"100",step:"5",value:String(val),class:"slr","aria-label":"Your energy today"});
+  rng.oninput=()=>{val=+rng.value;face.textContent=auraFace(val);pct.textContent=val+"%";rng.style.setProperty("--p",val+"%")};rng.style.setProperty("--p",val+"%");
+  rng.onchange=()=>{saveLoad(t,{v:val});toast(auraFace(val)+" Energy saved",battWord(val));setTimeout(softRender,300)};
+  const tags=h("div",{class:"etags"},ETAG.map(([k,l])=>h("button",{type:"button",class:"etag tap","aria-pressed":String((mine.tags||[]).includes(k)),onclick:()=>{const T=new Set(mine.tags||[]);T.has(k)?T.delete(k):T.add(k);saveLoad(t,{tags:[...T]});softRender()}},l)));
+  return h("section",{class:"ju energy"},h("div",{class:"apair"},aura(ME,"You",mv,mine),aura(o,on,tv,theirs)),
+    tv!=null&&tv<35?h("button",{type:"button",class:"blow tap",onclick:()=>careNoteSheet("pre")},"🪫 "+on+" is running low. Send some love ›"):null,
+    h("div",{class:"slwrap"},h("div",{class:"slhead"},face,h("div",null,h("small",null,mv!=null?"Your energy today · slide to change":"How's your energy today? Slide"),pct)),rng,tags))}
+
+/* ---------- 🤝 Repair Room, front and center on Care ---------- */
+function repairHero(){const r=openRepair(),o=PARTNER,on=plainNm(o);let st="Had a rough moment? Talk it through gently, one question at a time. Nobody judges who's right.",cta="Open the Repair Room";
+  if(r){const a=(r.ans||{})[ME],b=(r.ans||{})[o];st=a&&b?"You both answered. Read each other's side now.":a?"Your side is in. Waiting for "+on+".":b?on+" answered. Your turn, whenever you're ready.":"It's open. Answer when you're ready.";cta=a&&b?"Read both sides":a?"See where it stands":"Answer now"}
+  return h("button",{type:"button",class:"rhero tap"+(r?" live":""),onclick:repairSheet},h("div",{class:"rhwaves","aria-hidden":"true"},h("i"),h("i"),h("i")),h("span",{class:"rhe"},emo("🤝",56,true)),
+    h("div",{class:"rhtx"},h("small",null,r?"● Repair Room is open":"Repair Room"),h("b",null,r?"Let's make it right":"Disagreed about something?"),h("span",null,st),h("i",{class:"rhcta"},cta+" ›")))}
+
 
 function placeSheet(x0){const x=Object.assign({kind:"dream"},x0||{}),isNew=!x.id;juSheet(isNew?"Add a place":(PINK[x.kind]||PINK.spot)[0]+" "+x.name,()=>{
   const n=h("input",{type:"text",class:"inp",maxlength:"60",placeholder:"Place, e.g. Santorini, Accra, Boston","aria-label":"Place name"});n.value=x.name||"";
@@ -4736,30 +4869,11 @@ const saveLoad=(k,o)=>{if(!DB||!CID)return;const p=P(ME);p.load=p.load||{};p.loa
 let loadMigrated=false;
 function migrateLedger(){if(loadMigrated||!PRIV.d||!PRIV.d.ledger)return;loadMigrated=true;const L=PRIV.d.ledger,have=LOADD(ME),add={};
   Object.keys(L).forEach(k=>{if(!have[k])add[k]=L[k]});if(Object.keys(add).length)DB.doc("couples/"+CID+"/people/"+ME+"/extra/load").set({days:add},{merge:true}).catch(()=>{})}
-function battLevel(e){if(!e)return null;const parts=[];
-  if(e.s)parts.push([.35,e.s>=8?1:e.s>=7?.85:e.s>=6?.65:e.s>=5?.45:.25]);
-  if(e.l)parts.push([.25,{light:.9,normal:.75,lab:.45,write:.45,travel:.4,off:1}[e.l]||.7]);
-  if(e.m!=null)parts.push([.4,e.m/4]);
-  if(!parts.length)return null;const w=parts.reduce((a,p)=>a+p[0],0);return Math.round(100*parts.reduce((a,p)=>a+p[0]*p[1],0)/w)}
 const battWord=v=>v==null?"No check-in yet":v>=75?"Fully charged":v>=55?"Doing okay":v>=35?"Running low":"Running on empty";
 const battCol=v=>v==null?"#5b6487":v>=75?"#2fd18a":v>=55?"#c6d93a":v>=35?"#ffab3d":"#ff4f6a";
 function battery(u,big){const t=tzNow(P(u).tz).key,e=LOADD(u)[t],v=battLevel(e),c=battCol(v);
   const cells=h("div",{class:"bcells"},[0,1,2,3,4].map(i=>h("i",{class:v!=null&&v>i*20+4?"on":""})));
   return h("div",{class:"batt"+(big?" big":""),style:"--bc:"+c},h("div",{class:"bbody"},cells,h("span",{class:"bpct"},v==null?"?":v+"%")),h("i",{class:"bcap"}))}
-function loadCard(){const o=PARTNER,on=plainNm(o),t=todayK(),mine=LOADD(ME)[t]||{},theirs=LOADD(o)[tzNow(P(o).tz).key];
-  migrateLedger();
-  const side=(u,nm0,e)=>{const v=battLevel(e);return h("button",{type:"button",class:"bside tap",onclick:()=>loadHistory(u)},battery(u,true),h("b",null,nm0),h("small",null,battWord(v)),
-    e?h("span",{class:"btags"},[e.s?"😴 "+e.s+"h":null,e.l?(LOADS.find(x=>x[0]===e.l)||["",""])[1]:null,e.m!=null?LMOODS[e.m]:null].filter(Boolean).join(" · ")):null,h("span",{class:"bmore"},"See the week ›"))};
-  const set=o2=>{saveLoad(t,o2);softRender()};
-  const pick=(opts,cur,key)=>h("div",{class:"bpick"},opts.map(([v,l])=>h("button",{type:"button",class:"bp tap","aria-pressed":String(cur===v),onclick:()=>set({[key]:v})},l)));
-  const pv=battLevel(theirs);
-  return h("section",{class:"ju loadc"},
-    h("div",{class:"bpair"},side(ME,"You",mine&&Object.keys(mine).length?mine:null),h("div",{class:"bmid"},emo("💞",30,true)),side(o,on,theirs)),
-    pv!=null&&pv<35?h("button",{type:"button",class:"blow tap",onclick:()=>careNoteSheet("pre")},"🪫 "+on+" is running low. Send some love ›"):null,
-    h("div",{class:"bcheck"},h("b",null,mine.m!=null&&mine.s&&mine.l?"Your check-in today ✓ (tap to change)":"Charge your battery: 3 taps"),
-      h("small",{class:"lgq"},"Slept"),pick([4,5,6,7,8,9].map(v=>[v,v===9?"9+":v+"h"]),mine.s,"s"),
-      h("small",{class:"lgq"},"Today"),pick(LOADS,mine.l,"l"),
-      h("small",{class:"lgq"},"Feeling"),pick(LMOODS.map((m,i)=>[i,m]),mine.m,"m")))}
 function loadHistory(u){const isMe=u===ME,nm0=isMe?"Your":plainNm(u)+"'s";juSheet("🔋 "+nm0+" last 2 weeks",()=>{const L=LOADD(u),t=tzNow(P(u).tz).key,days=[...Array(14)].map((_,i)=>addDays(t,i-13));
   const vals=days.map(k=>battLevel(L[k])),got=vals.filter(v=>v!=null),avg=got.length?Math.round(got.reduce((a,b)=>a+b,0)/got.length):null;
   return [h("div",{class:"bhist"},days.map((k,i)=>h("div",{class:"bhd"},h("i",{style:"height:"+(vals[i]==null?6:Math.max(8,vals[i]))+"%;background:"+battCol(vals[i])}),h("small",null,"SMTWTFS"[parseKey(k).getDay()])))),
@@ -4791,15 +4905,6 @@ function labDiscoveries(){const out=[],o=PARTNER,t=todayK(),C=US.main.counts||{}
   const W=winsAll();if(W.length)out.push(["🎉","Wins",W.length+" wins celebrated"+(W.length>2?", most often: "+winK(Object.entries(W.reduce((a,w)=>(a[w.k]=(a[w.k]||0)+1,a),{})).sort((x,y)=>y[1]-x[1])[0][0])[2].toLowerCase():"")+"."]);
   const QX=UD("lab").qx||{},done=Object.values(QX).filter(x=>x&&x[ME]&&x[o]).length;if(done)out.push(["🧪","Experiments",done+" quick experiments done together."]);
   return out}
-function labSection(){const t=todayK(),o=PARTNER,X=QUICKX[hashN(t+"x",QUICKX.length)],q=(UD("lab").qx||{})[t]||{},me0=!!q[ME],them=!!q[o],D=labDiscoveries(),need=Math.max(0,5-Object.keys(LOADD(ME)).length);
-  return h("section",{class:"ju labx"},h("div",{class:"lxbub","aria-hidden":"true"},[...Array(8)].map((_,i)=>h("i",{style:`left:${8+i*11}%;animation-delay:${i*.7}s;width:${6+(i%3)*4}px;height:${6+(i%3)*4}px`}))),
-    h("div",{class:"lxtoday"},h("small",null,"Today's 60-second experiment"),h("div",{class:"lxrow"},h("span",{class:"lxe"},X[0]),h("div",null,h("b",null,X[1]),h("span",null,X[2]))),
-      h("button",{type:"button",class:"lxdo tap"+(me0?" done":""),onclick:ev=>{if(me0)return;saveUsDoc("lab",{qx:{[t]:{[ME]:Date.now()}}});if(them){confetti(90);toast("🧪 Experiment complete","You both did it")}else{hearts(ev.currentTarget,8);toast("🧪 Logged",plainNm(o)+" can tick it too");if(realPartner())addTo("nudges",{from:ME,at:Date.now(),kind:"lab",title:"🧪 "+plainNm(ME)+" did today's experiment",body:X[1]+": "+X[2]})}}},
-        me0&&them?"✅ You both did it":me0?"✓ Done · waiting for "+plainNm(o):them?plainNm(o)+" did it · your turn":"We did it ✓")),
-    h("div",{class:"lxdisc"},h("small",null,"Discoveries about you two"),D.length?D.slice(0,4).map(d=>h("div",{class:"lxd"},h("span",null,d[0]),h("div",null,h("b",null,d[1]),h("span",null,d[2]))))
-      :h("div",{class:"lxd locked"},h("span",null,"🔒"),h("div",null,h("b",null,"First discoveries unlock soon"),h("span",null,need?"Charge your battery "+need+" more "+(need===1?"day":"days")+" on the Care page and patterns appear here by themselves.":"Keep going. Patterns appear as you both check in.")))))}
-
-/* ---------- 🎵📕 just us: our song and our word, one compact card ---------- */
 function justUs(){const S0=ents(UD("songs").songs),W=ents(UD("dict").words),t=todayK(),song=S0.length?S0[hashN(t+"s",S0.length)]:null,word=W.length?W[hashN(t,W.length)]:null;
   const flip=h("button",{type:"button",class:"jword tap",onclick:ev=>{if(!word)return wordSheet(null);ev.currentTarget.classList.toggle("flip")}},
     h("span",{class:"jwf"},h("small",null,"📕 Our word"),h("b",null,word?word.w:"Add your first word"),h("em",null,word?"tap to flip":"+ a made-up word or inside joke")),
@@ -5515,7 +5620,7 @@ function home3dSheet(){const link=US.main.homeLink||"",inp=h("input",{type:"url"
     h("form",{class:"row",onsubmit:e=>{e.preventDefault();let l=inp.value.trim();if(l&&!/^https?:\/\//.test(l))l="https://"+l;saveUs({homeLink:l});closeSheet();toast(l?"Saved":"Removed","")}},h("div",{style:"flex:1 1 200px"},inp),h("button",{type:"submit",class:"ghost"},"Save"))))}
 /* a clear chapter header, so moving from one part of a tab to the next is obvious */
 function chapter(e,title,node,cls){if(!node)return null;return h("div",{class:"chapter"+(cls?" "+cls:"")},h("div",{class:"chaphd"},h("span",{class:"chape"},emo(e,28,false)),h("b",null,title),h("i")),node)}
-function viewHome(){return [ui.ovOpen?visionPoster():null,chapter("💰","Money",moneySection()),chapter("🗺️","Our map",mapSection()),chapter("🏡","Dream home",homeDesignSection())]}
+function viewHome(){return [ui.ovOpen?visionPoster():null,chapter("💰","Money",moneySection()),chapter("🏡","Dream home",homeDesignSection())]}
 /* The Aboagye home: one vision statement and the pillars you live by */
 const HOME0={stmt:"A home that belongs to God, where love is spoken every day, and where our science, music and faith lift the poor, the disabled, and the brilliant but needy.",
   pillars:[{id:"p1",e:"🙏",t:"God first",d:"We pray together every night. Big decisions start on our knees."},
@@ -6234,12 +6339,12 @@ function viewUs(){
   /* three short pages instead of one long scroll */
   const careDot=(()=>{const n=needOf(PARTNER);return !!(n&&n[0]!=="normal")||headsUp(PARTNER).length>0})();
   const segb=(id,e,l,badge)=>h("button",{type:"button",class:"uspg"+(page===id?" on":""),"aria-pressed":String(page===id),onclick:()=>{setUsPage(id);render();window.scrollTo({top:0})}},h("span",{class:"uspe"},e),l,badge?h("i",{class:"uspb"},badge===true?"":String(badge)):null);
-  out.push(h("nav",{class:"ussw","aria-label":"Us pages"},segb("together","💞","Together",false),segb("care","💛","Care",careDot),segb("play","🎲","Play",false)));
+  out.push(usDoors(page));
   {const pb=pauseBanner();if(pb)out.push(pb)}
   if(page==="care"){
-    out.push(chapter("🔋","How we're doing",loadCard()));
+    out.push(h("div",{class:"ju"},repairHero()));
+    out.push(chapter("⚡","Our energy",loadCard()));
     out.push(careSection());
-    out.push(h("div",{class:"ju"},repairCard()));
   }else if(page==="play"){
     out.push(chapter("❓","Today's question",h("section",{class:"ju"},h("button",{type:"button",class:"pc tap qotd",style:"--c:#5b3b8c",onclick:()=>answerSheet("d:"+k,dq.q,"Question of the day")},h("div",{class:"pcrow"},h("div",{class:"pctext"},h("span",{class:"tx"},dq.q)),emo(TOPIC_EMOJI[dq.tid],52,true)),h("div",{class:"foot"},av(x=>qa[x]),h("span",{class:"go"},qa[w]?"See answers":qa[oo]?nm(oo)+" answered":"Answer"))))));
     out.push(chapter("🏠","Our room",top));
@@ -6247,7 +6352,7 @@ function viewUs(){
     out.push(chapter("🧪","Lab of us",labSection()));
     out.push(chapter("🎲","Games",playSection(k)));
   }else{
-    out.push(coupleStrip());
+    out.push(mapHero());
     {const bb=bigBanner();if(bb)out.push(bb)}
     if(gotEl)out.push(h("div",{class:"ju"},gotEl));
     out.push(rightNow());
