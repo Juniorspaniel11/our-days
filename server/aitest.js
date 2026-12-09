@@ -18,8 +18,10 @@ initializeApp({ credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT
     wins: [{ who: "Joel", what: "Paper accepted", note: "Biofabrication", date: "2026-09-14" }, { who: "Fiona", what: "Submitted it", note: "CHRIE abstract", date: "2026-11-02" }],
     bible: { chapters_read: { Joel: 25, Fiona: 27 }, books_finished: ["Philippians"] }, prayers_answered: ["Safe travel for mom"], letters_written: 4, times_held_hands: 12, focus_minutes_together: 410,
     our_story: [{ date: "2026-02-14", what: "Valentine's on FaceTime with matching dinners" }] });
-  const t0 = Date.now(), r = await fetch(URL0 + "/ask", { method: "POST", headers: { origin: ORIGIN, "content-type": "application/json", authorization: "Bearer " + s.idToken }, body: JSON.stringify({ cid: c.id, mode: "year", context: facts, messages: [{ role: "user", content: "Write our 2026." }] }) });
-  const j = await r.json(); console.log(`[year] ${r.status} in ${Date.now() - t0} ms via ${j.model || "-"}\n${j.text || j.error + " " + JSON.stringify(j.detail || "")}`);
+  for (const model of ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/openai/gpt-oss-20b"]) {
+    const t0 = Date.now(), r = await fetch(URL0 + "/ask", { method: "POST", headers: { origin: ORIGIN, "content-type": "application/json", authorization: "Bearer " + s.idToken }, body: JSON.stringify({ cid: c.id, mode: "year", model, context: facts, messages: [{ role: "user", content: "Write our 2026." }] }) });
+    const j = await r.json(); console.log(`[year] ${r.status} in ${Date.now() - t0} ms via ${j.model || "-"}\n${j.text || j.error + " " + JSON.stringify(j.detail || "")}`);
+  }
   const bad = await fetch(URL0 + "/ask", { method: "POST", headers: { origin: ORIGIN, "content-type": "application/json", authorization: "Bearer " + s.idToken }, body: JSON.stringify({ cid: "NOTOURS1", mode: "us", messages: [{ role: "user", content: "hi" }] }) });
   console.log("\nsomeone else's space:", bad.status, "(should be 403)");
 })().catch(e => { console.error(e.message); process.exit(1); });
