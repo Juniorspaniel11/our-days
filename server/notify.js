@@ -392,6 +392,58 @@ async function healthCheck(db, pushOn, now) {
   }
 }
 
+/* ---------- 📡 opportunity radar: real listings from Grants.gov, fit-scored by our AI gateway, weekly or on request ---------- */
+const AI_GW = "https://our-days-ai.joel-fiona.workers.dev", FB_KEY = "AIzaSyCJqHMrGnBZAL20RTocWxwrikAcsvav_Vg", APP_ORIGIN = "https://juniorspaniel11.github.io";
+async function idTokenFor(uid) {
+  const ct = await require("firebase-admin/auth").getAuth().createCustomToken(uid);
+  const r = await (await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=${FB_KEY}`, { method: "POST", headers: { "content-type": "application/json", referer: APP_ORIGIN + "/our-days/" }, body: JSON.stringify({ token: ct, returnSecureToken: true }) })).json();
+  if (!r.idToken) throw new Error("sign-in for radar failed"); return r.idToken;
+}
+async function askAI(tok, cid, mode, context, msg) {
+  const r = await fetch(AI_GW + "/ask", { method: "POST", headers: { origin: APP_ORIGIN, "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify({ cid, mode, context: JSON.stringify(context), messages: [{ role: "user", content: msg }] }) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || "ai " + r.status);
+  return JSON.parse((String(j.text).match(/[\[{][\s\S]*[\]}]/) || ["null"])[0]);
+}
+const gDate = s => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s || ""); return m ? `${m[3]}-${m[1]}-${m[2]}` : ""; };
+async function grantsSearch(kw) {
+  const r = await fetch("https://api.grants.gov/v1/api/search2", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ keyword: kw, oppStatuses: "forecasted|posted", rows: 15 }) });
+  const j = await r.json(); return ((j.data && j.data.oppHits) || []);
+}
+async function grantsDesc(id) {
+  try { const r = await fetch("https://api.grants.gov/v1/api/fetchOpportunity", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ opportunityId: Number(id) }) });
+    const s = ((await r.json()).data || {}).synopsis || {}; return (String(s.synopsisDesc || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 500) + " | Eligibility: " + String(s.applicantEligibilityDesc || "").replace(/\s+/g, " ").slice(0, 200)); } catch (e) { return ""; }
+}
+async function radarCouple(db, cid, members, people, now) {
+  const ref = db.doc(`couples/${cid}/us/radar`), R = (await ref.get()).data() || {};
+  const due = !R.lastRun || now - R.lastRun > 7 * 864e5 || (R.request && R.request > R.lastRun);
+  if (!due) return;
+  await ref.set({ lastRun: now }, { merge: true });
+  const today = new Date(now).toISOString().slice(0, 10), have = R.items || {};
+  for (const u of members) {
+    const prof = (people[u] || {}).radar || {}; if (!prof.about) continue;
+    try {
+      const tok = await idTokenFor(u);
+      let kw = Array.isArray(prof.kw) && prof.kw.length ? prof.kw : await askAI(tok, cid, "kw", { about: prof.about }, "Give me search phrases.");
+      kw = (kw || []).map(String).slice(0, 6);
+      if (!(prof.kw || []).length && kw.length) await db.doc(`couples/${cid}/people/${u}`).set({ radar: { kw } }, { merge: true });
+      const seen = new Map();
+      for (const k of kw) for (const x of await grantsSearch(k)) { const close = gDate(x.closeDate); if (close && close < today) continue; if (!seen.has(x.id)) seen.set(x.id, { id: String(x.id), title: x.title, agency: x.agency, num: x.number, close, status: x.oppStatus }); }
+      const cand = [...seen.values()].filter(x => !have[x.id]).slice(0, 24);
+      if (!cand.length) continue;
+      for (const c of cand) c.desc = await grantsDesc(c.id);
+      const scored = await askAI(tok, cid, "radar", { about: prof.about, items: cand.map(c => ({ id: c.id, title: c.title, agency: c.agency, number: c.num, deadline: c.close || "none listed", description: c.desc })) }, "Score these for me.");
+      const keep = (Array.isArray(scored) ? scored : []).filter(s => s && +s.score >= 4).sort((a, b) => b.score - a.score).slice(0, 6);
+      const add = {};
+      for (const s of keep) { const c = cand.find(x => x.id === String(s.id)); if (!c) continue; add[c.id] = { for: u, title: c.title, agency: c.agency, num: c.num, close: c.close, url: "https://www.grants.gov/search-results-detail/" + c.id, why: String(s.why || "").slice(0, 200), score: +s.score, at: now, src: "Grants.gov" }; }
+      for (const c of cand) if (!add[c.id]) add[c.id] = { for: u, skip: true, at: now };
+      await ref.set({ items: add }, { merge: true });
+      const fresh = Object.values(add).filter(x => !x.skip).length;
+      if (fresh) await pushTo(db, u, { key: "radar:" + cid + ":" + today, title: "📡 " + fresh + (fresh === 1 ? " new opportunity" : " new opportunities") + " for you", body: Object.values(add).filter(x => !x.skip).map(x => x.title).slice(0, 2).join(" · ").slice(0, 140) });
+      console.log("radar", u.slice(0, 4), "candidates", cand.length, "kept", fresh);
+    } catch (e) { console.warn("radar failed", e.message); }
+  }
+}
+
 async function main() {
   const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || "{}");
   if (!sa.project_id) throw new Error("FIREBASE_SERVICE_ACCOUNT secret is missing");
@@ -415,6 +467,7 @@ async function runOnce(db, pushOn) {
   for (const c of couples.docs) {
     const cid = c.id, members = c.data().members || [];
     try { await backupCouple(db, cid, now); } catch (e) { console.warn("backup failed", e.message); HEALTH.lastErr = "backup: " + e.message; }
+    try { const ppl = {}; for (const u of members) { const s = await db.doc(`couples/${cid}/people/${u}`).get(); if (s.exists) ppl[u] = s.data(); } await radarCouple(db, cid, members, ppl, now); } catch (e) { console.warn("radar", e.message); }
     const sharedSnap = await db.doc(`couples/${cid}/shared/main`).get();
     const shared = sharedSnap.exists ? sharedSnap.data() : {};
     const people = {};
@@ -474,5 +527,5 @@ async function runOnce(db, pushOn) {
   console.log("done, notifications sent:", sent);
 }
 
-module.exports = { backupCouple, allDocs, healthCheck, socialEvents, cycleEvents, deadlineHeadsUps, cycCalc, cyclePubFor, dueNotifications, fetchCalendar, wallToMs, parts };
+module.exports = { radarCouple, grantsSearch, gDate, backupCouple, allDocs, healthCheck, socialEvents, cycleEvents, deadlineHeadsUps, cycCalc, cyclePubFor, dueNotifications, fetchCalendar, wallToMs, parts };
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });

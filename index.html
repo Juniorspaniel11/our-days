@@ -1469,6 +1469,21 @@ body:has(#sheet:not([hidden])) .aifab,body:has(.yrov) .aifab,body:has(.winov) .a
 .mlpin{display:flex;align-items:center;gap:5px;border:0;padding:4px 10px 4px 4px;border-radius:99px;font:inherit;cursor:pointer;color:#fff;background:rgba(10,14,30,.75);box-shadow:0 6px 14px -4px rgba(0,0,0,.6)}
 .mlpin span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pc);font-size:14px}.mlpin b{font-size:12.5px;white-space:nowrap}
 .maplibregl-ctrl-attrib{font-size:10px!important}
+/* opportunity radar */
+.radar{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:26px;color:#e8fff4;border:0;font:inherit;text-align:left;width:100%;margin-bottom:6px;
+ background:radial-gradient(circle at 88% 22%,rgba(61,255,170,.18) 0 18%,transparent 19%),repeating-radial-gradient(circle at 88% 22%,transparent 0 22px,rgba(61,255,170,.12) 23px 24px),linear-gradient(160deg,#04221c,#073a2f 60%,#0b2a3f);box-shadow:0 20px 40px -22px #1fd18a}
+.radar.setup{cursor:pointer;flex-direction:row;align-items:center}
+.rdsweep{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:conic-gradient(from 0deg,rgba(61,255,170,.45),transparent 25%);animation:rdspin 4s linear infinite;pointer-events:none;mask:radial-gradient(circle,#000 60%,transparent 61%);-webkit-mask:radial-gradient(circle,#000 60%,transparent 61%)}
+@keyframes rdspin{to{transform:rotate(360deg)}}
+.rdtx,.rdhead>div{position:relative;display:flex;flex-direction:column;gap:3px}.rdtx small,.rdhead small{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#7dffc4}.rdtx b,.rdhead b{font-size:20px;font-weight:900}.rdtx span,.rdhead span{font-size:13.5px;opacity:.85}
+.rdhead{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rdscan{flex:0 0 auto;border:0;border-radius:99px;padding:8px 14px;font:inherit;font-weight:900;color:#04221c;background:#7dffc4;cursor:pointer}.rdscan:disabled{opacity:.6}
+.rdl{position:relative;display:flex;flex-direction:column;gap:8px}
+.rdi{border-radius:18px;background:rgba(0,0,0,.28);border:1px solid rgba(125,255,196,.2);overflow:hidden}
+.rdmain{display:flex;flex-direction:column;gap:3px;padding:12px;color:inherit;text-decoration:none}.rdmain b{font-size:15px;line-height:1.3}.rdmain small{font-size:12px;opacity:.75}.rdmain em{font-style:normal;font-size:13.5px;color:#bfffe1}
+.rdsc{font-size:11px;color:#ffd36b;letter-spacing:1px}.rdfoot{display:flex;justify-content:space-between;align-items:center;margin-top:4px}.rddl{font-style:normal;font-size:12px;font-weight:850;padding:3px 9px;border-radius:99px;background:rgba(125,255,196,.15)}.rddl.soon{background:#ff8a3d;color:#fff}.rdopen{font-style:normal;font-weight:900;font-size:13px;color:#7dffc4}
+.rdact{display:flex;border-top:1px solid rgba(125,255,196,.15)}.rdact button{flex:1;border:0;background:none;color:#cfffe8;font:inherit;font-size:13px;font-weight:800;padding:9px;cursor:pointer}.rdact button+button{border-left:1px solid rgba(125,255,196,.15)}
+.rdedit{position:relative;align-self:flex-start;border:0;background:none;color:#9fe9c8;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:0}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -3220,6 +3235,7 @@ function viewProjects(){
   return [
     pid===ME&&realPartner()?focusCardBig():null,
     pid===ME&&realPartner()||pid===ME?drCard():null,
+    radarSection(pid),
     papersSection(pid),
     h("section",null,h("div",{class:"sechead"},h("h2",{class:"sh3",style:"--shc:#3fb6d6"},h("span",{class:"shi"},emo("📁",24,false)),"Projects"),h("button",{type:"button",class:"link",onclick:()=>{const id=uid();p.projects.push({id,title:"New project",focus:false,next:"",target:"",items:[],steps:[]});ui.projEdit=id;persist();render()}},"Add project")),
       list)
@@ -4847,6 +4863,27 @@ function focusRoomPaint(force){const ov=document.querySelector(".frov");if(!ov)r
 function focusPill(){const z=focusNow();let p=el("frpill");const show=z&&z.inn(ME)&&!document.querySelector(".frov");
   if(!show){if(p)p.remove();return}if(!p){p=h("button",{type:"button",id:"frpill",class:"frpill tap",onclick:focusRoom});document.body.appendChild(p)}
   const t=(z.phase==="break"?"☕ ":"⏱️ ")+mmss(z.left)+(z.inn(PARTNER)?" · with "+plainNm(PARTNER):"");if(p.textContent!==t)p.textContent=t}
+/* ---------- 📡 opportunity radar (filled by the server every week from Grants.gov, scored by our AI) ---------- */
+const RAD=()=>UD("radar");
+function radarItems(pid){const t=todayK(),I=RAD().items||{};return Object.entries(I).map(([id,x])=>({id,...x})).filter(x=>x.for===pid&&!x.skip&&!(x.hide||{})[ME]&&(!x.close||x.close>=t)).sort((a,b)=>(b.score||0)-(a.score||0)||(a.close||"9").localeCompare(b.close||"9"))}
+function radarSetup(){juSheet("📡 Set up your radar",()=>{const p=P(ME),ta=h("textarea",{class:"inp",maxlength:"300",style:"min-height:90px",placeholder:"One line about your research and what you're looking for. E.g. PhD in biomedical engineering, heart tissue models; looking for predoctoral fellowships and travel awards"});ta.value=(p.radar||{}).about||"";
+  const papers=(p.papers||[]).map(x=>x.title).filter(Boolean).slice(0,6);
+  return [h("p",{class:"hint",style:"margin:0"},"Write this once. Every week the radar searches Grants.gov for you, and the AI keeps only real listings that fit."),ta,
+    papers.length?h("button",{type:"button",class:"btn gh",onclick:()=>{ta.value="PhD student. My work: "+papers.join("; ")+". Looking for fellowships, dissertation grants and student awards."}},"✨ Fill it from my papers"):null,
+    h("button",{type:"button",class:"primary",onclick:()=>{const v=ta.value.trim();if(v.length<15){toast("A little more","One full line helps it find the right things");return}if(!noSensitive(v))return;p.radar={about:v,kw:[]};persist();saveUsDoc("radar",{request:Date.now()});closeSheet();toast("📡 Radar on","First results arrive in a few minutes")}},"Turn on my radar")]})}
+function radarSection(pid){const mine=pid===ME,prof=(P(pid)||{}).radar||{},L=radarItems(pid),R=RAD(),scanning=R.request&&(!R.lastRun||R.request>R.lastRun);
+  if(!prof.about)return mine?h("button",{type:"button",class:"radar setup tap",onclick:radarSetup},h("div",{class:"rdsweep","aria-hidden":"true"}),h("div",{class:"rdtx"},h("small",null,"📡 Opportunity radar"),h("b",null,"Let AI find fellowships and grants for you"),h("span",null,"Write one line about your research, once. It searches every week ›"))):null;
+  const t=todayK();
+  return h("section",{class:"radar"},h("div",{class:"rdsweep","aria-hidden":"true"}),
+    h("div",{class:"rdhead"},h("div",null,h("small",null,"📡 Opportunity radar"+(mine?"":" · "+plainNm(pid))),h("b",null,L.length?L.length+(L.length===1?" match":" matches")+" for "+(mine?"you":plainNm(pid)):scanning?"Scanning…":"Nothing new right now"),
+      h("span",null,R.lastRun?"Last scan "+ago(R.lastRun)+" · Grants.gov":"First scan in a few minutes")),
+      mine?h("button",{type:"button",class:"rdscan tap",disabled:!!scanning,onclick:()=>{saveUsDoc("radar",{request:Date.now()});toast("📡 Scanning","Results in a few minutes")}},scanning?"…":"Scan now"):null),
+    L.length?h("div",{class:"rdl"},L.slice(0,6).map(x=>{const d=x.close?daysBetween(t,x.close):null;
+      return h("div",{class:"rdi"},h("a",{class:"rdmain tap",href:x.url,target:"_blank",rel:"noopener"},h("span",{class:"rdsc"},"★".repeat(Math.max(1,Math.min(5,x.score||4)))),h("b",null,x.title),h("small",null,x.agency+(x.num?" · "+x.num:"")),x.why?h("em",null,x.why):null,
+          h("span",{class:"rdfoot"},h("i",{class:"rddl"+(d!=null&&d<=30?" soon":"")},x.close?(d<=0?"Due today":"Due "+shortDate(x.close)+" · "+(d<60?d+" days":ymLeft(t,x.close))):"Rolling / no deadline listed"),h("i",{class:"rdopen"},"Open ↗"))),
+        mine?h("div",{class:"rdact"},x.close?h("button",{type:"button",class:"tap",onclick:()=>{const p=P(ME);p.countdowns=p.countdowns||[];if(!p.countdowns.some(c=>c.rid===x.id)){p.countdowns.push({id:uid(),rid:x.id,by:ME,title:x.title.slice(0,60),date:x.close,time:"",kind:"deadline",color:"",checkpoints:[]});persist()}toast("⏳ Deadline saved","It's in Coming up")}},"⏳ Track deadline"):null,
+          h("button",{type:"button",class:"tap",onclick:()=>saveUsDoc("radar",{items:{[x.id]:{hide:{[ME]:true}}}})},"✕ Not for me")):null)})):null,
+    mine?h("button",{type:"button",class:"rdedit",onclick:radarSetup},"✏️ What the radar looks for"):null)}
 
 /* ===================== ✨ Ask Our Days: the AI assistant (talks to our private Cloudflare gateway) ===================== */
 let AI_URL="https://our-days-ai.joel-fiona.workers.dev";/* our private gateway (ai/ in the repo, deployed by .github/workflows/deploy-ai.yml) */
@@ -4949,7 +4986,7 @@ function watchUs(){
   const col=n=>DB.collection("couples/"+CID+"/"+n);
   const list=(n,lim,key)=>unsubs.push(col(n).orderBy("at","desc").limit(lim).onSnapshot(q=>{US[key]=q.docs.map(d=>({id:d.id,...d.data()})).filter(d=>!(d.sendAt&&d.sendAt>Date.now()&&d.from!==ME));usRefresh()},e=>console.warn(e)));
   unsubs.push(usRef().onSnapshot(sn=>{US.main=sn.exists?sn.data():{};usRefresh()},e=>console.warn(e)));
-  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map","story","bucket","dict","songs","repair","decisions","aichat","watch","opps","ideas","lab","focuslog","year"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map")mapPaint();if((n==="map"||n==="decisions")&&S.tab==="home"&&el("sheet").hidden)softRender();if(n==="aichat"&&aiShared&&!el("sheet").hidden&&sheetFn)refreshSheet();usRefresh()},e=>console.warn(e))));
+  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map","story","bucket","dict","songs","repair","decisions","aichat","watch","opps","ideas","lab","focuslog","year","radar"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map")mapPaint();if((n==="map"||n==="decisions")&&S.tab==="home"&&el("sheet").hidden)softRender();if(n==="aichat"&&aiShared&&!el("sheet").hidden&&sheetFn)refreshSheet();usRefresh()},e=>console.warn(e))));
   list("moments",30,"moments");list("letters",200,"letters");list("jar",500,"jar");list("nudges",20,"nudges");
   watchLive();watchPriv();
 }
@@ -6467,7 +6504,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-m";
+const APP_VERSION="2026-12-08-n";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});

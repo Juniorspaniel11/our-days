@@ -54,6 +54,11 @@ const MODES = {
 Reply with ONLY a JSON object, no other text:
 {"title":"a short title for their year","chapters":[{"e":"one emoji","h":"a 2 to 5 word heading","t":"2 or 3 sentences, second person plural (you two)"}],"closing":"one line looking ahead to next year"}
 Use 4 to 7 chapters, in time order where possible. Mention real things from the data by name (books, wins, visits, prayers answered, moments). Do NOT add any detail the data does not contain: no activities, places, objects, gifts, feelings or conversations that are not listed. Warmth comes from how you say it (for example "a big step", "worth celebrating"), never from invented specifics. Warm, not cheesy. No hyphens used as dashes.`,
+  radar: `MODE: Opportunity radar. You score REAL funding and training opportunities (from Grants.gov and NSF) for ONE PhD student, described in APP DATA "about". Use only the items given.
+Reply with ONLY a JSON array, no other text: [{"id":"item id","score":1-5,"why":"one short sentence on why it fits this student, or why not"}]
+5 = strong fit and an individual student could apply (fellowships, dissertation grants, student awards). 3 = partly relevant. 1 = not relevant.
+Be strict: institutional, center, consortium or program grants (T32, U01, P01, R24, UM1, RFI, industry days) score 1 or 2 for a student. Never invent eligibility; if unsure, say "check eligibility".`,
+  kw: `MODE: Search keywords. From the student's one-line research description in APP DATA, reply with ONLY a JSON array of 5 short search phrases (2 to 4 words each) to find fellowships, dissertation grants and student awards for them on Grants.gov. Example: ["predoctoral fellowship cardiovascular","tissue engineering","dissertation research grant"]`,
   say: `MODE: Just say it. Turn the person's sentence into ONE app action. Reply with ONLY a JSON object, no other text.
 Types and fields:
 {"type":"task","title":"...","date":"YYYY-MM-DD"}            (a to-do; date defaults to today)
@@ -117,7 +122,7 @@ export default {
     const sys = BASE + "\n\n" + MODES[mode] + "\n\nAPP DATA (JSON):\n" + String(body.context || "{}").slice(0, mode === "year" ? 20000 : 14000);
     try {
       const only = body.model && /^@cf\/[\w.\/-]+$/.test(body.model) ? body.model : null;
-      const out = await run(env, [{ role: "system", content: sys }, ...cleanMsgs(body.messages)], mode === "say" ? 600 : mode === "year" ? 2400 : 1200, only, mode === "year");
+      const out = await run(env, [{ role: "system", content: sys }, ...cleanMsgs(body.messages)], mode === "say" || mode === "kw" ? 600 : mode === "year" || mode === "radar" ? 2400 : 1200, only, mode === "year" || mode === "radar");
       return json({ text: out.text, model: out.model, ms: out.ms }, 200, cors);
     } catch (e) {
       console.log("AI failed", JSON.stringify(e.errs || String(e)));
