@@ -1333,6 +1333,36 @@ body:has(#sheet:not([hidden])) .aifab,body:has(.yrov) .aifab,body:has(.winov) .a
 .aisugs{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:8px}.aisug{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;font-size:14px;text-align:left;cursor:pointer}
 .aibar{display:flex;gap:8px;align-items:flex-end}.sheet .aiin,.aiin{flex:1;min-height:46px!important;height:46px;max-height:140px;resize:none}.aisend{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:0;color:#fff;font-size:20px;font-weight:900;cursor:pointer;background:linear-gradient(120deg,#8f6bff,#ff5fa2)}.aisend:disabled{opacity:.5}
 .aiclear{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;align-self:center}
+/* batch C */
+.wgrp{margin-bottom:6px}.wrow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px}.wrow::-webkit-scrollbar{display:none}
+.wcard{position:relative;flex:0 0 auto;width:112px;display:flex;flex-direction:column;gap:6px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0}
+.wcard img,.wcard .wph{width:112px;height:160px;border-radius:14px;object-fit:cover;box-shadow:0 10px 22px -12px rgba(0,0,0,.7);background:linear-gradient(140deg,#3a2a7a,#ff6f91)}
+.wph{display:grid;place-items:center;font-size:40px}.wph.big{width:96px;height:136px;border-radius:14px;background:linear-gradient(140deg,#3a2a7a,#ff6f91)}
+.wt{font-size:13.5px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wr{position:absolute;top:6px;left:6px;font-size:11.5px;font-weight:900;padding:3px 7px;border-radius:99px;background:rgba(0,0,0,.6);color:#ffd36b}.wr.on{color:#fff;background:#ff4f9a}
+.wres{display:flex;flex-direction:column;gap:6px}.wresi{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px;font:inherit;text-align:left;cursor:pointer}
+.wresi img,.wresi .wph{width:46px;height:66px;border-radius:8px;object-fit:cover;flex:0 0 auto;font-size:22px;background:linear-gradient(140deg,#3a2a7a,#ff6f91)}.wresi span{display:flex;flex-direction:column}.wresi small{color:var(--muted)}
+.wdet{display:flex;gap:14px;align-items:flex-start}.wdet img{width:96px;border-radius:14px}.wdet>div{display:flex;flex-direction:column;gap:4px}.wdet b{font-size:18px}.wdet small{color:var(--muted)}
+.stars{display:flex;gap:6px}.stars button{border:0;background:none;font-size:32px;color:rgba(127,127,160,.4);cursor:pointer;padding:0}.stars button.on{color:#ffc83d;text-shadow:0 0 12px rgba(255,200,61,.5)}
+.opl{display:flex;flex-direction:column;gap:6px}.opi{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer}
+.opi.hot{border-color:#ff8a3d;box-shadow:0 0 0 1px #ff8a3d inset}.opi.won{background:linear-gradient(120deg,rgba(31,174,122,.18),var(--card))}.opi.no{opacity:.55}
+.ope{font-size:22px}.opt{flex:1;display:flex;flex-direction:column;min-width:0}.opt small{color:var(--muted);font-size:12.5px}.opd{font-weight:900;font-size:13px;padding:4px 9px;border-radius:99px;background:rgba(59,111,214,.18);color:#8fb3ff}.opi.hot .opd{background:#ff8a3d;color:#fff}
+.memc{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:12px 14px;border-radius:20px;background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.18),transparent 50%),linear-gradient(130deg,rgba(143,107,255,.35),rgba(255,111,145,.3));border:1px solid rgba(255,111,145,.35)}
+.meme{font-size:30px}.memt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.memt small{font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.memt b{font-size:17px}.memt em{font-style:normal;opacity:.85;font-size:14px}
+.memsh{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);font-size:18px;cursor:pointer}
+.idg{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (min-width:1000px){.idg{grid-template-columns:repeat(3,1fr)}}
+.idc{position:relative;display:flex;flex-direction:column;border-radius:18px;padding:2px;--ic:#e0a21e;background:linear-gradient(140deg,var(--ic),color-mix(in srgb,var(--ic) 40%,transparent))}
+.idc.tg-bme{--ic:#e0306f}.idc.tg-hosp{--ic:#1fb37a}.idc.tg-both{--ic:#8f6bff}.idc.tg-biz{--ic:#ff8a3d}.idc.tg-life{--ic:#3fb6d6}
+.idbody{flex:1;display:flex;flex-direction:column;gap:4px;border:0;border-radius:16px 16px 0 0;background:var(--card);color:var(--ink);font:inherit;text-align:left;padding:10px 12px;cursor:pointer}.idbody small{color:var(--muted);font-size:11.5px;font-weight:800}.idbody b{font-size:15px}.idbody span{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.idsp{border:0;border-radius:0 0 16px 16px;padding:6px;font:inherit;font-weight:850;font-size:13px;color:#fff;background:transparent;cursor:pointer}.idsp.on{background:rgba(255,255,255,.18)}
+.labcur{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;border:0;border-radius:22px;padding:16px;font:inherit;text-align:left;color:#fff;cursor:pointer;background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.28),transparent 50%),linear-gradient(140deg,#0f6b5c,#1fae7a 60%,#3fd0c9);box-shadow:0 14px 28px -16px #1fae7a}
+.labcur.idle{background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.2),transparent 50%),repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 12px),linear-gradient(140deg,#1d4f5a,#2a7a6b)}
+.labcur small{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.9}.labcur b{font-size:18px}.labcur span{opacity:.9;font-size:14px}
+.labpub{display:flex;flex-direction:column;gap:6px;margin-top:10px}.labp{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;font-family:Georgia,serif}.labp small{color:var(--muted);font-family:inherit}
+.labsug{display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow:auto}
+.labcert{width:min(400px,100%);max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:24px 22px;border-radius:8px;color:#2a2418;background:#fbf6e9;font-family:Georgia,serif;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 6px #e9dfc4 inset;animation:popIn .5s}
+.labcert small{font-family:inherit;font-size:11px;letter-spacing:.14em;color:#8a7a52;text-align:center}.labcert h2{margin:0;font-size:24px;line-height:1.2;text-align:center}.lcauth{text-align:center;font-style:italic;color:#6b5d3a;margin:0 0 8px}.labcert p{margin:0;font-size:15px;line-height:1.45}
+.lcv{font-weight:700;padding:8px 10px;border-radius:6px;background:#efe6cc}.lcrev{font-size:12.5px!important;color:#8a7a52;font-style:italic}.labcert .primary{margin-top:6px}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -2305,6 +2335,7 @@ function countdownStrip(pid){
     all.push({c,n,proj,title:c.title,col:proj?colorOf(pid,proj):c.color||null,
       kick:proj&&proj.pinned?"Priority":c.src==="shared"&&c.by&&c.by!==pid?"From "+P(c.by).name:CDT[type][0],open:()=>proj?pinProjSheet(pid,proj):countdownSheet(pid,c)})});
   if(pid===ME)inMoney(ME,()=>toBuy()).filter(x=>!x.bought&&x.when&&x.when>=t).forEach(x=>{const n=daysBetween(t,x.when);all.push({c:{date:x.when,title:x.name,kind:"personal",e:"🛍️"},n,title:x.name,col:"#d9468f",kick:"🎉 To buy",pers:true,open:()=>{ui.mctxSheet=ME;toBuySheet(x)}})});
+  oppsAll().filter(x=>x.by===pid&&x.dl&&x.dl>=t&&daysBetween(t,x.dl)<=90&&!["won","no"].includes(x.st)).forEach(x=>{const n=daysBetween(t,x.dl);all.push({c:{date:x.dl,title:x.t,kind:"deadline",e:"💼"},n,title:x.t,col:"#3b6fd6",kick:"💼 "+((OPK.find(k=>k[0]===x.k)||OPK[7])[2])+" deadline",open:()=>oppSheet(x)})});
   all.forEach(x=>{if(x.c&&(x.c.kind==="personal"||x.c.kind==="holiday")){x.pers=true;if(!/^🎉/.test(x.kick||""))x.kick="🎉 "+(x.c.kind==="holiday"?"Holiday":"Personal")}});
   all.sort((a,b)=>(a.pin?-1:0)-(b.pin?-1:0)||(a.n??-1)-(b.n??-1));
   {const hol=nextHoliday(t);if(hol){const n=daysBetween(t,hol.date),it={c:{date:hol.date,title:hol.name,kind:"holiday",e:HOLE[hol.name]||"🇺🇸"},n,title:hol.name,col:"#3a4a8c",kick:"US holiday",open:holidaysSheet};
@@ -3082,6 +3113,8 @@ function viewProjects(){
   return [
     pid===ME&&realPartner()||pid===ME?drCard():null,
     papersSection(pid),
+    oppsSection(pid),
+    ideasSection(),
     h("section",null,h("div",{class:"sechead"},h("h2",{class:"sh3",style:"--shc:#3fb6d6"},h("span",{class:"shi"},emo("📁",24,false)),"Projects"),h("button",{type:"button",class:"link",onclick:()=>{const id=uid();p.projects.push({id,title:"New project",focus:false,next:"",target:"",items:[],steps:[]});ui.projEdit=id;persist();render()}},"Add project")),
       list)
   ];
@@ -4214,11 +4247,13 @@ function storyAll(){const out=[],t=todayK();
   ents(BIB().finished).forEach(b=>{const ds=[b[ME],b[PARTNER]].filter(Boolean).sort();if(b.name&&ds.length)out.push({date:ds.pop(),e:"📚",t:(b[ME]&&b[PARTNER]?"We finished ":"Finished ")+b.name,auto:1})});
   PP().filter(x=>x.answered&&x.answeredAt).forEach(x=>out.push({date:msKey(x.answeredAt),e:"🙌",t:"Prayer answered",note:x.text,auto:1}));
   ents(UD("bucket").items).filter(x=>x.done&&x.doneAt).forEach(x=>out.push({date:msKey(x.doneAt),e:x.e||"🪣",t:"Bucket list: "+x.t,auto:1}));
+  ents(UD("watch").items).filter(x=>x.st==="watched"&&x.doneAt).forEach(x=>out.push({date:msKey(x.doneAt),e:"🎬",t:"Watched "+x.t,auto:1}));
+  ents(UD("lab").exps).filter(x=>x.done&&x.doneAt).forEach(x=>out.push({date:msKey(x.doneAt),e:"🧪",t:"Published: "+x.q,auto:1}));
   ents(UD("story").events).forEach(x=>out.push(x));
   return out.filter(x=>x.date).sort((a,b)=>b.date.localeCompare(a.date))}
 function storyCard(){const L=storyAll(),y=new Date().getFullYear(),m=new Date().getMonth(),yr=(m===11||m===0)?(m===0?y-1:y):null;
   return h("section",{class:"ju story"},h("div",{class:"sthead"},yr?h("button",{type:"button",class:"yrbtn tap",onclick:()=>yearReview(yr)},"✨ Our "+yr):null,h("button",{type:"button",class:"link",onclick:()=>momentSheet(null)},"+ Add a moment")),
-    L.length?h("div",{class:"stl"},L.slice(0,4).map(storyRow)):h("p",{class:"hint"},"Add the day you met, your first date, the funny moments. Wins, books, answered prayers and visits land here by themselves."),
+    memoryCard(),L.length?h("div",{class:"stl"},L.slice(0,4).map(storyRow)):h("p",{class:"hint"},"Add the day you met, your first date, the funny moments. Wins, books, answered prayers and visits land here by themselves."),
     L.length>4?h("button",{type:"button",class:"btn gh",onclick:storySheet},"See our whole story · "+L.length+" moments"):null)}
 const storyRow=x=>h("button",{type:"button",class:"str tap",onclick:()=>x.auto?toast(x.e+" "+x.t,fullDate(x.date)):momentSheet(x)},h("span",{class:"stdot"},x.e||"💞"),h("span",{class:"stx"},h("small",null,fullDate(x.date)),h("b",null,x.t),x.note?h("em",null,x.note):null));
 function storySheet(){juSheet("📖 Our story",()=>{const L=storyAll(),by={};L.forEach(x=>{const k=x.date.slice(0,4);(by[k]=by[k]||[]).push(x)});
@@ -4431,7 +4466,114 @@ function noteLaterSheet(){let when="now";const o=PARTNER,on=plainNm(o);juSheet("
       DB.collection("couples/"+CID+"/nudges").add(Object.assign({from:ME,at,kind:"note",title:plainNm(ME)+" 💌",body:t},when==="later"?{sendAt:at}:{})).catch(syncErr);
       DR.nl="";closeSheet();toast(when==="later"?"⏰ Scheduled":"Sent 💌",when==="later"?on+" gets it "+new Date(at).toLocaleString("en-US",{weekday:"short",hour:"numeric",minute:"2-digit"}):on+" gets it as a notification")}},when==="later"?"⏰ Schedule it":"💌 Send"),
     mine.length?h("div",{class:"rrpast"},h("small",{class:"lgq"},"Scheduled"),mine.map(n=>h("div",{class:"rragree"},h("small",null,new Date(n.sendAt).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})),h("span",null,n.body),
-      h("button",{type:"button",class:"bkx",onclick:()=>{DB.doc("couples/"+CID+"/nudges/"+n.id).delete().catch(syncErr);toast("Cancelled","")}},"×")))):null]})}
+      h("button",{type:"button",class:"bkx",onclick:()=>{DB.doc("couples/"+CID+"/nudges/"+n.id).delete().catch(syncErr);toast("Cancelled","")}},"×")))):null]})}/* ===================== Batch C: watch together, opportunities, random memory, ideas board, our little lab ===================== */
+/* ---------- 🎬 watch together (posters and blurbs from Wikipedia, no key needed) ---------- */
+const WST=[["want","🍿 Want to watch"],["watching","▶️ Watching"],["watched","✅ Watched"]];
+const watchAll=()=>ents(UD("watch").items).sort((a,b)=>(b.at||0)-(a.at||0));
+async function wikiFind(q){const r=await fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=6&format=json&origin=*&srsearch="+encodeURIComponent(q+" film OR series"));const j=await r.json();
+  const titles=(j.query&&j.query.search||[]).map(x=>x.title).filter(t=>!/soundtrack|\(song\)|\(album\)|novel\)/i.test(t)).slice(0,5);
+  return (await Promise.all(titles.map(t=>fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_"))).then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean).map(s=>({t:s.title,d:s.description||"",img:s.thumbnail&&s.thumbnail.source||"",url:s.content_urls&&s.content_urls.mobile&&s.content_urls.mobile.page||""}))}
+function watchSection(){const L=watchAll(),want=L.filter(x=>x.st==="want");
+  const card=x=>h("button",{type:"button",class:"wcard tap",onclick:()=>watchItemSheet(x)},x.img?h("img",{src:x.img,alt:"",loading:"lazy",referrerpolicy:"no-referrer"}):h("span",{class:"wph"},"🎬"),
+    h("span",{class:"wt"},x.t),x.st==="watched"&&x.rate?h("span",{class:"wr"},"⭐ "+(Object.values(x.rate).reduce((a,b)=>a+b,0)/Object.values(x.rate).length).toFixed(1)):x.st==="watching"?h("span",{class:"wr on"},"▶️ Watching"):null);
+  return h("section",{class:"ju watch"},h("div",{class:"sthead"},want.length>1?h("button",{type:"button",class:"yrbtn tap",onclick:()=>{const x=want[Math.floor(Math.random()*want.length)];confetti(60);toast("🎲 Tonight: "+x.t,x.d||"Enjoy it together");watchItemSheet(x)}},"🎲 Pick for tonight"):h("span"),h("button",{type:"button",class:"link",onclick:watchAddSheet},"+ Add")),
+    L.length?WST.filter(([k])=>L.some(x=>x.st===k)).map(([k,l])=>h("div",{class:"wgrp"},h("small",{class:"lgq"},l),h("div",{class:"wrow"},L.filter(x=>x.st===k).map(card))))
+      :h("p",{class:"hint"},"Movies and shows for your FaceTime nights. Add one and the poster comes in by itself."))}
+function watchAddSheet(){let res=[],busy=false,q0="";juSheet("🎬 Add to watch",()=>{
+  const inp=h("input",{type:"search",class:"inp",placeholder:"Movie or show name",value:q0});
+  const go=async()=>{const q=inp.value.trim();if(q.length<2||busy)return;q0=q;busy=true;refreshSheet();try{res=await wikiFind(q)}catch(e){res=[];toast("Search needs internet","")}busy=false;refreshSheet()};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go()}});
+  const add=x=>{saveUsDoc("watch",{items:{[uid()]:{t:x.t,d:x.d,img:x.img,url:x.url,st:"want",by:ME,at:Date.now()}}});closeSheet();toast("🍿 Added",x.t)};
+  return [h("div",{class:"row"},h("div",{style:"flex:1"},inp),h("button",{type:"button",class:"btn",onclick:go},busy?"…":"Search")),
+    h("div",{class:"wres"},res.map(x=>h("button",{type:"button",class:"wresi tap",onclick:()=>add(x)},x.img?h("img",{src:x.img,alt:"",referrerpolicy:"no-referrer"}):h("span",{class:"wph"},"🎬"),h("span",null,h("b",null,x.t),h("small",null,x.d))))),
+    q0&&!busy&&!res.length?h("p",{class:"hint"},"Nothing found. Check the spelling, or add it as typed:"):null,
+    q0&&!busy?h("button",{type:"button",class:"btn gh",onclick:()=>add({t:q0,d:"",img:"",url:""})},"Add “"+q0+"” without a poster"):null,
+    h("small",{class:"fhint"},"Posters and descriptions come from Wikipedia.")]});setTimeout(()=>{const i=document.querySelector("#sheet input[type=search]");i&&i.focus()},80)}
+function watchItemSheet(x){juSheet("🎬 "+x.t,()=>{const r=x.rate||{},mine=r[ME]||0;
+  const stars=h("div",{class:"stars"},[1,2,3,4,5].map(n=>h("button",{type:"button","aria-label":n+" stars",class:n<=mine?"on":"",onclick:()=>{saveUsDoc("watch",{items:{[x.id]:{rate:{[ME]:n},st:"watched",doneAt:x.doneAt||Date.now()}}});x.rate=Object.assign({},r,{[ME]:n});x.st="watched";refreshSheet()}},"★")));
+  return [h("div",{class:"wdet"},x.img?h("img",{src:x.img,alt:"",referrerpolicy:"no-referrer"}):h("span",{class:"wph big"},"🎬"),h("div",null,h("b",null,x.t),x.d?h("small",null,x.d):null,x.url?h("a",{href:x.url,target:"_blank",rel:"noopener",class:"flink"},"About it ↗"):null)),
+    chipRow(WST,()=>x.st,v=>{saveUsDoc("watch",{items:{[x.id]:Object.assign({st:v},v==="watched"&&!x.doneAt?{doneAt:Date.now()}:{})}});x.st=v;if(v==="watched")confetti(50);refreshSheet()}),
+    h("small",{class:"lgq"},"Your rating"),stars,r[PARTNER]?h("small",{class:"fhint"},plainNm(PARTNER)+" gave it "+"★".repeat(r[PARTNER])):null,
+    confirmBtn("Remove from the list",()=>{saveUsDoc("watch",{items:{[x.id]:{removed:true}}});closeSheet()})]})}
+
+/* ---------- 💼 opportunities: fellowships, postdocs, jobs, conferences, grants ---------- */
+const OPK=[["fellow","🏅","Fellowship"],["grant","💰","Grant"],["postdoc","🔬","Postdoc"],["job","💼","Job"],["intern","🧑‍💼","Internship"],["conf","🎤","Conference"],["award","🏆","Award"],["other","✨","Other"]];
+const OPS=[["idea","💭 Thinking about it"],["prep","✍️ Preparing"],["sent","📤 Submitted"],["intv","🗣️ Interview"],["won","🎉 Got it"],["no","🌧️ Not this time"]];
+const oppsAll=()=>ents(UD("opps").items);
+function oppsSection(pid){const t=todayK(),L=oppsAll().filter(x=>x.by===pid).sort((a,b)=>(a.st==="won"||a.st==="no")-(b.st==="won"||b.st==="no")||(a.dl||"9").localeCompare(b.dl||"9")),mine=pid===ME;
+  return h("section",{class:"ju opps"},h("div",{class:"sechead"},h("h2",{class:"sh3",style:"--shc:#3b6fd6"},h("span",{class:"shi"},emo("💼",24,false)),"Opportunities"),mine?h("button",{type:"button",class:"link",onclick:()=>oppSheet(null)},"+ Add"):null),
+    L.length?h("div",{class:"opl"},L.map(x=>{const K=OPK.find(k=>k[0]===x.k)||OPK[7],S0=OPS.find(s=>s[0]===x.st)||OPS[0],d=x.dl?daysBetween(t,x.dl):null,hot=d!=null&&d>=0&&d<=14&&!["sent","won","no","intv"].includes(x.st);
+      return h("button",{type:"button",class:"opi tap"+(hot?" hot":"")+(x.st==="won"?" won":"")+(x.st==="no"?" no":""),onclick:()=>mine?oppSheet(x):toast(K[1]+" "+x.t,(x.org||"")+(x.dl?" · due "+shortDate(x.dl):""))},
+        h("span",{class:"ope"},K[1]),h("span",{class:"opt"},h("b",null,x.t),h("small",null,[x.org,S0[1]].filter(Boolean).join(" · "))),x.dl&&!["won","no"].includes(x.st)?h("span",{class:"opd"},d<0?"Passed":d===0?"Today":d+"d"):null)}))
+    :h("p",{class:"hint"},mine?"Fellowships, postdocs, jobs, conferences and grants you're going for. Deadlines show up in Coming up.":plainNm(pid)+" hasn't added any yet."))}
+function oppSheet(x0){const x=Object.assign({k:"fellow",st:"idea"},x0||{});juSheet(x0?"💼 "+x.t:"💼 New opportunity",()=>{
+  const t=h("input",{type:"text",class:"inp",maxlength:"80",placeholder:"e.g. AHA Predoctoral Fellowship"});t.value=x.t||"";
+  const org=h("input",{type:"text",class:"inp",maxlength:"60",placeholder:"Organization (optional)"});org.value=x.org||"";
+  const dl=h("input",{type:"date",class:"inp","aria-label":"Deadline"});dl.value=x.dl||"";
+  const ln=h("input",{type:"url",class:"inp",placeholder:"Link (optional)"});ln.value=x.url||"";
+  const nt=h("textarea",{class:"inp",maxlength:"500",placeholder:"Notes: documents needed, who's writing letters…",style:"min-height:70px"});nt.value=x.note||"";
+  return [h("form",{class:"body",onsubmit:e=>{e.preventDefault();if(!t.value.trim()){t.focus();return}const url=ln.value.trim();if(url&&!/^https?:\/\//.test(url)){toast("Link","Paste a full link");return}
+      const wasWon=x0&&x0.st==="won",rec={t:t.value.trim(),org:org.value.trim(),dl:dl.value,url,note:nt.value.trim(),k:x.k,st:x.st,by:ME,at:x.at||Date.now()};
+      saveUsDoc("opps",{items:{[x.id||uid()]:rec}});closeSheet();
+      if(rec.st==="won"&&!wasWon){fireworks();const id=uid(),w={from:ME,at:Date.now(),k:"other",t:"Got it: "+rec.t};saveLive({wins:{[id]:w}});if(realPartner())addTo("nudges",{from:ME,at:Date.now(),kind:"win",title:"🎉 "+plainNm(ME)+" got it! "+rec.t,body:rec.org||"Cheer them on!"})}
+      else toast("💼 Saved",rec.t)}},
+    t,org,h("small",{class:"lgq"},"Kind"),chipRow(OPK.map(k=>[k[0],k[1]+" "+k[2]]),()=>x.k,v=>{x.k=v}),h("small",{class:"lgq"},"Deadline"),dl,h("small",{class:"lgq"},"Where it stands"),chipRow(OPS,()=>x.st,v=>{x.st=v}),ln,nt,
+    h("button",{type:"submit",class:"primary"},"Save")),x0?confirmBtn("Remove",()=>{saveUsDoc("opps",{items:{[x.id]:{removed:true}}});closeSheet()}):null]})}
+
+/* ---------- 🎞️ random memory / on this day ---------- */
+let memPick=null;
+function memoryCard(){const L=storyAll(),t=todayK();if(L.length<2)return null;
+  const otd=L.filter(x=>x.date.slice(5)===t.slice(5)&&x.date<t);
+  if(!memPick||!L.some(x=>x.date===memPick.date&&x.t===memPick.t))memPick=otd[0]||L[hashN(t,L.length)];
+  const x=memPick,isOtd=x.date.slice(5)===t.slice(5)&&x.date<t,yrs=+t.slice(0,4)-+x.date.slice(0,4),ago0=daysBetween(x.date,t);
+  return h("div",{class:"memc"},h("span",{class:"meme"},x.e||"💞"),h("div",{class:"memt"},h("small",null,isOtd?"On this day · "+yrs+(yrs===1?" year ago":" years ago"):"A memory · "+(ago0<45?ago0+" days ago":ago0<730?Math.round(ago0/30)+" months ago":Math.round(ago0/365)+" years ago")),h("b",null,x.t),x.note?h("em",null,x.note):null),
+    h("button",{type:"button",class:"memsh tap","aria-label":"Another memory",onclick:()=>{memPick=L[Math.floor(Math.random()*L.length)];softRender()}},"🔀"))}
+
+/* ---------- 💡 ideas board (research sparks, the place where your two fields meet) ---------- */
+const IDT=[["bme","🫀","Biomedical"],["hosp","🏨","Hospitality"],["both","🌉","Both fields"],["biz","🚀","Business"],["life","🏡","Life"]];
+function ideasSection(){const L=ents(UD("ideas").items).sort((a,b)=>Object.keys(b.spark||{}).length-Object.keys(a.spark||{}).length||(b.at||0)-(a.at||0));
+  return h("section",{class:"ju ideas"},h("div",{class:"sechead"},h("h2",{class:"sh3",style:"--shc:#e0a21e"},h("span",{class:"shi"},emo("💡",24,false)),"Ideas board"),h("button",{type:"button",class:"link",onclick:()=>ideaSheet(null)},"+ Idea")),
+    L.length?h("div",{class:"idg"},L.map(x=>{const T=IDT.find(k=>k[0]===x.tag)||IDT[2],sp=x.spark||{};
+      return h("div",{class:"idc tg-"+(x.tag||"both")},h("button",{type:"button",class:"idbody",onclick:()=>ideaSheet(x)},h("small",null,T[1]+" "+T[2]+" · "+(x.by===ME?"you":plainNm(x.by))),h("b",null,x.t),x.note?h("span",null,x.note):null),
+        h("button",{type:"button",class:"idsp tap"+(sp[ME]?" on":""),onclick:ev=>{saveUsDoc("ideas",{items:{[x.id]:{spark:{[ME]:!sp[ME]}}}});if(!sp[ME])hearts(ev.currentTarget,6)}},"⚡ "+Object.values(sp).filter(Boolean).length))}))
+    :h("p",{class:"hint"},"Research sparks, paper ideas, and the places where biomedical engineering meets hospitality. Tap ⚡ on the ones that excite you."))}
+function ideaSheet(x0){const x=Object.assign({tag:"both"},x0||{});juSheet(x0?"💡 Idea":"💡 New idea",()=>{
+  const t=h("input",{type:"text",class:"inp",maxlength:"100",placeholder:"e.g. Recovery rooms designed like hotel suites"});t.value=x.t||"";
+  const n=h("textarea",{class:"inp",maxlength:"800",placeholder:"Why it matters, first step, who could help",style:"min-height:90px"});n.value=x.note||"";
+  return [h("form",{class:"body",onsubmit:e=>{e.preventDefault();if(!t.value.trim()){t.focus();return}saveUsDoc("ideas",{items:{[x.id||uid()]:{t:t.value.trim(),note:n.value.trim(),tag:x.tag,by:x.by||ME,at:x.at||Date.now()}}});closeSheet();toast("💡 Saved",t.value.trim())}},
+    t,chipRow(IDT.map(k=>[k[0],k[1]+" "+k[2]]),()=>x.tag,v=>{x.tag=v}),n,h("button",{type:"submit",class:"primary"},"Save idea")),
+    x0?confirmBtn("Remove this idea",()=>{saveUsDoc("ideas",{items:{[x.id]:{removed:true}}});closeSheet()}):null]})}
+
+/* ---------- 🧪 our little lab: one playful experiment at a time ---------- */
+const LABIDEAS=[["Does a 10 minute call before bed help us sleep better?","We'll fall asleep faster on call nights.","Call 10 min before bed on 4 nights, skip 3. Each morning, note how you slept."],
+  ["Does one compliment a day change our mood?","Both moods go up by the end of the week.","Send one specific compliment every day for 7 days. Rate your mood at night."],
+  ["Is cooking the same meal on FaceTime more fun than eating apart?","Same-meal nights will feel closer.","Cook the same recipe on two nights this week. Rate how close you felt, 1 to 5."],
+  ["Do phones-down calls feel longer and better?","No-scroll calls will feel more connected.","Two calls with no other screens, two normal. Compare."],
+  ["Does praying together at the same time change our day?","Days will start calmer.","Pray together at a set time for 7 days. Note one word for each day."],
+  ["Can we each explain our research in 3 minutes?","We'll each understand the other's work better.","Each gives a 3 minute talk on a call. The other explains it back."],
+  ["Does a 20 minute walk during a call lift our energy?","Walking calls beat sitting calls.","Two walking calls, two sitting calls. Rate energy after each."],
+  ["Does a gratitude list before sleep change our mood?","We'll wake up lighter.","Write 3 thank-yous every night for a week. Share one each morning."]];
+function labSection(){const L=ents(UD("lab").exps).sort((a,b)=>(b.at||0)-(a.at||0)),cur=L.find(x=>!x.done),pub=L.filter(x=>x.done);
+  return h("section",{class:"ju lab"},cur?h("button",{type:"button",class:"labcur tap",onclick:()=>labSheet(cur)},h("small",null,"🧪 Experiment running · "+(cur.end?(daysBetween(todayK(),cur.end)>0?daysBetween(todayK(),cur.end)+" days left":"results due"):"open")),h("b",null,cur.q),h("span",null,"Hypothesis: "+(cur.hyp||"…")))
+      :h("button",{type:"button",class:"labcur tap idle",onclick:()=>labSheet(null)},h("small",null,"🧪 The lab is quiet"),h("b",null,"Start this week's experiment"),h("span",null,"Pick one of ours or design your own")),
+    pub.length?h("div",{class:"labpub"},h("small",{class:"lgq"},"📜 Published in the Journal of Us · "+pub.length),pub.slice(0,5).map(x=>h("button",{type:"button",class:"labp tap",onclick:()=>labCert(x)},h("b",null,x.q),h("small",null,(x.verdict==="yes"?"✅ Supported":x.verdict==="no"?"❌ Not supported":"🤷 Inconclusive")+" · "+shortDate(msKey(x.doneAt||x.at)))))):null)}
+function labSheet(x0){const x=Object.assign({},x0||{});const isNew=!x.id;juSheet(isNew?"🧪 New experiment":"🧪 Experiment",()=>{
+  const q=h("input",{type:"text",class:"inp",maxlength:"120",placeholder:"Research question"});q.value=x.q||"";
+  const hy=h("input",{type:"text",class:"inp",maxlength:"160",placeholder:"Hypothesis"});hy.value=x.hyp||"";
+  const how=h("textarea",{class:"inp",maxlength:"500",placeholder:"Method: what you'll do and measure",style:"min-height:70px"});how.value=x.how||"";
+  const en=h("input",{type:"date",class:"inp","aria-label":"Results day"});en.value=x.end||addDays(todayK(),7);
+  const fi=h("textarea",{class:"inp",maxlength:"800",placeholder:"Findings: what happened?",style:"min-height:80px"});fi.value=x.find||"";
+  const save=extra=>{if(!q.value.trim()){q.focus();return false}const id=x.id||uid();saveUsDoc("lab",{exps:{[id]:Object.assign({q:q.value.trim(),hyp:hy.value.trim(),how:how.value.trim(),end:en.value,find:fi.value.trim(),by:x.by||ME,at:x.at||Date.now()},extra||{})}});x.id=id;return true};
+  return [isNew?h("div",{class:"labsug"},h("small",{class:"lgq"},"Try one of these"),LABIDEAS.map(([a,b,c])=>h("button",{type:"button",class:"aisug tap",onclick:()=>{q.value=a;hy.value=b;how.value=c}},a))):null,
+    h("small",{class:"lgq"},"Design"),q,hy,how,h("small",{class:"lgq"},"Results day"),en,!isNew?h("small",{class:"lgq"},"Findings"):null,!isNew?fi:null,
+    h("button",{type:"button",class:"primary",onclick:()=>{if(save()){closeSheet();toast(isNew?"🧪 Experiment started":"Saved","Results on "+shortDate(en.value))}}},isNew?"Start the experiment":"Save notes"),
+    !isNew?h("div",{class:"labv"},h("small",{class:"lgq"},"Publish: was the hypothesis supported?"),h("div",{class:"row"},[["yes","✅ Yes"],["no","❌ No"],["meh","🤷 Unclear"]].map(([v,l])=>h("button",{type:"button",class:"btn gh",onclick:()=>{if(!fi.value.trim()){toast("Findings first","Write what happened, then publish");fi.focus();return}if(save({done:true,doneAt:Date.now(),verdict:v})){closeSheet();labCert(Object.assign({},x,{q:q.value.trim(),hyp:hy.value.trim(),find:fi.value.trim(),verdict:v,doneAt:Date.now()}));confetti(100)}}},l)))):null,
+    !isNew?confirmBtn("Remove this experiment",()=>{saveUsDoc("lab",{exps:{[x.id]:{removed:true}}});closeSheet()}):null]})}
+function labCert(x){const n=ents(UD("lab").exps).filter(e=>e.done).sort((a,b)=>(a.doneAt||0)-(b.doneAt||0)).findIndex(e=>e.q===x.q)+1||1;
+  const ov=h("div",{class:"winov",role:"dialog","aria-label":"Published"},h("div",{class:"labcert"},h("small",null,"THE JOURNAL OF US · VOL. "+(new Date(x.doneAt||Date.now()).getFullYear()-2024)+" · PAPER No. "+n),h("h2",null,x.q),h("p",{class:"lcauth"},plainNm(ME)+" & "+plainNm(PARTNER)+" · Department of Us"),
+    h("p",null,h("b",null,"Hypothesis. "),x.hyp||"—"),h("p",null,h("b",null,"Findings. "),x.find||"—"),h("p",{class:"lcv"},x.verdict==="yes"?"✅ Hypothesis supported":x.verdict==="no"?"❌ Hypothesis not supported (still counts!)":"🤷 Inconclusive. More research needed 😄"),
+    h("p",{class:"lcrev"},"Peer reviewed by: each other. Reviewer 2 was kind for once."),h("button",{type:"button",class:"primary",onclick:()=>ov.remove()},"Close")));document.body.appendChild(ov)}
+
 /* ===================== ✨ Ask Our Days: the AI assistant (talks to our private Cloudflare gateway) ===================== */
 let AI_URL="https://our-days-ai.joel-fiona.workers.dev";/* our private gateway (ai/ in the repo, deployed by .github/workflows/deploy-ai.yml) */
 const AIMODES=[["us","💞","Us"],["say","⚡","Just say it"],["data","🗂️","Our data"],["research","🎓","Research"],["surprise","🎲","Surprise me"]];
@@ -4459,7 +4601,11 @@ function aiContext(shared){const t=todayK(),o=PARTNER,safe=f=>{try{return f()}ca
     big_decisions:safe(()=>ents(UD("decisions").items).map(x=>({q:x.q,options:x.opts,chosen:x.chosen||null}))),
     places:safe(()=>pinsAll().map(x=>x.name+" ("+(PINK[x.kind]||PINK.spot)[1]+")")),
     road_to_dr:safe(()=>({[plainNm(ME)]:DRD(ME).date||null,[plainNm(o)]:DRD(o).date||null})),
-    research_papers:safe(()=>cut((P(ME).papers||[]).map(x=>({title:x.title,stage:x.stage,journal:x.journal})),12))};
+    research_papers:safe(()=>cut((P(ME).papers||[]).map(x=>({title:x.title,stage:x.stage,journal:x.journal})),12)),
+    watch_list:safe(()=>watchAll().map(x=>x.t+" ["+x.st+"]")),
+    opportunities:safe(()=>oppsAll().map(x=>({who:plainNm(x.by),what:x.t,org:x.org,deadline:x.dl,status:x.st}))),
+    ideas:safe(()=>ents(UD("ideas").items).map(x=>x.t)),
+    lab_experiments:safe(()=>ents(UD("lab").exps).map(x=>({q:x.q,done:!!x.done,verdict:x.verdict})))};
   if(!shared){ctx.my_private_load_last_14_days=safe(()=>{const L=ledger(),out={};for(let i=0;i<14;i++){const k=addDays(t,-i);if(L[k])out[k]={sleep_h:L[k].s,day:L[k].l,mood_1to5:L[k].m!=null?L[k].m+1:null,tags:L[k].tags}}return out});
     ctx.partner_care_phase_today=safe(()=>{const C=partnerCycle(o);return C?C.ph:null})}
   return JSON.stringify(ctx,(k,v)=>v===undefined||v===null||(Array.isArray(v)&&!v.length)?undefined:v)}
@@ -4526,7 +4672,7 @@ function watchUs(){
   const col=n=>DB.collection("couples/"+CID+"/"+n);
   const list=(n,lim,key)=>unsubs.push(col(n).orderBy("at","desc").limit(lim).onSnapshot(q=>{US[key]=q.docs.map(d=>({id:d.id,...d.data()})).filter(d=>!(d.sendAt&&d.sendAt>Date.now()&&d.from!==ME));usRefresh()},e=>console.warn(e)));
   unsubs.push(usRef().onSnapshot(sn=>{US.main=sn.exists?sn.data():{};usRefresh()},e=>console.warn(e)));
-  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map","story","bucket","dict","songs","repair","decisions","aichat"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map")mapPaint();if((n==="map"||n==="decisions")&&S.tab==="home"&&el("sheet").hidden)softRender();if(n==="aichat"&&aiShared&&!el("sheet").hidden&&sheetFn)refreshSheet();usRefresh()},e=>console.warn(e))));
+  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map","story","bucket","dict","songs","repair","decisions","aichat","watch","opps","ideas","lab"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map")mapPaint();if((n==="map"||n==="decisions")&&S.tab==="home"&&el("sheet").hidden)softRender();if(n==="aichat"&&aiShared&&!el("sheet").hidden&&sheetFn)refreshSheet();usRefresh()},e=>console.warn(e))));
   list("moments",30,"moments");list("letters",200,"letters");list("jar",500,"jar");list("nudges",20,"nudges");
   watchLive();watchPriv();
 }
@@ -5792,6 +5938,8 @@ function viewUs(){
     out.push(chapter("🪣","Bucket list",bucketSection()));
     out.push(chapter("🎵","Our soundtrack",songsSection()));
     out.push(chapter("📕","Our dictionary",dictSection()));
+    out.push(chapter("🎬","Watch together",watchSection()));
+    out.push(chapter("🧪","Our little lab",labSection()));
     out.push(chapter("🎲","Games",playSection(k)));
   }else{
     out.push(coupleStrip());
@@ -6043,7 +6191,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-f";
+const APP_VERSION="2026-12-08-g";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
