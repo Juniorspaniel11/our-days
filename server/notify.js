@@ -458,7 +458,7 @@ async function radarCouple(db, cid, members, people, now) {
       if (!(prof.kw || []).length && kw.length) await db.doc(`couples/${cid}/people/${u}`).set({ radar: { kw } }, { merge: true });
       const seen = new Map();
       for (const k of kw) for (const x of await grantsSearch(k)) { const close = gDate(x.closeDate); if (close && close < today) continue; if (!seen.has(String(x.id))) seen.set(String(x.id), { id: String(x.id), title: x.title, agency: x.agency, num: x.number, close, url: "https://www.grants.gov/search-results-detail/" + x.id, src: "Grants.gov" }); }
-      const fc = [...seen.values()].filter(x => !have[x.id]).slice(0, 20);
+      const fc = [...seen.values()].filter(x => !have[x.id]).slice(0, 16);
       for (const c of fc) c.desc = await grantsDesc(c.id);
       take("fund", u, fc, await scoreKeep(tok, cid, "fund", prof.about, fc));
       /* career: remote and US jobs, internships, postdoc-adjacent roles */
@@ -467,13 +467,13 @@ async function radarCouple(db, cid, members, people, now) {
       jk = (jk || []).map(String).slice(0, 4);
       if (!(prof.jkw || []).length && jk.length) await db.doc(`couples/${cid}/people/${u}`).set({ radar: { jkw: jk } }, { merge: true });
       const jm = new Map(); for (const k of jk) for (const x of await himalayas(k, false)) if (!have[x.id] && !add[x.id]) jm.set(x.id, x);
-      const jc = [...jm.values()].slice(0, 20);
+      const jc = [...jm.values()].slice(0, 16);
       take("job", u, jc, await scoreKeep(tok, cid, "job", jobAbout, jc));
     } catch (e) { console.warn("radar failed", e.message); }
   }
   if (tok0) {
     /* challenges: hackathons and competitions both of you could enter, scored against each of you */
-    try { const dc = (await devpost()).filter(x => !have[x.id] && !add[x.id]).slice(0, 24), best = {};
+    try { const dc = (await devpost()).filter(x => !have[x.id] && !add[x.id]).slice(0, 16), best = {};
       for (const u of members) { const prof = (people[u] || {}).radar || {}; if (!prof.about || !dc.length) continue;
         for (const k of await scoreKeep(tok0, cid, "challenge", prof.about, dc)) { const b = best[k.id]; best[k.id] = b ? { ...k, score: Math.max(b.score, +k.score), why: b.why, u: "us" } : { ...k, u }; } }
       const keep = Object.values(best).sort((a, b) => b.score - a.score).slice(0, 4);
@@ -483,7 +483,7 @@ async function radarCouple(db, cid, members, people, now) {
     for (const f of (R.family || []).slice(0, 4)) { if (!f || !f.about) continue;
       try { const fk = ((await askAI(tok0, cid, "kw", { lane: "family", about: f.about }, "Give me job search phrases.")) || []).map(String).slice(0, 3);
         const fm = new Map(); for (const k of fk) for (const x of await himalayas(k, true)) if (!have[x.id] && !add[x.id]) fm.set(x.id, x);
-        const fc = [...fm.values()].slice(0, 20); take("family", "us", fc, await scoreKeep(tok0, cid, "family", f.about, fc), { fam: String(f.name || "").slice(0, 30) }); } catch (e) { console.warn("radar family", e.message); } }
+        const fc = [...fm.values()].slice(0, 16); take("family", "us", fc, await scoreKeep(tok0, cid, "family", f.about, fc), { fam: String(f.name || "").slice(0, 30) }); } catch (e) { console.warn("radar family", e.message); } }
   }
   if (Object.keys(add).length) await ref.set({ items: add }, { merge: true });
   for (const u of members) { const n = (fresh[u] || 0) + (fresh.us || 0); if (!n) continue;
