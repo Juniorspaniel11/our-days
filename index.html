@@ -1400,6 +1400,31 @@ body:has(#sheet:not([hidden])) .aifab,body:has(.yrov) .aifab,body:has(.winov) .a
 .jword.flip .jwf{transform:rotateY(-180deg)}.jword.flip .jwb{transform:rotateY(0)}
 .jwf small,.jwb small{font-size:11px;font-weight:900;opacity:.75}.jwf b{font-size:20px;font-family:Georgia,serif}.jwb b{font-size:14px;line-height:1.3}.jwf em,.jwb em{font-size:12px;opacity:.75;font-style:normal}
 .jmore{display:flex;gap:8px;margin-top:8px}
+/* focus room */
+.froom{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:28px;color:#eef0ff;background:radial-gradient(80% 60% at 85% 0,rgba(143,107,255,.45),transparent 60%),radial-gradient(70% 60% at 0 100%,rgba(63,111,224,.5),transparent 60%),linear-gradient(165deg,#0b0f2e,#141a4a 60%,#1c1240);box-shadow:0 24px 44px -22px #4b5cf0;margin-bottom:6px}
+.froom.live{box-shadow:0 0 0 2px #7d8bff,0 24px 50px -16px #7d8bff}
+.frstars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#cfd5ff,transparent),radial-gradient(1px 1px at 85% 60%,#fff,transparent),radial-gradient(1px 1px at 10% 85%,#fff,transparent),radial-gradient(1.2px 1.2px at 55% 45%,#fff,transparent);opacity:.7;animation:twk 4s ease-in-out infinite}
+.frtop{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px}.frtop small{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#a9b4ff}.froom.live .frtop small{color:#7dffb5}
+.frtop b{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em}.frtop span{font-size:14.5px;opacity:.88}
+.frweek{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}.frweek div{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}.frweek small{display:block;font-size:12px;opacity:.8}.frweek b{font-size:22px}
+.frgo{position:relative;border:0;border-radius:16px;padding:14px;font:inherit;font-size:16px;font-weight:900;color:#0b0f2e;cursor:pointer;background:linear-gradient(120deg,#b6c0ff,#e3c6ff)}
+.rngrid.one{grid-template-columns:1fr}.rngrid.one .rnt{min-height:0;flex-direction:row;align-items:center;gap:12px}.rngrid.one .rnl{margin-top:0;margin-left:auto}
+.frov{position:fixed;inset:0;z-index:9400;color:#eef0ff;display:flex;align-items:center;justify-content:center;background:#060a22;animation:fadeIn .4s}
+.frsky{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 110%,rgba(143,107,255,.45),transparent 70%),radial-gradient(40% 30% at 20% 20%,rgba(63,111,224,.25),transparent 70%),linear-gradient(180deg,#060a22,#0d1240 70%,#1c1240);overflow:hidden}
+.frsky::before,.frsky::after{content:"";position:absolute;inset:-50%;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#cfd5ff,transparent),radial-gradient(1px 1px at 85% 60%,#fff,transparent),radial-gradient(1px 1px at 10% 85%,#fff,transparent),radial-gradient(1.2px 1.2px at 55% 45%,#fff,transparent),radial-gradient(1px 1px at 30% 55%,#fff,transparent);background-size:300px 300px;animation:frdrift 120s linear infinite;opacity:.8}
+.frsky::after{background-size:420px 420px;animation-duration:200s;opacity:.5}@keyframes frdrift{to{transform:translate(150px,60px)}}
+.frbody{position:relative;width:min(460px,100%);display:flex;flex-direction:column;align-items:center;gap:18px;padding:30px 22px;text-align:center}
+.frx{position:absolute;top:calc(env(safe-area-inset-top) - 10px);right:12px;border:0;background:rgba(255,255,255,.12);color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
+.frph{font-size:12.5px;font-weight:900;letter-spacing:.14em;color:#a9b4ff}
+.frtime{font-size:clamp(72px,22vw,110px);font-weight:200;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 0 40px rgba(125,139,255,.6)}
+.frpair{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}.frp{display:flex;flex-direction:column;align-items:center;gap:6px}.frp.off{opacity:.45}.frp b{font-size:16px}.frp small{font-size:13px;opacity:.85;max-width:160px}
+.frring{position:relative;width:108px;height:108px;display:grid;place-items:center}.frring svg{position:absolute;inset:0;transform:rotate(-90deg)}.frring span{font-size:34px;font-weight:900}
+.frr0{fill:none;stroke:rgba(255,255,255,.12);stroke-width:7}.frr1{fill:none;stroke:url(#none);stroke:#9aa6ff;stroke-width:7;stroke-linecap:round;transition:stroke-dasharray 1s linear;filter:drop-shadow(0 0 6px #7d8bff)}
+.frp:nth-child(2) .frr1{stroke:#ff8fb8;filter:drop-shadow(0 0 6px #ff6f91)}
+.frsnd{display:flex;gap:6px;padding:4px;border-radius:99px;background:rgba(255,255,255,.08)}.frsnd button{border:0;border-radius:99px;padding:8px 14px;font:inherit;font-weight:800;font-size:13.5px;background:none;color:#cfd5ff;cursor:pointer}.frsnd button[aria-pressed="true"]{background:rgba(255,255,255,.18);color:#fff}
+.frleave{border:1px solid rgba(255,255,255,.25);background:none;color:#cfd5ff;border-radius:99px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}
+.frend{display:flex;flex-direction:column;align-items:center;gap:10px}.frend h2{margin:0;font-size:30px}.frend p{margin:0;opacity:.9}
+.frpill{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:8400;border:0;border-radius:99px;padding:9px 16px;font:inherit;font-weight:900;font-variant-numeric:tabular-nums;color:#fff;cursor:pointer;background:linear-gradient(120deg,#3b4fd8,#8f4bea);box-shadow:0 10px 26px -8px #4b5cf0}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -3148,6 +3173,7 @@ function viewProjects(){
   const pl=p.projects.filter(x=>!x.done&&(!ui.pjStar||x.focus));(p.pjManual?pl:pl.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.focus?1:0)-(a.focus?1:0)||(a.target||"9999").localeCompare(b.target||"9999"))).forEach(x=>{const el=projectCard(pid,x);el.dataset.id=x.id;list.appendChild(el)});
   if(pid===ME&&pl.length>1){dragSort(list,ids=>{p.projects=reorderBy(p.projects,ids);p.pjManual=true;persist();toast("Order saved ✓","");render()});if(!seen("dragtip"))list.after(h("small",{class:"draghint"},"Tip: press and hold a card, then drag it to reorder"))}
   return [
+    pid===ME&&realPartner()?focusCardBig():null,
     pid===ME&&realPartner()||pid===ME?drCard():null,
     papersSection(pid),
     h("section",null,h("div",{class:"sechead"},h("h2",{class:"sh3",style:"--shc:#3fb6d6"},h("span",{class:"shi"},emo("📁",24,false)),"Projects"),h("button",{type:"button",class:"link",onclick:()=>{const id=uid();p.projects.push({id,title:"New project",focus:false,next:"",target:"",items:[],steps:[]});ui.projEdit=id;persist();render()}},"Add project")),
@@ -4207,7 +4233,7 @@ const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+"
 function focusCard(){return h("div",{class:"rnt focus","data-fk":""})}
 function focusPaint(){const z=focusNow(),on=plainNm(PARTNER);
   if(z&&z.phase==="break"&&z.inn(ME)){const id=z.f.id;if(!lsGet("od-focusdone",{})[id]){const d=lsGet("od-focusdone",{});d[id]=1;lsSet("od-focusdone",d);confetti(90);buzz([80,50,80]);
-    saveUs({counts:{focusMin:INC(z.f.mins)}});toast("Session done 🎉",(z.inn(PARTNER)?"You two":"You")+" focused "+z.f.mins+" minutes. Take 10.")}}
+    saveUs({counts:{focusMin:INC(z.f.mins)}});saveUsDoc("focuslog",{w:{[frWk(todayK())]:{[ME]:INC(z.f.mins)}}});toast("Session done 🎉",(z.inn(PARTNER)?"You two":"You")+" focused "+z.f.mins+" minutes. Take 10.")}}
   document.querySelectorAll(".rnt.focus").forEach(c=>{const key=z?z.f.id+z.phase+z.inn(ME)+z.inn(PARTNER):"none";
     if(c.dataset.fk!==key){c.dataset.fk=key;c.innerHTML="";
       if(!z){c.append(h("span",{class:"rne"},emo("⏱️",34,true)),h("b",null,"Focus together"),h("small",null,"Work side by side"),h("span",{class:"fbtns"},[25,50,90].map(m=>h("button",{type:"button",class:"fq tap",onclick:()=>focusStart(m)},m+"m"))))}
@@ -4216,8 +4242,8 @@ function focusPaint(){const z=focusNow(),on=plainNm(PARTNER);
           h("small",{class:"fcs"},z.phase==="break"?"☕ Break · stretch, water, then back":z.inn(ME)&&z.inn(PARTNER)?"Side by side with "+on:z.inn(ME)?"Waiting for "+on+" to join":on+" is focusing"),
           z.inn(ME)?h("button",{type:"button",class:"fq gh tap",onclick:focusLeave},z.phase==="break"?"Done":"Stop for me"):h("button",{type:"button",class:"fq tap",onclick:focusJoin},"Join "+on))}}
     if(z){const t=c.querySelector(".fct");if(t)t.textContent=(z.phase==="break"?"☕ ":"")+mmss(z.left);c.querySelectorAll(".fr1").forEach(r=>r.setAttribute("stroke-dasharray",(z.phase==="break"?100:Math.round(z.pct*100))+" 100"))}})}
-function liveUpdate(){if(!DB||!CID||!PARTNER)return;try{touchPaint();focusPaint();winCheck();annivCheck();aiFab()}catch(e){console.warn(e)}}
-function rightNow(){return chapter("💞","Right now",h("section",{class:"ju rnow"},touchCard(),h("div",{class:"rngrid"},winCard(),focusCard()),h("button",{type:"button",class:"notebtn tap",onclick:noteLaterSheet},h("span",null,"💌"),h("b",null,"Send a note"),h("small",null,"now or later"))))}
+function liveUpdate(){if(!DB||!CID||!PARTNER)return;try{touchPaint();focusPaint();focusRoomPaint();focusPill();document.querySelectorAll(".froom").forEach(c=>{const z=focusNow(),k=z?z.f.id+z.phase+z.inn(ME)+z.inn(PARTNER)+Math.floor(z.left/60000):"none";if(c.dataset.k!==k){c.dataset.k=k;c.replaceWith(focusCardBig())}});winCheck();annivCheck();aiFab()}catch(e){console.warn(e)}}
+function rightNow(){return chapter("💞","Right now",h("section",{class:"ju rnow"},touchCard(),focusCardBig(),h("div",{class:"rngrid one"},winCard()),h("button",{type:"button",class:"notebtn tap",onclick:noteLaterSheet},h("span",null,"💌"),h("b",null,"Send a note"),h("small",null,"now or later"))))}
 
 /* ---------- our map: places together, dream trips, cities we might live in (us/map) ---------- */
 const PINK={been:["💞","Been together","#ff5d8f"],dream:["✈️","Dream trip","#8f6bff"],live:["🏡","Could live here","#1fb37a"],spot:["📍","Our spot","#ffae3d"]};
@@ -4690,6 +4716,55 @@ function justUs(){const S0=ents(UD("songs").songs),W=ents(UD("dict").words),t=to
     h("div",{class:"jmore"},h("button",{type:"button",class:"link",onclick:songsAllSheet},"🎵 All "+S0.length+" songs ›"),h("button",{type:"button",class:"link",onclick:wordsAllSheet},"📕 All "+W.length+" words ›")))}
 function songsAllSheet(){juSheet("🎵 Our soundtrack",()=>[h("button",{type:"button",class:"btn",onclick:()=>songSheet(null)},"+ Add a song"),songsSection()])}
 function wordsAllSheet(){juSheet("📕 Our dictionary",()=>[h("button",{type:"button",class:"btn",onclick:()=>wordSheet(null)},"+ New word"),dictSection()])}
+/* ===================== ⏱️ the Focus Room ===================== */
+const frWk=k=>{const d=parseKey(k).getDay();return addDays(k,-((d+6)%7))};
+const focusWeek=u=>(((UD("focuslog").w||{})[frWk(todayK())]||{})[u])||0;
+const fHm=m=>m>=60?Math.floor(m/60)+"h "+(m%60?m%60+"m":""):m+"m";
+let wakeLk=null,fAudio=null,fSound=lsGet("od-fsound","off");
+async function keepAwake(on){try{if(on&&!wakeLk&&navigator.wakeLock){wakeLk=await navigator.wakeLock.request("screen");wakeLk.addEventListener("release",()=>{wakeLk=null})}else if(!on&&wakeLk){await wakeLk.release();wakeLk=null}}catch(e){}}
+function focusSound(kind){fSound=kind;lsSet("od-fsound",kind);try{if(fAudio){fAudio.ctx.close();fAudio=null}if(kind==="off")return;
+  const ctx=new (window.AudioContext||window.webkitAudioContext)(),len=ctx.sampleRate*4,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);let last=0;
+  for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=kind==="rain"?w*0.35:last*3.2}
+  const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;const f=ctx.createBiquadFilter();f.type=kind==="rain"?"highpass":"lowpass";f.frequency.value=kind==="rain"?900:500;
+  const g=ctx.createGain();g.gain.value=kind==="rain"?0.18:0.55;src.connect(f);f.connect(g);g.connect(ctx.destination);
+  if(kind==="waves"){const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=0.09;lg.gain.value=0.35;lfo.connect(lg);lg.connect(g.gain);lfo.start()}
+  src.start();fAudio={ctx}}catch(e){toast("Sound isn't available here","")}}
+function focusStart2(mins,intent){const now=Date.now();saveLive({focus:{id:uid(),start:now,mins,by:ME,ppl:{[ME]:now},left:{},intent:{[ME]:intent||""}}});
+  if(realPartner())addTo("nudges",{from:ME,at:now,kind:"focus",title:"⏱️ "+plainNm(ME)+" opened the Focus Room · "+mins+" min",body:(intent?"Working on: "+intent+". ":"")+"Join and work side by side."});
+  setTimeout(focusRoom,150)}
+function focusJoin2(intent){saveLive({focus:{ppl:{[ME]:Date.now()},left:{[ME]:firebase.firestore.FieldValue.delete()},intent:{[ME]:intent||""}}});setTimeout(focusRoom,150)}
+function focusStartSheet(join){let mins=50;juSheet(join?"⏱️ Join the Focus Room":"⏱️ Open the Focus Room",()=>{
+  const it=h("input",{type:"text",class:"inp",maxlength:"60",placeholder:"What are you working on? e.g. Methods section"});
+  return [h("p",{class:"hint",style:"margin:0"},join?plainNm(PARTNER)+" is already focusing. Join in.":"Phone face down, one task, side by side with "+plainNm(PARTNER)+"."),
+    join?null:chipRow([[25,"25 min"],[50,"50 min"],[90,"90 min"]],()=>mins,v=>{mins=v}),it,
+    h("button",{type:"button",class:"primary",onclick:()=>{closeSheet();join?focusJoin2(it.value.trim()):focusStart2(mins,it.value.trim())}},join?"Join now":"Start focusing")]})}
+function focusCardBig(){const z=focusNow(),o=PARTNER,on=plainNm(o),me0=focusWeek(ME),th=focusWeek(o);
+  const live=z&&(z.inn(ME)||z.inn(o));
+  return h("section",{class:"ju froom"+(live?" live":"")},h("div",{class:"frstars","aria-hidden":"true"}),
+    h("div",{class:"frtop"},h("div",null,h("small",null,live?(z.phase==="break"?"☕ On a break":"● Live now"):"⏱️ Focus Room"),
+      h("b",null,live?(z.inn(ME)&&z.inn(o)?"You two are focusing":z.inn(ME)?"You're focusing":on+" is focusing"):"Work side by side"),
+      h("span",null,live?mmss(z.left)+(z.phase==="break"?" of break left":" left"):"Pick a length, write one task, phones down.")),emo("⏱️",56,true)),
+    h("div",{class:"frweek"},h("div",null,h("small",null,"You this week"),h("b",null,fHm(me0))),h("div",null,h("small",null,on+" this week"),h("b",null,fHm(th)))),
+    live&&!z.inn(ME)?h("button",{type:"button",class:"frgo tap",onclick:()=>focusStartSheet(true)},"Join "+on+" ›"):live?h("button",{type:"button",class:"frgo tap",onclick:focusRoom},"Open the room ›"):h("button",{type:"button",class:"frgo tap",onclick:()=>focusStartSheet(false)},"Start a session ›"))}
+function focusRoom(){if(document.querySelector(".frov"))return;const ov=h("div",{class:"frov",role:"dialog","aria-label":"Focus Room"},h("div",{class:"frsky","aria-hidden":"true"}),h("div",{class:"frbody"}));document.body.appendChild(ov);keepAwake(true);if(fSound!=="off")focusSound(fSound);focusRoomPaint(true)}
+function closeFocusRoom(){const ov=document.querySelector(".frov");if(ov)ov.remove();keepAwake(false);if(fAudio){fAudio.ctx.close();fAudio=null}}
+let frKey="";
+function focusRoomPaint(force){const ov=document.querySelector(".frov");if(!ov)return;const z=focusNow(),o=PARTNER,on=plainNm(o),body=ov.querySelector(".frbody");
+  const key=z?z.f.id+z.phase+z.inn(ME)+z.inn(o)+JSON.stringify(z.f.intent||{}):"none";
+  if(force||key!==frKey){frKey=key;body.innerHTML="";
+    if(!z){const W=focusWeek(ME);body.append(h("div",{class:"frend"},emo("🎉",84,true),h("h2",null,"Session complete"),h("p",null,"This week you've focused "+fHm(W)+". "+on+": "+fHm(focusWeek(o))+"."),h("button",{type:"button",class:"primary",onclick:closeFocusRoom},"Back to the app")));return}
+    const ring=(u,lab)=>h("div",{class:"frp"+(z.inn(u)?"":" off")},h("div",{class:"frring"},svgEl('<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="frr0"/><circle cx="60" cy="60" r="54" class="frr1" pathLength="100" stroke-dasharray="0 100"/></svg>'),h("span",null,(nm(u)[0]||"?"))),h("b",null,lab),h("small",null,z.inn(u)?((z.f.intent||{})[u]||"Focusing"):"Not in the room"));
+    body.append(h("button",{type:"button",class:"frx","aria-label":"Minimize",onclick:closeFocusRoom},"⌄"),
+      h("small",{class:"frph"},z.phase==="break"?"☕ BREAK · stretch, water, look out a window":"FOCUS · "+z.f.mins+" MIN"),
+      h("div",{class:"frtime"},""),
+      h("div",{class:"frpair"},ring(ME,"You"),ring(o,on)),
+      h("div",{class:"frsnd"},[["off","🔇"],["rain","🌧️ Rain"],["waves","🌊 Waves"]].map(([k,l])=>h("button",{type:"button","aria-pressed":String(fSound===k),onclick:ev=>{focusSound(k);ev.currentTarget.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===ev.currentTarget)))}},l))),
+      z.inn(ME)?h("button",{type:"button",class:"frleave",onclick:()=>{focusLeave();closeFocusRoom()}},z.phase==="break"?"Finish":"Leave the room"):h("button",{type:"button",class:"primary",onclick:()=>focusStartSheet(true)},"Join "+on))}
+  if(!z)return;const t=body.querySelector(".frtime");if(t)t.textContent=mmss(z.left);
+  body.querySelectorAll(".frr1").forEach(r=>r.setAttribute("stroke-dasharray",(z.phase==="break"?100:Math.round(z.pct*100))+" 100"))}
+function focusPill(){const z=focusNow();let p=el("frpill");const show=z&&z.inn(ME)&&!document.querySelector(".frov");
+  if(!show){if(p)p.remove();return}if(!p){p=h("button",{type:"button",id:"frpill",class:"frpill tap",onclick:focusRoom});document.body.appendChild(p)}
+  const t=(z.phase==="break"?"☕ ":"⏱️ ")+mmss(z.left)+(z.inn(PARTNER)?" · with "+plainNm(PARTNER):"");if(p.textContent!==t)p.textContent=t}
 
 /* ===================== ✨ Ask Our Days: the AI assistant (talks to our private Cloudflare gateway) ===================== */
 let AI_URL="https://our-days-ai.joel-fiona.workers.dev";/* our private gateway (ai/ in the repo, deployed by .github/workflows/deploy-ai.yml) */
@@ -4790,7 +4865,7 @@ function watchUs(){
   const col=n=>DB.collection("couples/"+CID+"/"+n);
   const list=(n,lim,key)=>unsubs.push(col(n).orderBy("at","desc").limit(lim).onSnapshot(q=>{US[key]=q.docs.map(d=>({id:d.id,...d.data()})).filter(d=>!(d.sendAt&&d.sendAt>Date.now()&&d.from!==ME));usRefresh()},e=>console.warn(e)));
   unsubs.push(usRef().onSnapshot(sn=>{US.main=sn.exists?sn.data():{};usRefresh()},e=>console.warn(e)));
-  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map","story","bucket","dict","songs","repair","decisions","aichat","watch","opps","ideas","lab"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map")mapPaint();if((n==="map"||n==="decisions")&&S.tab==="home"&&el("sheet").hidden)softRender();if(n==="aichat"&&aiShared&&!el("sheet").hidden&&sheetFn)refreshSheet();usRefresh()},e=>console.warn(e))));
+  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map","story","bucket","dict","songs","repair","decisions","aichat","watch","opps","ideas","lab","focuslog"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map")mapPaint();if((n==="map"||n==="decisions")&&S.tab==="home"&&el("sheet").hidden)softRender();if(n==="aichat"&&aiShared&&!el("sheet").hidden&&sheetFn)refreshSheet();usRefresh()},e=>console.warn(e))));
   list("moments",30,"moments");list("letters",200,"letters");list("jar",500,"jar");list("nudges",20,"nudges");
   watchLive();watchPriv();
 }
@@ -6305,7 +6380,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-i";
+const APP_VERSION="2026-12-08-j";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
