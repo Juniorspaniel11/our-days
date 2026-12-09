@@ -4516,7 +4516,7 @@ function aiSheet(){juSheet("✨ Ask Our Days",()=>{
   return [scope,modes,list,h("div",{class:"aibar"},inp,h("button",{type:"button",class:"aisend tap","aria-label":"Send",disabled:aiBusy,onclick:send},"↑")),
     thread.length?h("button",{type:"button",class:"aiclear",onclick:()=>{if(!confirm("Clear this chat?"))return;if(aiShared)saveUsDoc("aichat",{msgs:[]});else aiPrivSet([]);refreshSheet()}},"Clear chat"):null,
     h("small",{class:"fhint",style:"display:block;text-align:center"},"AI can be wrong. It never makes up papers on purpose, but check anything important.")]})}
-function aiFab(){let f=el("aifab");if(!DB||!CID||!PARTNER){if(f)f.remove();return}
+function aiFab(){let f=el("aifab");if(!AI_URL||!DB||!CID||!PARTNER){if(f)f.remove();return}
   if(!f){f=h("button",{type:"button",id:"aifab",class:"aifab tap","aria-label":"Ask Our Days",onclick:aiSheet},emo("✨",28,true));document.body.appendChild(f)}}
 
 /* ---------- Us data: couples/{cid}/us/main plus moments, letters, jar, nudges ---------- */
