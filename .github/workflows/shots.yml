@@ -1,0 +1,21 @@
+name: Map screenshots
+on:
+  push:
+    paths: ["server/shots/**", ".github/workflows/shots.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node server/shots/shoot.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map-shots
+          path: server/shots/out-*.png

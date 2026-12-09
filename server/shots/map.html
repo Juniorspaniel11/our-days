@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta name="viewport" content="width=390"><link rel="stylesheet" href="../../vendor/maplibre-5.24.1/maplibre-gl.css">
+<style>body{margin:0;background:#0b1020;font-family:system-ui}#m{width:390px;height:420px}
+.mlpic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#ff6f91;color:#fff;font-weight:900;box-shadow:0 0 0 3px #fff}
+.mltag{padding:4px 9px;border-radius:12px;color:#fff;background:rgba(10,14,30,.7);font-size:12px;text-align:center}.h{display:flex;flex-direction:column;align-items:center;gap:4px}</style></head>
+<body><div id="m"></div><script src="../../vendor/maplibre-5.24.1/maplibre-gl.js"></script><script>
+const m=new maplibregl.Map({container:"m",style:"https://tiles.openfreemap.org/styles/"+(location.hash==="#light"?"liberty":"dark"),center:[-40,25],zoom:1.3});
+const H=[["J","Denton",-97.13,33.21],["F","Las Vegas",-115.14,36.17]];
+m.on("style.load",()=>{m.setProjection({type:"globe"});H.forEach(([i,c,lng,lat])=>{const e=document.createElement("div");e.className="h";e.innerHTML='<div class="mlpic">'+i+'</div><div class="mltag">'+c+'</div>';new maplibregl.Marker({element:e,anchor:"bottom"}).setLngLat([lng,lat]).addTo(m)});
+ m.addSource("l",{type:"geojson",data:{type:"Feature",geometry:{type:"LineString",coordinates:[[-97.13,33.21],[-106,36.5],[-115.14,36.17]]}}});m.addLayer({id:"l",type:"line",source:"l",paint:{"line-color":"#ff8fb8","line-width":3,"line-dasharray":[1,2]}});
+ setTimeout(()=>{window.__stage="globe"},2500);setTimeout(()=>{m.fitBounds([[-117,31],[-95,38]],{padding:60,duration:0});setTimeout(()=>{window.__stage="fit"},3000)},3500);
+ setTimeout(()=>{m.jumpTo({center:[-115.172,36.114],zoom:16,pitch:60,bearing:-20});setTimeout(()=>{window.__stage="3d"},4000)},8000)});
+</script></body></html>

@@ -60,6 +60,7 @@ Types and fields:
 {"type":"countdown","title":"...","date":"YYYY-MM-DD"}
 {"type":"bucket","title":"..."}
 {"type":"moment","title":"...","date":"YYYY-MM-DD"}             (a memory for Our story)
+{"type":"pin","name":"city or place","kind":"been|dream|live|spot"}  (a place for Our map: been = went there together, dream = want to visit, live = could live there)
 {"type":"unknown","reply":"one short question asking what they meant"}
 Use "today" from the app data to resolve words like tomorrow, Friday, next week, Black Friday. Dates must be today or later: if a named day already passed this year, use its next occurrence.`
 };
