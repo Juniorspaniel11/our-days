@@ -1236,6 +1236,7 @@ html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .frings{display:flex;gap:6px}.fring{position:relative;width:38px;height:38px;display:grid;place-items:center}.fring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .fring i{font-style:normal;font-size:13px;font-weight:900}.fr0{fill:none;stroke:rgba(255,255,255,.25);stroke-width:3.5}.fr1{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;transition:stroke-dasharray .9s}
 .fring.off{opacity:.35}.fct{font-size:26px!important;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dhr{display:flex;flex-direction:column;align-items:center;gap:8px}.didit2{border:0;border-radius:99px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:850;color:#fff;cursor:pointer;white-space:nowrap;background:linear-gradient(140deg,#ff8a3d,#ff4f9a);box-shadow:0 6px 14px -6px #ff4f9a}.didit2.pulse{animation:tbeat 1.6s ease-in-out infinite}
 .didit{border:0;border-radius:99px;width:38px;height:38px;font-size:18px;cursor:pointer;background:linear-gradient(140deg,#ff8a3d,#ff4f9a);box-shadow:0 6px 14px -6px #ff4f9a}
 .wingrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .wink{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px;font:inherit;font-size:14px;font-weight:750;text-align:left;cursor:pointer}.wink span{font-size:22px}
@@ -2429,7 +2430,7 @@ function todayHero(pid){
   return h("section",{class:"dhero"},
     h("div",{class:"dhtop"},h("div",null,h("small",null,(ro?nm(pid)+"'s day":"Your day")+" · "+DAYS[parseKey(k).getDay()]),h("h2",null,!tot?"A fresh day":left?left+(left===1?" thing to go":" things to go"):"All done 🎉"),
         h("span",{class:"dsub"},!tot?(ro?"Nothing added yet. "+nm(pid)+" sees these examples.":"Here's how your day can look. Tap ＋ on an example or add your own below."):left?dn+" done so far."+(ro?"":" Tap ✓ to tick or untick, ⋯ for more 💪"):"Everything ticked. Enjoy your evening.")),
-      h("div",{class:"dring",style:"--p:"+pc},h("span",null,pc+"%"))),
+      h("div",{class:"dhr"},h("div",{class:"dring",style:"--p:"+pc},h("span",null,pc+"%")),ro?null:h("button",{type:"button",class:"didit2 tap"+(tot&&!left?" pulse":""),onclick:winSheet,"aria-label":"I did it, celebrate a win"},"🎉 I did it"))),
     list.length?tiles:h("div",{class:"dtiles"},[["Morning quiet time","Morning","todo"],["Read for class","To do · anytime","todo"],["Call "+(partnerOf(pid)&&P(partnerOf(pid))?nm(partnerOf(pid)):"someone")+" 💞","Evening","todo"]].map(([t,sub],i)=>
       h("div",{class:"dt exmp",style:"--tc:"+DPAL[i]},h("button",{type:"button",class:"dtick",disabled:ro,"aria-label":"Add "+t+" to today",onclick:()=>{if(ro)return;addTask(pid,k,t);render();toast("Added for today ✓",t)}},"＋"),
         h("div",{class:"dtx"},h("small",null,sub),h("b",null,t),h("span",{class:"exl"},ro?"Example · "+nm(pid)+" sees this until adding their own":"Example · tap ＋ to add"))))),
@@ -5936,7 +5937,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-c";
+const APP_VERSION="2026-12-08-d";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
