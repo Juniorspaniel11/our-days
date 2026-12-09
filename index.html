@@ -1364,6 +1364,42 @@ body:has(#sheet:not([hidden])) .aifab,body:has(.yrov) .aifab,body:has(.winov) .a
 .labcert{width:min(400px,100%);max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:24px 22px;border-radius:8px;color:#2a2418;background:#fbf6e9;font-family:Georgia,serif;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 6px #e9dfc4 inset;animation:popIn .5s}
 .labcert small{font-family:inherit;font-size:11px;letter-spacing:.14em;color:#8a7a52;text-align:center}.labcert h2{margin:0;font-size:24px;line-height:1.2;text-align:center}.lcauth{text-align:center;font-style:italic;color:#6b5d3a;margin:0 0 8px}.labcert p{margin:0;font-size:15px;line-height:1.45}
 .lcv{font-weight:700;padding:8px 10px;border-radius:6px;background:#efe6cc}.lcrev{font-size:12.5px!important;color:#8a7a52;font-style:italic}.labcert .primary{margin-top:6px}
+/* round 2: batteries */
+.loadc{display:flex;flex-direction:column;gap:12px}
+.bpair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:16px 12px;border-radius:26px;background:radial-gradient(100% 80% at 50% 0,rgba(47,209,138,.18),transparent 70%),linear-gradient(160deg,#101b2e,#16243a);border:1px solid rgba(47,209,138,.25);box-shadow:0 18px 36px -20px rgba(47,209,138,.5)}
+.bside{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#e9f3ff;font:inherit;cursor:pointer;text-align:center}.bside b{font-size:17px}.bside small{font-size:13px;font-weight:800;opacity:.9}
+.btags{font-size:12px;opacity:.8}.bmore{font-size:11.5px;font-weight:800;color:#7dffb5;opacity:.9}
+.bmid{opacity:.9}
+.batt{position:relative;display:flex;align-items:center;margin-bottom:4px}.bbody{position:relative;width:96px;height:46px;border-radius:12px;border:3px solid var(--bc);padding:4px;box-shadow:0 0 18px -4px var(--bc),inset 0 0 12px -6px var(--bc)}
+.bcap{width:6px;height:18px;border-radius:0 4px 4px 0;background:var(--bc);margin-left:2px}
+.bcells{display:flex;gap:3px;height:100%}.bcells i{flex:1;border-radius:4px;background:rgba(255,255,255,.08)}.bcells i.on{background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 70%,#fff),var(--bc));box-shadow:0 0 8px -2px var(--bc)}
+.bpct{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.blow{border:0;border-radius:16px;padding:12px 14px;font:inherit;font-weight:800;color:#fff;text-align:left;cursor:pointer;background:linear-gradient(120deg,#ff4f6a,#ff8a3d)}
+.bcheck{display:flex;flex-direction:column;padding:14px;border-radius:22px;border:1px solid var(--line);background:var(--card)}.bcheck>b{font-size:15px}
+.bpick{display:flex;flex-wrap:wrap;gap:6px}
+.bp{flex:1 1 auto;width:auto!important;min-width:0!important;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:9px 12px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}.bp[aria-pressed="true"]{background:#2fd18a;border-color:#2fd18a;color:#06231a;box-shadow:0 6px 14px -6px #2fd18a}
+.bhist{display:flex;align-items:flex-end;gap:5px;height:140px;padding:10px;border-radius:16px;background:rgba(127,127,160,.08)}.bhd{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}.bhd i{width:100%;border-radius:6px}.bhd small{font-size:10px;color:var(--muted)}
+/* lab of us */
+.labx{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:26px;color:#e6fff9;background:radial-gradient(90% 70% at 100% 0,rgba(63,208,201,.35),transparent 60%),radial-gradient(80% 60% at 0 100%,rgba(143,107,255,.35),transparent 60%),linear-gradient(160deg,#062a2e,#0b3b44 55%,#1a1f4a);box-shadow:0 20px 40px -22px #3fd0c9}
+.lxbub i{position:absolute;bottom:-20px;border-radius:50%;background:rgba(160,255,240,.25);border:1px solid rgba(160,255,240,.4);animation:lxb 7s ease-in infinite}@keyframes lxb{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-360px);opacity:0}}
+.lxtoday{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(160,255,240,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lxtoday small,.lxdisc>small{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#7ff5e3}
+.lxrow{display:flex;gap:12px;align-items:flex-start}.lxe{font-size:36px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}.lxrow b{display:block;font-size:19px}.lxrow span{font-size:14.5px;opacity:.92}
+.lxdo{border:0;border-radius:99px;padding:11px 16px;font:inherit;font-weight:900;color:#052a24;cursor:pointer;background:linear-gradient(120deg,#7ff5e3,#b6a4ff)}.lxdo.done{background:rgba(255,255,255,.18);color:#e6fff9}
+.lxdisc{position:relative;display:flex;flex-direction:column;gap:8px}.lxd{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:rgba(0,0,0,.22)}.lxd>span{font-size:22px}.lxd b{display:block;font-size:14.5px}.lxd div span{font-size:13.5px;opacity:.9}.lxd.locked{opacity:.85;border:1px dashed rgba(160,255,240,.35)}
+/* just us */
+.jgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.jsong{display:flex;align-items:center;gap:10px;padding:12px;border-radius:22px;color:#fff;background:radial-gradient(100% 100% at 0 0,rgba(255,255,255,.15),transparent 50%),linear-gradient(140deg,#1a1033,#3a1d5c 60%,#1db954 160%);min-width:0}
+.vinyl{flex:0 0 auto;width:54px;height:54px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#222 2px 4px);box-shadow:0 6px 14px -4px rgba(0,0,0,.6);display:grid;place-items:center}.vinyl i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff 0 2px,#ff5fa2 3px)}
+.vinyl.spin{animation:vspin 6s linear infinite}@keyframes vspin{to{transform:rotate(360deg)}}
+.jst{flex:1;display:flex;flex-direction:column;min-width:0}.jst small{font-size:11px;font-weight:900;opacity:.8}.jst b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jst span{font-size:12.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jplay{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;text-decoration:none;color:#06231a;background:#1db954;font-weight:900;cursor:pointer}
+.jword{position:relative;border:0;padding:0;font:inherit;cursor:pointer;perspective:800px;background:none;min-height:96px}
+.jwf,.jwb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:12px;border-radius:22px;text-align:left;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.jwf{color:#2a1a00;background:radial-gradient(100% 100% at 0 0,rgba(255,255,255,.5),transparent 50%),linear-gradient(140deg,#ffd36b,#e0a21e)}.jwb{color:#fff;background:linear-gradient(140deg,#5b3b0f,#8a5a12);transform:rotateY(180deg)}
+.jword.flip .jwf{transform:rotateY(-180deg)}.jword.flip .jwb{transform:rotateY(0)}
+.jwf small,.jwb small{font-size:11px;font-weight:900;opacity:.75}.jwf b{font-size:20px;font-family:Georgia,serif}.jwb b{font-size:14px;line-height:1.3}.jwf em,.jwb em{font-size:12px;opacity:.75;font-style:normal}
+.jmore{display:flex;gap:8px;margin-top:8px}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -1996,7 +2032,7 @@ const sharedRef=()=>DB.doc("couples/"+CID+"/shared/main");
 let syncT=null;
 let dirty=false;
 /* fields that live elsewhere (their own docs) or only on this device: never written into people/{me} */
-const PSKIP=new Set(["days","partner","photo","loaded","photoLoaded","daysLoaded","cal","avatar","presence","status","need","pcLog","cyclePub","cycle","cycleLoaded","money","moneyLoaded","moneySum"]);
+const PSKIP=new Set(["days","partner","photo","loaded","photoLoaded","daysLoaded","cal","avatar","presence","status","need","pcLog","cyclePub","cycle","cycleLoaded","load","money","moneyLoaded","moneySum"]);
 /* what the database had for each field when we last heard from it; a device only writes the fields it changed,
    so a phone that is behind can never wipe out what was typed on the laptop (and the other way round) */
 let pbase=null;
@@ -2067,6 +2103,7 @@ function watchPerson(u,isMe){
   list.push(DB.doc("couples/"+CID+"/people/"+u+"/extra/calendar").onSnapshot(sn=>{const p=S.people[u];if(!p)return;p.cal=sn.exists?sn.data():null;softRender()},()=>{}));
   list.push(statusRef(u).onSnapshot(sn=>{if(S.people[u])S.people[u].status=sn.exists?sn.data():null;softRender()},()=>{}));
   if(!isMe)list.push(DB.doc("couples/"+CID+"/people/"+u+"/extra/presence").onSnapshot(sn=>{if(S.people[u])S.people[u].presence=sn.exists?sn.data():null;softRender()},()=>{}));
+  list.push(DB.doc("couples/"+CID+"/people/"+u+"/extra/load").onSnapshot(sn=>{if(S.people[u])S.people[u].load=sn.exists?sn.data():null;softRender()},()=>{}));
   list.push(DB.doc("couples/"+CID+"/people/"+u+"/extra/need").onSnapshot(sn=>{if(S.people[u])S.people[u].need=sn.exists?sn.data():null;softRender()},()=>{}));
   list.push(DB.doc("couples/"+CID+"/people/"+u+"/extra/partnerCycle").onSnapshot(sn=>{if(S.people[u])S.people[u].pcLog=sn.exists?sn.data():null;softRender()},()=>{}));
   list.push(DB.doc("couples/"+CID+"/people/"+u+"/extra/cyclePub").onSnapshot(sn=>{if(S.people[u])S.people[u].cyclePub=sn.exists?sn.data():null;softRender()},()=>{}));
@@ -4368,7 +4405,7 @@ function bucketSection(){const L=ents(UD("bucket").items).sort((a,b)=>(a.done?1:
 
 /* ---------- 📕 our dictionary ---------- */
 function dictSection(){const L=ents(UD("dict").words).sort((a,b)=>a.w.localeCompare(b.w)),wod=L.length?L[hashN(todayK(),L.length)]:null;
-  return h("section",{class:"ju dict"},h("div",{class:"sthead"},h("span"),h("button",{type:"button",class:"link",onclick:()=>wordSheet(null)},"+ New word")),
+  return h("section",{class:"ju dict"},
     wod?h("button",{type:"button",class:"wod tap",onclick:()=>wordSheet(wod)},h("small",null,"Word of the day"),h("b",null,wod.w),h("span",null,wod.m),wod.ex?h("em",null,"“"+wod.ex+"”"):null):h("p",{class:"hint"},"Your made-up words, nicknames and inside jokes, with what they mean. Only you two will ever get these."),
     L.length>1?h("div",{class:"dwl"},L.map(x=>h("button",{type:"button",class:"dw tap",onclick:()=>wordSheet(x)},x.w))):null)}
 function wordSheet(x0){const x=Object.assign({},x0||{});juSheet(x0?x.w:"New word",()=>{
@@ -4386,7 +4423,7 @@ const SCAT=[["ours","💞","Our song"],["you","🎶","Reminds me of you"],["hard
 const songUrl=x=>x.url||("https://www.youtube.com/results?search_query="+encodeURIComponent((x.t||"")+" "+(x.a||"")));
 const songSrc=u=>/spotify\.com/.test(u)?"Spotify":/youtu/.test(u)?"YouTube":/apple\.com/.test(u)?"Apple Music":"Link";
 function songsSection(){const L=ents(UD("songs").songs);
-  return h("section",{class:"ju songs"},h("div",{class:"sthead"},h("span"),h("button",{type:"button",class:"link",onclick:()=>songSheet(null)},"+ Add a song")),
+  return h("section",{class:"ju songs"},
     L.length?SCAT.filter(c=>L.some(x=>x.c===c[0])).map(c=>h("div",{class:"sgc"},h("small",{class:"lgq"},c[1]+" "+c[2]),h("div",{class:"sgl"},L.filter(x=>x.c===c[0]).map(x=>h("div",{class:"sg"},
       h("a",{class:"sgp tap",href:songUrl(x),target:"_blank",rel:"noopener","aria-label":"Play "+x.t},"▶"),h("button",{type:"button",class:"sgt",onclick:()=>songSheet(x)},h("b",null,x.t),h("small",null,[x.a,songSrc(songUrl(x)),"added by "+(x.by===ME?"you":plainNm(x.by))].filter(Boolean).join(" · "))))))))
       :h("p",{class:"hint"},"Songs that remind you of each other, your song, songs for hard days. Paste a Spotify or YouTube link, or just the title."))}
@@ -4555,10 +4592,6 @@ const LABIDEAS=[["Does a 10 minute call before bed help us sleep better?","We'll
   ["Can we each explain our research in 3 minutes?","We'll each understand the other's work better.","Each gives a 3 minute talk on a call. The other explains it back."],
   ["Does a 20 minute walk during a call lift our energy?","Walking calls beat sitting calls.","Two walking calls, two sitting calls. Rate energy after each."],
   ["Does a gratitude list before sleep change our mood?","We'll wake up lighter.","Write 3 thank-yous every night for a week. Share one each morning."]];
-function labSection(){const L=ents(UD("lab").exps).sort((a,b)=>(b.at||0)-(a.at||0)),cur=L.find(x=>!x.done),pub=L.filter(x=>x.done);
-  return h("section",{class:"ju lab"},cur?h("button",{type:"button",class:"labcur tap",onclick:()=>labSheet(cur)},h("small",null,"🧪 Experiment running · "+(cur.end?(daysBetween(todayK(),cur.end)>0?daysBetween(todayK(),cur.end)+" days left":"results due"):"open")),h("b",null,cur.q),h("span",null,"Hypothesis: "+(cur.hyp||"…")))
-      :h("button",{type:"button",class:"labcur tap idle",onclick:()=>labSheet(null)},h("small",null,"🧪 The lab is quiet"),h("b",null,"Start this week's experiment"),h("span",null,"Pick one of ours or design your own")),
-    pub.length?h("div",{class:"labpub"},h("small",{class:"lgq"},"📜 Published in the Journal of Us · "+pub.length),pub.slice(0,5).map(x=>h("button",{type:"button",class:"labp tap",onclick:()=>labCert(x)},h("b",null,x.q),h("small",null,(x.verdict==="yes"?"✅ Supported":x.verdict==="no"?"❌ Not supported":"🤷 Inconclusive")+" · "+shortDate(msKey(x.doneAt||x.at)))))):null)}
 function labSheet(x0){const x=Object.assign({},x0||{});const isNew=!x.id;juSheet(isNew?"🧪 New experiment":"🧪 Experiment",()=>{
   const q=h("input",{type:"text",class:"inp",maxlength:"120",placeholder:"Research question"});q.value=x.q||"";
   const hy=h("input",{type:"text",class:"inp",maxlength:"160",placeholder:"Hypothesis"});hy.value=x.hyp||"";
@@ -4575,6 +4608,88 @@ function labCert(x){const n=ents(UD("lab").exps).filter(e=>e.done).sort((a,b)=>(
   const ov=h("div",{class:"winov",role:"dialog","aria-label":"Published"},h("div",{class:"labcert"},h("small",null,"THE JOURNAL OF US · VOL. "+(new Date(x.doneAt||Date.now()).getFullYear()-2024)+" · PAPER No. "+n),h("h2",null,x.q),h("p",{class:"lcauth"},plainNm(ME)+" & "+plainNm(PARTNER)+" · Department of Us"),
     h("p",null,h("b",null,"Hypothesis. "),x.hyp||"—"),h("p",null,h("b",null,"Findings. "),x.find||"—"),h("p",{class:"lcv"},x.verdict==="yes"?"✅ Hypothesis supported":x.verdict==="no"?"❌ Hypothesis not supported (still counts!)":"🤷 Inconclusive. More research needed 😄"),
     h("p",{class:"lcrev"},"Peer reviewed by: each other. Reviewer 2 was kind for once."),h("button",{type:"button",class:"primary",onclick:()=>ov.remove()},"Close")));document.body.appendChild(ov)}
+/* ===================== Round 2: shared batteries, Lab of us, Just us ===================== */
+/* ---------- 🔋 how we're doing: each person's daily check-in, both can see both (people/{uid}/extra/load) ---------- */
+const LOADD=u=>((P(u)||{}).load||{}).days||{};
+const saveLoad=(k,o)=>{if(!DB||!CID)return;const p=P(ME);p.load=p.load||{};p.load.days=Object.assign({},p.load.days,{[k]:Object.assign({},(p.load.days||{})[k],o)});
+  DB.doc("couples/"+CID+"/people/"+ME+"/extra/load").set({days:{[k]:o}},{merge:true}).catch(syncErr)};
+let loadMigrated=false;
+function migrateLedger(){if(loadMigrated||!PRIV.d||!PRIV.d.ledger)return;loadMigrated=true;const L=PRIV.d.ledger,have=LOADD(ME),add={};
+  Object.keys(L).forEach(k=>{if(!have[k])add[k]=L[k]});if(Object.keys(add).length)DB.doc("couples/"+CID+"/people/"+ME+"/extra/load").set({days:add},{merge:true}).catch(()=>{})}
+function battLevel(e){if(!e)return null;const parts=[];
+  if(e.s)parts.push([.35,e.s>=8?1:e.s>=7?.85:e.s>=6?.65:e.s>=5?.45:.25]);
+  if(e.l)parts.push([.25,{light:.9,normal:.75,lab:.45,write:.45,travel:.4,off:1}[e.l]||.7]);
+  if(e.m!=null)parts.push([.4,e.m/4]);
+  if(!parts.length)return null;const w=parts.reduce((a,p)=>a+p[0],0);return Math.round(100*parts.reduce((a,p)=>a+p[0]*p[1],0)/w)}
+const battWord=v=>v==null?"No check-in yet":v>=75?"Fully charged":v>=55?"Doing okay":v>=35?"Running low":"Running on empty";
+const battCol=v=>v==null?"#5b6487":v>=75?"#2fd18a":v>=55?"#c6d93a":v>=35?"#ffab3d":"#ff4f6a";
+function battery(u,big){const t=tzNow(P(u).tz).key,e=LOADD(u)[t],v=battLevel(e),c=battCol(v);
+  const cells=h("div",{class:"bcells"},[0,1,2,3,4].map(i=>h("i",{class:v!=null&&v>i*20+4?"on":""})));
+  return h("div",{class:"batt"+(big?" big":""),style:"--bc:"+c},h("div",{class:"bbody"},cells,h("span",{class:"bpct"},v==null?"?":v+"%")),h("i",{class:"bcap"}))}
+function loadCard(){const o=PARTNER,on=plainNm(o),t=todayK(),mine=LOADD(ME)[t]||{},theirs=LOADD(o)[tzNow(P(o).tz).key];
+  migrateLedger();
+  const side=(u,nm0,e)=>{const v=battLevel(e);return h("button",{type:"button",class:"bside tap",onclick:()=>loadHistory(u)},battery(u,true),h("b",null,nm0),h("small",null,battWord(v)),
+    e?h("span",{class:"btags"},[e.s?"😴 "+e.s+"h":null,e.l?(LOADS.find(x=>x[0]===e.l)||["",""])[1]:null,e.m!=null?LMOODS[e.m]:null].filter(Boolean).join(" · ")):null,h("span",{class:"bmore"},"See the week ›"))};
+  const set=o2=>{saveLoad(t,o2);softRender()};
+  const pick=(opts,cur,key)=>h("div",{class:"bpick"},opts.map(([v,l])=>h("button",{type:"button",class:"bp tap","aria-pressed":String(cur===v),onclick:()=>set({[key]:v})},l)));
+  const pv=battLevel(theirs);
+  return h("section",{class:"ju loadc"},
+    h("div",{class:"bpair"},side(ME,"You",mine&&Object.keys(mine).length?mine:null),h("div",{class:"bmid"},emo("💞",30,true)),side(o,on,theirs)),
+    pv!=null&&pv<35?h("button",{type:"button",class:"blow tap",onclick:()=>careNoteSheet("pre")},"🪫 "+on+" is running low. Send some love ›"):null,
+    h("div",{class:"bcheck"},h("b",null,mine.m!=null&&mine.s&&mine.l?"Your check-in today ✓ (tap to change)":"Charge your battery: 3 taps"),
+      h("small",{class:"lgq"},"Slept"),pick([4,5,6,7,8,9].map(v=>[v,v===9?"9+":v+"h"]),mine.s,"s"),
+      h("small",{class:"lgq"},"Today"),pick(LOADS,mine.l,"l"),
+      h("small",{class:"lgq"},"Feeling"),pick(LMOODS.map((m,i)=>[i,m]),mine.m,"m")))}
+function loadHistory(u){const isMe=u===ME,nm0=isMe?"Your":plainNm(u)+"'s";juSheet("🔋 "+nm0+" last 2 weeks",()=>{const L=LOADD(u),t=tzNow(P(u).tz).key,days=[...Array(14)].map((_,i)=>addDays(t,i-13));
+  const vals=days.map(k=>battLevel(L[k])),got=vals.filter(v=>v!=null),avg=got.length?Math.round(got.reduce((a,b)=>a+b,0)/got.length):null;
+  return [h("div",{class:"bhist"},days.map((k,i)=>h("div",{class:"bhd"},h("i",{style:"height:"+(vals[i]==null?6:Math.max(8,vals[i]))+"%;background:"+battCol(vals[i])}),h("small",null,"SMTWTFS"[parseKey(k).getDay()])))),
+    h("p",{class:"hint"},got.length?"Average "+avg+"% over "+got.length+" check-ins. "+(avg<45?"A heavy stretch. Plan something restful.":avg>=70?"A strong stretch 💪":"Holding steady."):"No check-ins yet."),
+    !isMe?h("button",{type:"button",class:"primary",onclick:()=>{closeSheet();careNoteSheet("pre")}},"💌 Send "+plainNm(u)+" some love"):null]})}
+
+/* ---------- 🧪 Lab of us: discoveries from your own data, plus a 60-second experiment for today ---------- */
+const QUICKX=[["🫁","Breathe in sync","On your next call, breathe together: in for 4, out for 6, for one minute. Notice how calm you both feel."],
+  ["👀","The 2-minute stare","Look at each other on camera for 2 minutes without talking. Try not to laugh first."],
+  ["🎙️","Explain it like I'm 5","Each explain your research in 60 seconds to a 5-year-old (the other person). Best metaphor wins."],
+  ["🔮","Predict me","Each write down what the other will order next time you eat out together. Reveal on the visit."],
+  ["🎶","Song swap","Each pick one song that describes your week. Play them on the call and guess why."],
+  ["🙏","One-breath prayer","Pray for each other in one sentence each, right now, out loud."],
+  ["📸","Window view","Send a photo of exactly what's outside your window. Guess the temperature at the other's place."],
+  ["🧠","Memory test","Each name 5 things from your first date. Count how many match."],
+  ["🤫","Secret compliment","Text one compliment you've never said out loud before."],
+  ["⏱️","Fastest yes","Plan your next date in under 60 seconds. Timer on. Go."],
+  ["🌍","Pin a dream","Name one city you'd live in together after the PhDs, and one reason."],
+  ["🎨","Draw me","Draw each other in 30 seconds. Show at the same time."]];
+function labDiscoveries(){const out=[],o=PARTNER,t=todayK(),C=US.main.counts||{};
+  const L1=LOADD(ME),L2=LOADD(o),dl=[...Array(28)].map((_,i)=>addDays(t,-i));
+  const pairs=dl.map(k=>[battLevel(L1[k]),battLevel(L2[k])]).filter(p=>p[0]!=null&&p[1]!=null);
+  if(pairs.length>=5){const sync=pairs.filter(p=>Math.abs(p[0]-p[1])<=15).length;out.push(["🔗","In sync",Math.round(sync/pairs.length*100)+"% of days your batteries were within 15% of each other."])}
+  const dow=[0,0,0,0,0,0,0],dn=[0,0,0,0,0,0,0];dl.forEach(k=>{[L1,L2].forEach(L=>{const v=battLevel(L[k]);if(v!=null){const d=parseKey(k).getDay();dow[d]+=v;dn[d]++}})});
+  const best=dow.map((v,i)=>dn[i]>=2?v/dn[i]:-1);const bi=best.indexOf(Math.max(...best));if(best[bi]>0)out.push(["📅","Best day",["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][bi]+"s are your highest-battery days together."]);
+  const sl=dl.map(k=>[L1[k]&&L1[k].s,L1[k]&&L1[k].m]).filter(p=>p[0]&&p[1]!=null);if(sl.length>=5){const hi=sl.filter(p=>p[0]>=7),lo=sl.filter(p=>p[0]<7);if(hi.length&&lo.length){const a=hi.reduce((x,p)=>x+p[1],0)/hi.length,b=lo.reduce((x,p)=>x+p[1],0)/lo.length;out.push(["😴","Sleep and mood","Your mood is "+(a>b?"better":"not better")+" after 7+ hours of sleep ("+(a+1).toFixed(1)+" vs "+(b+1).toFixed(1)+" out of 5)."])}}
+  if(C.holds)out.push(["💓","Hands held",C.holds+(C.holds===1?" time":" times")+" you've held the heart together across the miles."]);
+  if(C.focusMin)out.push(["⏱️","Focused side by side",(C.focusMin>=60?Math.floor(C.focusMin/60)+"h "+(C.focusMin%60)+"m":C.focusMin+" min")+" of focus sessions together."]);
+  const W=winsAll();if(W.length)out.push(["🎉","Wins",W.length+" wins celebrated"+(W.length>2?", most often: "+winK(Object.entries(W.reduce((a,w)=>(a[w.k]=(a[w.k]||0)+1,a),{})).sort((x,y)=>y[1]-x[1])[0][0])[2].toLowerCase():"")+"."]);
+  const QX=UD("lab").qx||{},done=Object.values(QX).filter(x=>x&&x[ME]&&x[o]).length;if(done)out.push(["🧪","Experiments",done+" quick experiments done together."]);
+  return out}
+function labSection(){const t=todayK(),o=PARTNER,X=QUICKX[hashN(t+"x",QUICKX.length)],q=(UD("lab").qx||{})[t]||{},me0=!!q[ME],them=!!q[o],D=labDiscoveries(),need=Math.max(0,5-Object.keys(LOADD(ME)).length);
+  return h("section",{class:"ju labx"},h("div",{class:"lxbub","aria-hidden":"true"},[...Array(8)].map((_,i)=>h("i",{style:`left:${8+i*11}%;animation-delay:${i*.7}s;width:${6+(i%3)*4}px;height:${6+(i%3)*4}px`}))),
+    h("div",{class:"lxtoday"},h("small",null,"Today's 60-second experiment"),h("div",{class:"lxrow"},h("span",{class:"lxe"},X[0]),h("div",null,h("b",null,X[1]),h("span",null,X[2]))),
+      h("button",{type:"button",class:"lxdo tap"+(me0?" done":""),onclick:ev=>{if(me0)return;saveUsDoc("lab",{qx:{[t]:{[ME]:Date.now()}}});if(them){confetti(90);toast("🧪 Experiment complete","You both did it")}else{hearts(ev.currentTarget,8);toast("🧪 Logged",plainNm(o)+" can tick it too");if(realPartner())addTo("nudges",{from:ME,at:Date.now(),kind:"lab",title:"🧪 "+plainNm(ME)+" did today's experiment",body:X[1]+": "+X[2]})}}},
+        me0&&them?"✅ You both did it":me0?"✓ Done · waiting for "+plainNm(o):them?plainNm(o)+" did it · your turn":"We did it ✓")),
+    h("div",{class:"lxdisc"},h("small",null,"Discoveries about you two"),D.length?D.slice(0,4).map(d=>h("div",{class:"lxd"},h("span",null,d[0]),h("div",null,h("b",null,d[1]),h("span",null,d[2]))))
+      :h("div",{class:"lxd locked"},h("span",null,"🔒"),h("div",null,h("b",null,"First discoveries unlock soon"),h("span",null,need?"Charge your battery "+need+" more "+(need===1?"day":"days")+" on the Care page and patterns appear here by themselves.":"Keep going. Patterns appear as you both check in.")))))}
+
+/* ---------- 🎵📕 just us: our song and our word, one compact card ---------- */
+function justUs(){const S0=ents(UD("songs").songs),W=ents(UD("dict").words),t=todayK(),song=S0.length?S0[hashN(t+"s",S0.length)]:null,word=W.length?W[hashN(t,W.length)]:null;
+  const flip=h("button",{type:"button",class:"jword tap",onclick:ev=>{if(!word)return wordSheet(null);ev.currentTarget.classList.toggle("flip")}},
+    h("span",{class:"jwf"},h("small",null,"📕 Our word"),h("b",null,word?word.w:"Add your first word"),h("em",null,word?"tap to flip":"+ a made-up word or inside joke")),
+    word?h("span",{class:"jwb"},h("small",null,word.w),h("b",null,word.m),word.ex?h("em",null,"“"+word.ex+"”"):null):null);
+  const rec=h("div",{class:"jsong"},h("div",{class:"vinyl"+(song?" spin":"")},h("i")),h("div",{class:"jst"},h("small",null,"🎵 Our soundtrack"),h("b",null,song?song.t:"Add your song"),h("span",null,song?(song.a||""):"+ songs that remind you of each other")),
+    song?h("a",{class:"jplay tap",href:songUrl(song),target:"_blank",rel:"noopener","aria-label":"Play"},"▶"):h("button",{type:"button",class:"jplay tap",onclick:()=>songSheet(null),"aria-label":"Add a song"},"+"));
+  return h("section",{class:"ju justus"},h("div",{class:"jgrid"},rec,flip),
+    h("div",{class:"jmore"},h("button",{type:"button",class:"link",onclick:songsAllSheet},"🎵 All "+S0.length+" songs ›"),h("button",{type:"button",class:"link",onclick:wordsAllSheet},"📕 All "+W.length+" words ›")))}
+function songsAllSheet(){juSheet("🎵 Our soundtrack",()=>[h("button",{type:"button",class:"btn",onclick:()=>songSheet(null)},"+ Add a song"),songsSection()])}
+function wordsAllSheet(){juSheet("📕 Our dictionary",()=>[h("button",{type:"button",class:"btn",onclick:()=>wordSheet(null)},"+ New word"),dictSection()])}
 
 /* ===================== ✨ Ask Our Days: the AI assistant (talks to our private Cloudflare gateway) ===================== */
 let AI_URL="https://our-days-ai.joel-fiona.workers.dev";/* our private gateway (ai/ in the repo, deployed by .github/workflows/deploy-ai.yml) */
@@ -4608,7 +4723,8 @@ function aiContext(shared){const t=todayK(),o=PARTNER,safe=f=>{try{return f()}ca
     opportunities:safe(()=>oppsAll().map(x=>({who:plainNm(x.by),what:x.t,org:x.org,deadline:x.dl,status:x.st}))),
     ideas:safe(()=>ents(UD("ideas").items).map(x=>x.t)),
     lab_experiments:safe(()=>ents(UD("lab").exps).map(x=>({q:x.q,done:!!x.done,verdict:x.verdict})))};
-  if(!shared){ctx.my_private_load_last_14_days=safe(()=>{const L=ledger(),out={};for(let i=0;i<14;i++){const k=addDays(t,-i);if(L[k])out[k]={sleep_h:L[k].s,day:L[k].l,mood_1to5:L[k].m!=null?L[k].m+1:null,tags:L[k].tags}}return out});
+  ctx.batteries_today=safe(()=>({[plainNm(ME)]:battLevel(LOADD(ME)[t]),[plainNm(o)]:battLevel(LOADD(o)[tzNow(P(o).tz).key])}));
+  if(!shared){ctx.my_load_last_14_days=safe(()=>{const L=LOADD(ME),out={};for(let i=0;i<14;i++){const k=addDays(t,-i);if(L[k])out[k]={sleep_h:L[k].s,day:L[k].l,mood_1to5:L[k].m!=null?L[k].m+1:null,tags:L[k].tags}}return out});
     ctx.partner_care_phase_today=safe(()=>{const C=partnerCycle(o);return C?C.ph:null})}
   return JSON.stringify(ctx,(k,v)=>v===undefined||v===null||(Array.isArray(v)&&!v.length)?undefined:v)}
 async function aiAsk(text){if(aiBusy)return;const msgs=(aiShared?aiSharedMsgs():aiPriv()).map(m=>({role:m.role,content:m.content}));
@@ -5929,17 +6045,15 @@ function viewUs(){
   out.push(h("nav",{class:"ussw","aria-label":"Us pages"},segb("together","💞","Together",false),segb("care","💛","Care",careDot),segb("play","🎲","Play",false)));
   {const pb=pauseBanner();if(pb)out.push(pb)}
   if(page==="care"){
-    {const lc=lowChip();if(lc)out.push(h("div",{class:"ju"},lc))}
+    out.push(chapter("🔋","How we're doing",loadCard()));
     out.push(careSection());
     out.push(h("div",{class:"ju"},repairCard()));
-    out.push(ledgerCard());
   }else if(page==="play"){
     out.push(chapter("❓","Today's question",h("section",{class:"ju"},h("button",{type:"button",class:"pc tap qotd",style:"--c:#5b3b8c",onclick:()=>answerSheet("d:"+k,dq.q,"Question of the day")},h("div",{class:"pcrow"},h("div",{class:"pctext"},h("span",{class:"tx"},dq.q)),emo(TOPIC_EMOJI[dq.tid],52,true)),h("div",{class:"foot"},av(x=>qa[x]),h("span",{class:"go"},qa[w]?"See answers":qa[oo]?nm(oo)+" answered":"Answer"))))));
     out.push(chapter("🏠","Our room",top));
     out.push(chapter("🎯","Do together",growSection()));
-    out.push(chapter("🎵","Our soundtrack",songsSection()));
-    out.push(chapter("📕","Our dictionary",dictSection()));
-    out.push(chapter("🧪","Our little lab",labSection()));
+    out.push(chapter("🧪","Lab of us",labSection()));
+    out.push(chapter("🎵","Just us",justUs()));
     out.push(chapter("🎲","Games",playSection(k)));
   }else{
     out.push(coupleStrip());
@@ -6191,7 +6305,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-h";
+const APP_VERSION="2026-12-08-i";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
