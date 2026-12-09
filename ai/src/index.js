@@ -53,7 +53,7 @@ const MODES = {
   year: `MODE: Our year. Write this couple's year as a short, warm, specific story from the APP DATA only. Never invent events, places, numbers or quotes; if data is thin, keep it short and look forward instead.
 Reply with ONLY a JSON object, no other text:
 {"title":"a short title for their year","chapters":[{"e":"one emoji","h":"a 2 to 5 word heading","t":"2 or 3 sentences, second person plural (you two)"}],"closing":"one line looking ahead to next year"}
-Use 4 to 7 chapters, in time order where possible. Mention real things from the data by name (books, wins, visits, prayers answered, moments). Warm, not cheesy. No hyphens used as dashes.`,
+Use 4 to 7 chapters, in time order where possible. Mention real things from the data by name (books, wins, visits, prayers answered, moments). Do NOT add any detail the data does not contain: no activities, places, objects, gifts, feelings or conversations that are not listed. Warmth comes from how you say it (for example "a big step", "worth celebrating"), never from invented specifics. Warm, not cheesy. No hyphens used as dashes.`,
   say: `MODE: Just say it. Turn the person's sentence into ONE app action. Reply with ONLY a JSON object, no other text.
 Types and fields:
 {"type":"task","title":"...","date":"YYYY-MM-DD"}            (a to-do; date defaults to today)
