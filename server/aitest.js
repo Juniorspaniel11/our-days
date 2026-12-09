@@ -16,8 +16,8 @@ initializeApp({ credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT
   /* radar dry run: generic sample profiles, prints only what it would show (writes nothing) */
   const N = require("./notify.js");
   const ask = async (mode, context, msg) => { const r = await fetch(URL0 + "/ask", { method: "POST", headers: { origin: ORIGIN, "content-type": "application/json", authorization: "Bearer " + s.idToken }, body: JSON.stringify({ cid: c.id, mode, context: JSON.stringify(context), messages: [{ role: "user", content: msg }] }) }); const j = await r.json(); return JSON.parse((String(j.text || "null").match(/[\[{][\s\S]*[\]}]/) || ["null"])[0]); };
-  const score = async (lane, about, cand) => { const sc = await ask("radar", { lane, about, items: cand.map(c => ({ id: c.id, title: c.title, org: c.agency, deadline: c.close || "none listed", description: c.desc })) }, "Score these.");
-    console.log(" ", lane, "scored:", Array.isArray(sc) ? sc.length : typeof sc);
+  const score = async (lane, about, cand) => { let sc = await ask("radar", { lane, about, items: cand.map(c => ({ id: c.id, title: c.title, org: c.agency, deadline: c.close || "none listed", description: c.desc })) }, "Score these.");
+    if (sc && !Array.isArray(sc)) { console.log("  non-array:", JSON.stringify(sc).slice(0, 150)); sc = Object.values(sc).find(Array.isArray) || []; } console.log(" ", lane, "scored:", Array.isArray(sc) ? sc.length : typeof sc);
     (Array.isArray(sc) ? sc : []).filter(x => +x.score >= 4).sort((a, b) => b.score - a.score).slice(0, 4).forEach(x => { const c = cand.find(y => y.id === String(x.id)) || {}; console.log("   ", x.score, "|", (c.title || "?").slice(0, 70), "|", (c.agency || "").slice(0, 30), "|", x.why); }); };
   const P1 = "PhD candidate in biomedical engineering working on engineered heart tissue. Career: research scientist in biotech or medical devices after the PhD.";
   const P2 = "First-year PhD student in hospitality management. Career: hospitality analytics, revenue management, academic research.";
@@ -26,7 +26,7 @@ initializeApp({ credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT
     const kw = await ask("kw", { lane, about }, "Give me job search phrases."); console.log("\nLANE", lane, "keywords:", JSON.stringify(kw));
     const m = new Map(); for (const k of (kw || []).slice(0, 3)) for (const x of await N.himalayas(String(k), ww)) m.set(x.id, x);
     console.log("  candidates", m.size, "sample url:", ([...m.values()][0] || {}).url); await score(lane, about, [...m.values()].slice(0, 20)); console.log("  took", Date.now() - t0, "ms"); }
-  const dc = (await N.devpost()).slice(0, 24); console.log("\nLANE challenge candidates", dc.length); await score("challenge", P1, dc);
+  const dc = (await N.devpost()).slice(0, 16); console.log("\nLANE challenge candidates", dc.length); await score("challenge", P1, dc);
   const bad = await fetch(URL0 + "/ask", { method: "POST", headers: { origin: ORIGIN, "content-type": "application/json", authorization: "Bearer " + s.idToken }, body: JSON.stringify({ cid: "NOTOURS1", mode: "us", messages: [{ role: "user", content: "hi" }] }) });
   console.log("\nsomeone else's space:", bad.status, "(should be 403)");
 })().catch(e => { console.error(e.message); process.exit(1); });

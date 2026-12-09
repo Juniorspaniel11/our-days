@@ -417,21 +417,25 @@ async function grantsDesc(id) {
 const hid = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
 const clean = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 async function himalayas(q, worldwide) {
-  try { const r = await fetch("https://himalayas.app/jobs/api/search?q=" + encodeURIComponent(q) + (worldwide ? "&worldwide=true" : ""), { headers: { "user-agent": "our-days-radar" } });
-    const j = await r.json(); return (j.jobs || []).slice(0, 12).map(x => { const url = x.applicationLink || x.guid || ("https://himalayas.app/companies/" + x.companySlug + "/jobs");
+  q = String(q).replace(/\b(remote|virtual|online|work from home)\b/gi, " ").replace(/\s+/g, " ").trim();
+  try { const get = async ww => (await (await fetch("https://himalayas.app/jobs/api/search?q=" + encodeURIComponent(q) + (ww ? "&worldwide=true" : ""), { headers: { "user-agent": "our-days-radar" } })).json()).jobs || [];
+    let jobs = await get(worldwide); if (worldwide && jobs.length < 3) jobs = jobs.concat(await get(false));
+    const j = { jobs }; return (j.jobs || []).slice(0, 12).map(x => { const url = x.applicationLink || x.guid || ("https://himalayas.app/companies/" + x.companySlug + "/jobs");
       return { id: "hm" + hid(url), title: String(x.title || "").slice(0, 120), agency: x.companyName || "", url, close: x.expiryDate ? new Date(x.expiryDate * (x.expiryDate < 1e12 ? 1000 : 1)).toISOString().slice(0, 10) : "",
         desc: clean(x.excerpt).slice(0, 300) + " | Where: " + ((x.locationRestrictions || []).join(", ") || "anywhere") + (x.minSalary ? " | Pay: " + x.minSalary + "-" + (x.maxSalary || "") + " " + (x.currency || "") : ""), src: "Himalayas" }; }); } catch (e) { return []; }
 }
 async function devpost() {
   const out = []; for (const pg of [1, 2, 3]) { try { const j = await (await fetch("https://devpost.com/api/hackathons?status[]=upcoming&status[]=open&page=" + pg, { headers: { "user-agent": "our-days-radar" } })).json();
     for (const x of j.hackathons || []) out.push({ id: "dp" + x.id, title: String(x.title || "").slice(0, 120), agency: "Devpost · " + ((x.displayed_location || {}).location || ""), url: x.url, close: "",
-      desc: "Dates: " + (x.submission_period_dates || "") + " | Themes: " + (x.themes || []).map(t => t.name).join(", ") + " | Prize: " + clean(x.prize_amount) + " | " + (x.time_left_to_submission || ""), src: "Devpost", when: x.submission_period_dates || "" }); } catch (e) {} }
+      desc: "Where: " + ((x.displayed_location || {}).location || "") + " | Dates: " + (x.submission_period_dates || "") + " | Themes: " + (x.themes || []).map(t => t.name).join(", ") + " | Prize: " + clean(x.prize_amount) + " | " + (x.time_left_to_submission || ""), src: "Devpost", when: x.submission_period_dates || "" }); } catch (e) {} }
   return out;
 }
 const LANES = { fund: "💰 Funding", job: "💼 Career", family: "👨‍👩‍👧 Family", challenge: "🏆 Challenge" };
 async function scoreKeep(tok, cid, lane, about, cand) {
   if (!cand.length) return [];
-  const scored = await askAI(tok, cid, "radar", { lane, about, items: cand.map(c => ({ id: c.id, title: c.title, org: c.agency, deadline: c.close || "none listed", description: c.desc })) }, "Score these.");
+  cand = cand.slice(0, 16);
+  let scored = await askAI(tok, cid, "radar", { lane, about, items: cand.map(c => ({ id: c.id, title: c.title, org: c.agency, deadline: c.close || "none listed", description: c.desc })) }, "Score these.");
+  if (scored && !Array.isArray(scored)) scored = Object.values(scored).find(Array.isArray) || [];
   return (Array.isArray(scored) ? scored : []).filter(s => s && +s.score >= 4).sort((a, b) => b.score - a.score).slice(0, lane === "fund" ? 6 : 4);
 }
 async function radarCouple(db, cid, members, people, now) {
