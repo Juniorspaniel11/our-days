@@ -1,10 +1,8 @@
-/* Checks free public APIs the app wants to use from the browser: status, CORS header, and a sample field. */
-const O = "https://juniorspaniel11.github.io";
+/* Checks candidate real sources for the opportunity radar. */
 (async () => {
-  for (const st of ["liberty", "bright", "positron", "dark", "fiord"]) {
-    try { const r = await fetch("https://tiles.openfreemap.org/styles/" + st, { headers: { origin: O } }); const j = r.ok ? await r.json() : null;
-      console.log("style", st, r.status, "CORS:", r.headers.get("access-control-allow-origin"), j ? "layers " + j.layers.length + " sources " + Object.keys(j.sources).join(",") + " glyphs " + (j.glyphs || "").slice(0, 60) : "");
-      if (j && st === "liberty") { const src = Object.values(j.sources).find(s => s.url); if (src) { const t = await fetch(src.url, { headers: { origin: O } }); const tj = await t.json(); console.log("  tilejson", t.status, (tj.tiles || [])[0]); const tile = await fetch(tj.tiles[0].replace("{z}", "4").replace("{x}", "3").replace("{y}", "6"), { headers: { origin: O } }); console.log("  tile", tile.status, tile.headers.get("content-type"), tile.headers.get("access-control-allow-origin")); } }
-    } catch (e) { console.log("style", st, "ERR", e.message); }
-  }
+  const q = async (kw) => { try { const r = await fetch("https://api.grants.gov/v1/api/search2", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ keyword: kw, oppStatuses: "forecasted|posted", rows: 8 }) });
+      const j = await r.json(); const h = (j.data && j.data.oppHits) || []; console.log(`\ngrants.gov "${kw}": ${r.status}, ${j.data ? j.data.hitCount : "?"} hits`); h.forEach(x => console.log(" -", x.closeDate || "no date", "|", x.agencyCode, "|", x.number, "|", (x.title || "").slice(0, 110))); } catch (e) { console.log(kw, "ERR", e.message) } };
+  for (const kw of ["predoctoral fellowship cardiovascular", "Ruth L. Kirschstein F31", "induced pluripotent stem cell cardiomyocyte", "tissue engineering", "hospitality", "tourism research", "dissertation research grant"]) await q(kw);
+  for (const [n, u] of [["NIH guide RSS", "https://grants.nih.gov/grants/guide/newsfeed/fundingopps.xml"], ["NSF funding RSS", "https://www.nsf.gov/rss/rss_www_funding_pgm_annc_inf.xml"]]) {
+    try { const r = await fetch(u); const t = await r.text(); const items = (t.match(/<item>[\s\S]*?<\/item>/g) || []); console.log(`\n${n}: ${r.status}, ${items.length} items`); items.slice(0, 5).forEach(i => console.log(" -", ((i.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/<!\[CDATA\[|\]\]>/g, "").slice(0, 110))); } catch (e) { console.log(n, "ERR", e.message) } }
 })();
