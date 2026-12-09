@@ -22,7 +22,8 @@ initializeApp({ credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT
     for (const k of kw || []) for (const x of await N.grantsSearch(k)) { const close = N.gDate(x.closeDate); if (close && close < today) continue; if (!seen.has(x.id)) seen.set(x.id, { id: String(x.id), title: x.title, agency: x.agency, number: x.number, deadline: close || "none listed" }); }
     const cand = [...seen.values()].slice(0, 24); console.log(" candidates:", seen.size, "scoring", cand.length);
     const sc = await ask("radar", { about, items: cand }, "Score these for me.");
-    (Array.isArray(sc) ? sc : []).filter(x => +x.score >= 4).sort((a, b) => b.score - a.score).slice(0, 6).forEach(x => { const c = cand.find(y => y.id === String(x.id)) || {}; console.log("  ", x.score, "|", (c.title || "?").slice(0, 90), "|", c.deadline, "|", x.why); });
+    console.log(" raw type:", Array.isArray(sc) ? "array " + sc.length : typeof sc, JSON.stringify(sc).slice(0, 300));
+    (Array.isArray(sc) ? sc : []).filter(x => +x.score >= 3).sort((a, b) => b.score - a.score).slice(0, 6).forEach(x => { const c = cand.find(y => y.id === String(x.id)) || {}; console.log("  ", x.score, "|", (c.title || "?").slice(0, 90), "|", c.deadline, "|", x.why); });
     console.log(" took", Date.now() - t0, "ms");
   }
   const bad = await fetch(URL0 + "/ask", { method: "POST", headers: { origin: ORIGIN, "content-type": "application/json", authorization: "Bearer " + s.idToken }, body: JSON.stringify({ cid: "NOTOURS1", mode: "us", messages: [{ role: "user", content: "hi" }] }) });
