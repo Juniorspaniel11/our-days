@@ -1258,6 +1258,7 @@ html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .ohome span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(140deg,#ff6f91,#8f6bff);box-shadow:0 0 0 3px #fff,0 0 0 8px rgba(255,111,145,.35),0 8px 18px -4px rgba(0,0,0,.5)}
 .leaflet-container{font:inherit}.leaflet-control-attribution{background:rgba(10,12,24,.55)!important;color:#c9cbe0!important;border-radius:8px 0 0 0}.leaflet-control-attribution a{color:#9fd8ff!important}.geores{display:flex;flex-direction:column;gap:6px}.geob{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;text-align:left;cursor:pointer}.geob small{color:var(--muted)}
 /* batch A */
+.lvseen{font-size:11.5px;font-weight:800;opacity:.85;margin-top:-2px}.lvseen.on{color:#7dffb5;opacity:1}
 .notebtn{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px;font:inherit;cursor:pointer;text-align:left}.notebtn span{font-size:22px}.notebtn small{margin-left:auto;color:var(--muted)}
 .sthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .yrbtn{border:0;border-radius:99px;padding:8px 14px;font:inherit;font-weight:850;color:#fff;cursor:pointer;background:linear-gradient(120deg,#7a2d6b,#ff6f91,#ffb03b);box-shadow:0 8px 18px -8px #ff6f91}
@@ -1301,10 +1302,10 @@ html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sgp{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;font-size:15px;background:linear-gradient(140deg,#1db954,#8f6bff);box-shadow:0 6px 14px -6px #1db954}
 .sgt{flex:1;display:flex;flex-direction:column;align-items:flex-start;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}.sgt small{color:var(--muted);font-size:12.5px}
 .drc{margin-bottom:6px}.drg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.drp{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:0;border-radius:22px;padding:14px;font:inherit;text-align:left;color:#fff;cursor:pointer;background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.28),transparent 50%),linear-gradient(140deg,#1d3b8f,#6a4cf0);box-shadow:0 14px 28px -16px #4b5cf0}
-.drp:nth-child(2){background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.28),transparent 50%),linear-gradient(140deg,#8f2d6b,#ff6f91)}
-.drp small{font-size:12.5px;font-weight:850;opacity:.9}.drp b{font-size:24px;font-weight:900;letter-spacing:-.02em}.drp em{font-style:normal;font-size:12.5px;opacity:.9}
-.drbar{display:block;width:100%;height:6px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}.drbar i{display:block;height:100%;background:#fff}
+.drcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:0;border-radius:22px;padding:14px;font:inherit;text-align:left;color:#fff;cursor:pointer;background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.28),transparent 50%),linear-gradient(140deg,#1d3b8f,#6a4cf0);box-shadow:0 14px 28px -16px #4b5cf0}
+.drcard:nth-child(2){background:radial-gradient(120% 100% at 0 0,rgba(255,255,255,.28),transparent 50%),linear-gradient(140deg,#8f2d6b,#ff6f91)}
+.drcard small{font-size:12.5px;font-weight:850;opacity:.9}.drcard b{font-size:24px;font-weight:900;letter-spacing:-.02em}.drcard em{font-style:normal;font-size:12.5px;opacity:.9}
+.drto{font-size:12px;font-weight:750;opacity:.85;margin-top:-2px}.drbar{display:block;width:100%;height:6px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}.drbar i{display:block;height:100%;background:#fff}
 .dcl{display:flex;flex-direction:column;gap:8px}.dci{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;border:1px solid var(--line);border-left:5px solid var(--dc);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font:inherit;text-align:left;cursor:pointer}
 .dcs{font-size:12px;font-weight:850;color:var(--dc)}.dci b{font-size:16.5px}.dci small{color:var(--muted)}
 .dcopts{display:flex;flex-wrap:wrap;gap:6px}.dco{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 12px;border-radius:99px;border:1.5px solid var(--line);font-weight:700}.dco.on{border-color:#1fae7a;background:rgba(31,174,122,.15)}
@@ -2335,7 +2336,6 @@ function countdownStrip(pid){
     all.push({c,n,proj,title:c.title,col:proj?colorOf(pid,proj):c.color||null,
       kick:proj&&proj.pinned?"Priority":c.src==="shared"&&c.by&&c.by!==pid?"From "+P(c.by).name:CDT[type][0],open:()=>proj?pinProjSheet(pid,proj):countdownSheet(pid,c)})});
   if(pid===ME)inMoney(ME,()=>toBuy()).filter(x=>!x.bought&&x.when&&x.when>=t).forEach(x=>{const n=daysBetween(t,x.when);all.push({c:{date:x.when,title:x.name,kind:"personal",e:"🛍️"},n,title:x.name,col:"#d9468f",kick:"🎉 To buy",pers:true,open:()=>{ui.mctxSheet=ME;toBuySheet(x)}})});
-  oppsAll().filter(x=>x.by===pid&&x.dl&&x.dl>=t&&daysBetween(t,x.dl)<=90&&!["won","no"].includes(x.st)).forEach(x=>{const n=daysBetween(t,x.dl);all.push({c:{date:x.dl,title:x.t,kind:"deadline",e:"💼"},n,title:x.t,col:"#3b6fd6",kick:"💼 "+((OPK.find(k=>k[0]===x.k)||OPK[7])[2])+" deadline",open:()=>oppSheet(x)})});
   all.forEach(x=>{if(x.c&&(x.c.kind==="personal"||x.c.kind==="holiday")){x.pers=true;if(!/^🎉/.test(x.kick||""))x.kick="🎉 "+(x.c.kind==="holiday"?"Holiday":"Personal")}});
   all.sort((a,b)=>(a.pin?-1:0)-(b.pin?-1:0)||(a.n??-1)-(b.n??-1));
   {const hol=nextHoliday(t);if(hol){const n=daysBetween(t,hol.date),it={c:{date:hol.date,title:hol.name,kind:"holiday",e:HOLE[hol.name]||"🇺🇸"},n,title:hol.name,col:"#3a4a8c",kick:"US holiday",open:holidaysSheet};
@@ -2761,7 +2761,7 @@ function headsUp(u){const p=P(u);if(!p||p.placeholder)return [];const t=tzNow(p.
     out.push({e:"⏳",t:c.title+(n===0?" today":n===1?" tomorrow":" in "+n+" days"),tip:n===0?"Send some strength.":"Encourage, don't add plans.",k:"dl"}))}catch(e){}
   try{const it=itemsFor(u,t).filter(x=>!x.allDay&&!x.skip),mins=it.reduce((a,x)=>a+Math.max(0,(x.e||0)-(x.s||0)),0);
     if(it.length>=5||mins>=420)out.push({e:"📅",t:"Packed day · "+it.length+" things",tip:"Keep calls short and sweet.",k:"busy"})}catch(e){}
-  const pr=p.presence;if(u!==ME&&pr&&pr.late===t)out.push({e:"🌙",t:"Up late last night",tip:"A gentle morning helps.",k:"late"});
+
   return out}
 function careSection(){const o=PARTNER,nmO=plainNm(o),on=needOf(o),mine=needOf(ME),C=partnerCycle(o),hu=headsUp(o).filter(x=>x.k!=="cyc"),myhu=headsUp(ME),tdy=tzNow(P(o).tz).key;
   const needOn=!!(on&&on[0]!=="normal");
@@ -3113,8 +3113,6 @@ function viewProjects(){
   return [
     pid===ME&&realPartner()||pid===ME?drCard():null,
     papersSection(pid),
-    oppsSection(pid),
-    ideasSection(),
     h("section",null,h("div",{class:"sechead"},h("h2",{class:"sh3",style:"--shc:#3fb6d6"},h("span",{class:"shi"},emo("📁",24,false)),"Projects"),h("button",{type:"button",class:"link",onclick:()=>{const id=uid();p.projects.push({id,title:"New project",focus:false,next:"",target:"",items:[],steps:[]});ui.projEdit=id;persist();render()}},"Add project")),
       list)
   ];
@@ -4403,10 +4401,14 @@ function songSheet(x0){const x=Object.assign({c:"you"},x0||{});juSheet(x0?x.t:"A
 
 /* ---------- 🎓 road to Dr. ---------- */
 const DRD=u=>(P(u)||{}).dr||{};
+/* "1 yr 4 mo" instead of 487 days */
+function ymLeft(a,b){const A=parseKey(a),B=parseKey(b);let m=(B.getFullYear()-A.getFullYear())*12+(B.getMonth()-A.getMonth());if(B.getDate()<A.getDate())m--;
+  if(m<1){const d=daysBetween(a,b);return d+(d===1?" day":" days")}if(m<3){const d=daysBetween(addDays(a,0),b)-Math.round(m*30.4);return m+(m===1?" month":" months")+(d>3?" "+d+" d":"")}
+  const y=Math.floor(m/12),mo=m%12;return (y?y+(y===1?" yr":" yrs"):"")+(y&&mo?" ":"")+(mo?mo+" mo":"")}
 function drCard(){const ppl=[ME,PARTNER].filter(u=>u&&P(u)&&!P(u).placeholder),t=todayK();
   return h("section",{class:"ju drc"},h("div",{class:"drg"},ppl.map(u=>{const d=DRD(u),ms=ents(d.ms).sort((a,b)=>(a.date||"9").localeCompare(b.date||"9")),nx=ms.find(x=>!x.done),dn=ms.filter(x=>x.done).length,left=d.date?daysBetween(t,d.date):null;
-    return h("button",{type:"button",class:"drp tap",onclick:()=>u===ME?drSheet():d.date?toast("🎓 "+(d.title||"Dr. "+plainNm(u)),fullDate(d.date)):toast(plainNm(u)+" hasn't set a date yet","")},
-      h("small",null,d.title||"Dr. "+plainNm(u)),h("b",null,left==null?(u===ME?"Set your date":"Not set yet"):left>0?left.toLocaleString()+" days":"🎉 Dr. today!"),
+    return h("button",{type:"button",class:"drcard tap",onclick:()=>u===ME?drSheet():d.date?toast("🎓 "+(d.title||"Dr. "+plainNm(u)),fullDate(d.date)):toast(plainNm(u)+" hasn't set a date yet","")},
+      h("small",null,d.title||"Dr. "+plainNm(u)),h("b",null,left==null?(u===ME?"Set your date":"Not set yet"):left>0?ymLeft(t,d.date):"🎉 Dr. today!"),left>0?h("span",{class:"drto"},"to go · "+new Date(parseKey(d.date)).toLocaleDateString("en-US",{month:"short",year:"numeric"})):null,
       h("span",{class:"drbar"},h("i",{style:"width:"+(ms.length?dn/ms.length*100:0)+"%"})),
       h("em",null,nx?"Next: "+nx.t+(nx.date?" · "+shortDate(nx.date):""):ms.length?"All milestones done 🎉":(u===ME?"Add your milestones":"")))})))}
 function drSheet(){const p=P(ME),d=Object.assign({},p.dr||{});d.ms=Object.assign({},d.ms||{});juSheet("🎓 Road to Dr.",()=>{
@@ -5205,7 +5207,7 @@ function home3dSheet(){const link=US.main.homeLink||"",inp=h("input",{type:"url"
     h("form",{class:"row",onsubmit:e=>{e.preventDefault();let l=inp.value.trim();if(l&&!/^https?:\/\//.test(l))l="https://"+l;saveUs({homeLink:l});closeSheet();toast(l?"Saved":"Removed","")}},h("div",{style:"flex:1 1 200px"},inp),h("button",{type:"submit",class:"ghost"},"Save"))))}
 /* a clear chapter header, so moving from one part of a tab to the next is obvious */
 function chapter(e,title,node,cls){if(!node)return null;return h("div",{class:"chapter"+(cls?" "+cls:"")},h("div",{class:"chaphd"},h("span",{class:"chape"},emo(e,28,false)),h("b",null,title),h("i")),node)}
-function viewHome(){return [ui.ovOpen?visionPoster():null,chapter("💰","Money",moneySection()),chapter("🗺️","Our map",mapSection()),chapter("🧭","Big decisions",decisionsSection()),chapter("🏡","Dream home",homeDesignSection())]}
+function viewHome(){return [ui.ovOpen?visionPoster():null,chapter("💰","Money",moneySection()),chapter("🗺️","Our map",mapSection()),chapter("🏡","Dream home",homeDesignSection())]}
 /* The Aboagye home: one vision statement and the pillars you live by */
 const HOME0={stmt:"A home that belongs to God, where love is spoken every day, and where our science, music and faith lift the poor, the disabled, and the brilliant but needy.",
   pillars:[{id:"p1",e:"🙏",t:"God first",d:"We pray together every night. Big decisions start on our knees."},
@@ -5935,10 +5937,8 @@ function viewUs(){
     out.push(chapter("❓","Today's question",h("section",{class:"ju"},h("button",{type:"button",class:"pc tap qotd",style:"--c:#5b3b8c",onclick:()=>answerSheet("d:"+k,dq.q,"Question of the day")},h("div",{class:"pcrow"},h("div",{class:"pctext"},h("span",{class:"tx"},dq.q)),emo(TOPIC_EMOJI[dq.tid],52,true)),h("div",{class:"foot"},av(x=>qa[x]),h("span",{class:"go"},qa[w]?"See answers":qa[oo]?nm(oo)+" answered":"Answer"))))));
     out.push(chapter("🏠","Our room",top));
     out.push(chapter("🎯","Do together",growSection()));
-    out.push(chapter("🪣","Bucket list",bucketSection()));
     out.push(chapter("🎵","Our soundtrack",songsSection()));
     out.push(chapter("📕","Our dictionary",dictSection()));
-    out.push(chapter("🎬","Watch together",watchSection()));
     out.push(chapter("🧪","Our little lab",labSection()));
     out.push(chapter("🎲","Games",playSection(k)));
   }else{
@@ -5959,7 +5959,7 @@ function heroSide(u){
   const x=P(u),me=u===ME,c=PCOL(u)[0],ph=x&&x.avatar,pr=presenceOf(u),n=tzNow(x.tz);
   const pic=h("div",{class:"lvpic",style:"--c:"+c},ph?h("img",{src:ph,alt:""}):h("span",null,(plainNm(u)[0]||"?")),pr.on?h("i",{class:"lvon","aria-label":"Online"}):null,me&&!ph?h("i",{class:"padd"},"+"):null);
   if(me){const f=h("input",{type:"file",accept:"image/*","aria-label":"Choose your picture",class:"pfile"});f.onchange=()=>{const fl=f.files&&f.files[0];if(fl)pickAvatar(fl)};pic.appendChild(f)}
-  return h("div",{class:"lvside"},pic,h("b",{class:"lvname"},plainNm(u)),h("span",{class:"lvtime"},fmt(n.min)),h("small",{class:"lvcity"},x.city||""),wxChip(u))}
+  return h("div",{class:"lvside"},pic,h("b",{class:"lvname"},plainNm(u)),!me&&pr.text?h("small",{class:"lvseen"+(pr.on?" on":"")},pr.on?"● Online now":pr.text.replace(/^Active/,"Last seen")):null,h("span",{class:"lvtime"},fmt(n.min)),h("small",{class:"lvcity"},x.city||""),wxChip(u))}
 /* ---------- our library: links saved privately in us/main.library (not in the public code) ---------- */
 const LIB0=[{id:"videos",e:"▶️",t:"Our videos",d:"YouTube playlist",c:"#e0352b"},{id:"books",e:"📚",t:"Our books",d:"Google Drive folder",c:"#1a73e8"}];
 const libLinks=()=>US.main.library||{};
@@ -6191,7 +6191,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-g";
+const APP_VERSION="2026-12-08-h";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
