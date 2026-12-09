@@ -1,0 +1,21 @@
+name: AI assistant check
+on:
+  push:
+    paths: ["server/aitest.js", ".github/workflows/aitest.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - working-directory: server
+        run: npm ci --omit=dev --no-audit --no-fund
+      - working-directory: server
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node aitest.js
