@@ -1,0 +1,16 @@
+name: API check
+on:
+  push:
+    paths: ["server/apitest.js", ".github/workflows/apitest.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node server/apitest.js
