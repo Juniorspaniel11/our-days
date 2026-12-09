@@ -79,7 +79,9 @@ async function run(env, messages, maxTokens, only) {
   const errs = [];
   for (const model of only ? [only] : MODELS) {
     try {
-      const t0 = Date.now(), r = await env.AI.run(model, { messages, max_tokens: maxTokens, temperature: 0.6 });
+      const t0 = Date.now(), last = model === (only || MODELS[MODELS.length - 1]);
+      /* a model that thinks too long gives way to the next one, so nobody waits a minute */
+      const r = await Promise.race([env.AI.run(model, { messages, max_tokens: maxTokens, temperature: 0.6 }), new Promise((_, rej) => setTimeout(() => rej(new Error("took too long")), last ? 25000 : 12000))]);
       const t = textOf(r);
       if (t) return { text: t, model, ms: Date.now() - t0 };
       errs.push(model + ": empty " + JSON.stringify(r).slice(0, 200));
