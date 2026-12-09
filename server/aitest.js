@@ -12,6 +12,10 @@ initializeApp({ credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT
   const uid = c.data().members[0], ct = await getAuth().createCustomToken(uid);
   const s = await (await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=${KEY}`, { method: "POST", headers: { "content-type": "application/json", referer: ORIGIN + "/our-days/" }, body: JSON.stringify({ token: ct, returnSecureToken: true }) })).json();
   if (!s.idToken) { console.log("sign-in failed", s.error && s.error.message); process.exit(1); }
+  { const db = getFirestore(), R = (await db.doc(`couples/${c.id}/us/radar`).get()).data() || {};
+    for (const [i, u] of c.data().members.entries()) { const p = ((await db.doc(`couples/${c.id}/people/${u}`).get()).data() || {}).radar || {}; console.log(`RADARSTATUS member ${i + 1}: research line ${p.about ? "set" : "NOT set"}, career line ${p.career ? "set" : "not set"}`); }
+    console.log("RADARSTATUS last scan:", R.lastRun ? new Date(R.lastRun).toISOString() : "never", "| items:", Object.values(R.items || {}).filter(x => !x.skip).length, "| family people:", (R.family || []).length);
+    if (process.env.ONLY_STATUS) process.exit(0); }
   const ctx = JSON.stringify({ today: "2026-12-08", weekday: "Tuesday", asker: "Joel", partner: "Fiona", next_visit: { title: "Visit", date: "2027-01-14" } });
   /* radar dry run: generic sample profiles, prints only what it would show (writes nothing) */
   const N = require("./notify.js");

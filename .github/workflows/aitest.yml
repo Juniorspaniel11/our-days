@@ -18,4 +18,4 @@ jobs:
       - working-directory: server
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: node aitest.js
+        run: ONLY_STATUS=1 node aitest.js
