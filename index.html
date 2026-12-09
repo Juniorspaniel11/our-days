@@ -1546,6 +1546,8 @@ body:has(#sheet:not([hidden])) .aifab,body:has(.yrov) .aifab,body:has(.winov) .a
 .mmo.on{background:#fff;color:#3b1f8c;transform:scale(1.03)}.mmo:disabled:not(.on){opacity:.45}
 .mmstate{font-size:12.5px;opacity:.85}.mmres{display:flex;flex-direction:column;gap:6px}.mmr{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.1)}.mmr.ok{background:rgba(109,255,182,.2)}
 .mmr small{display:block;font-size:11px;opacity:.75}.mmr span{font-size:13.5px;font-weight:700}.mmnext{font-size:12px;opacity:.8}
+.rdlanes{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 2px}.rdln{flex:0 0 auto;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;border-radius:99px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.rdln.on{background:#fff;color:#0d2a3a}
+.rdlk{font-size:11px!important;font-weight:800;letter-spacing:.03em;opacity:.8}.rdfam{display:flex;flex-direction:column;gap:8px}.rdfp{display:flex;flex-direction:column;padding:10px;border-radius:14px;border:1px solid var(--line)}.rdfp span{font-size:13px;color:var(--muted)}.rdfp .link{align-self:flex-start}.rdfadd{display:flex;flex-direction:column;gap:6px}
 .robtns{display:flex;gap:8px;flex-wrap:wrap}.robar .pv{background:linear-gradient(135deg,#e2557c,#7b5fcf)!important;color:#fff!important}
 .robar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--calm-soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600}
 .robar span{min-width:0}
@@ -4966,22 +4968,34 @@ function focusPill(){const z=focusNow();let p=el("frpill");const show=z&&z.inn(M
   const t=(z.phase==="break"?"☕ ":"⏱️ ")+mmss(z.left)+(z.inn(PARTNER)?" · with "+plainNm(PARTNER):"");if(p.textContent!==t)p.textContent=t}
 /* ---------- 📡 opportunity radar (filled by the server every week from Grants.gov, scored by our AI) ---------- */
 const RAD=()=>UD("radar");
-function radarItems(pid){const t=todayK(),I=RAD().items||{};return Object.entries(I).map(([id,x])=>({id,...x})).filter(x=>x.for===pid&&!x.skip&&!(x.hide||{})[ME]&&(!x.close||x.close>=t)).sort((a,b)=>(b.score||0)-(a.score||0)||(a.close||"9").localeCompare(b.close||"9"))}
-function radarSetup(){juSheet("📡 Set up your radar",()=>{const p=P(ME),ta=h("textarea",{class:"inp",maxlength:"300",style:"min-height:90px",placeholder:"One line about your research and what you're looking for. E.g. PhD in biomedical engineering, heart tissue models; looking for predoctoral fellowships and travel awards"});ta.value=(p.radar||{}).about||"";
+function radarItems(pid){const t=todayK(),I=RAD().items||{};return Object.entries(I).map(([id,x])=>({id,...x})).filter(x=>(x.for===pid||(x.for==="us"&&pid===ME))&&!x.skip&&(!ui.rdLane||ui.rdLane===(x.lane||"fund"))&&!(x.hide||{})[ME]&&(!x.close||x.close>=t)).sort((a,b)=>(b.score||0)-(a.score||0)||(a.close||"9").localeCompare(b.close||"9"))}
+const RLANES={fund:["💰","Funding"],job:["💼","Career"],challenge:["🏆","Challenges"],family:["👨‍👩‍👧","Family"]};
+function radarSetup(){juSheet("📡 Your life radar",()=>{const p=P(ME),R0=p.radar||{},ta=h("textarea",{class:"inp",maxlength:"300",style:"min-height:80px",placeholder:"Your field and work. E.g. PhD in biomedical engineering, heart tissue models; looking for predoctoral fellowships and travel awards"});ta.value=R0.about||"";
+  const ca=h("textarea",{class:"inp",maxlength:"200",style:"min-height:60px",placeholder:"Jobs you'd want, now or after the PhD. E.g. research scientist in cardiac biotech, summer internship, remote part time"});ca.value=R0.career||"";
+  const fam=(RAD().family||[]).slice(),famBox=h("div",{class:"rdfam"});
+  const paintFam=()=>{famBox.replaceChildren(...fam.map((f,ix)=>h("div",{class:"rdfp"},h("b",null,f.name),h("span",null,f.about),h("button",{type:"button",class:"link",onclick:()=>{fam.splice(ix,1);paintFam()}},"Remove"))),
+    fam.length<4?(()=>{const n=h("input",{type:"text",class:"inp",maxlength:"30",placeholder:"Name (e.g. my brother)"}),a=h("input",{type:"text",class:"inp",maxlength:"200",placeholder:"Skills and country. E.g. degree in IT, lives in Ghana, wants remote work"});
+      return h("div",{class:"rdfadd"},n,a,h("button",{type:"button",class:"btn gh",onclick:()=>{if(!n.value.trim()||a.value.trim().length<10){toast("Add a name and a line","The line helps it find the right jobs");return}if(!noSensitive(a.value))return;fam.push({name:n.value.trim(),about:a.value.trim()});paintFam()}},"+ Add person"))})():null)};paintFam();
   const papers=(p.papers||[]).map(x=>x.title).filter(Boolean).slice(0,6);
-  return [h("p",{class:"hint",style:"margin:0"},"Write this once. Every week the radar searches Grants.gov for you, and the AI keeps only real listings that fit."),ta,
+  return [h("p",{class:"hint",style:"margin:0"},"Write this once. Every week it searches real listings (Grants.gov, Himalayas remote jobs, Devpost challenges) and the AI keeps only what fits."),
+    h("small",{class:"lgq"},"💰 Your research"),ta,
     papers.length?h("button",{type:"button",class:"btn gh",onclick:()=>{ta.value="PhD student. My work: "+papers.join("; ")+". Looking for fellowships, dissertation grants and student awards."}},"✨ Fill it from my papers"):null,
-    h("button",{type:"button",class:"primary",onclick:()=>{const v=ta.value.trim();if(v.length<15){toast("A little more","One full line helps it find the right things");return}if(!noSensitive(v))return;p.radar={about:v,kw:[]};persist();saveUsDoc("radar",{request:Date.now()});closeSheet();toast("📡 Radar on","First results arrive in a few minutes")}},"Turn on my radar")]})}
+    h("small",{class:"lgq"},"💼 Career (optional)"),ca,
+    h("small",{class:"lgq"},"👨‍👩‍👧 People you're helping find work (shared, optional)"),famBox,
+    h("button",{type:"button",class:"primary",onclick:()=>{const v=ta.value.trim(),c=ca.value.trim();if(v.length<15){toast("A little more","One full line helps it find the right things");return}if(!noSensitive(v)||!noSensitive(c))return;
+      p.radar={about:v,career:c,kw:v===R0.about?(R0.kw||[]):[],jkw:v===R0.about&&c===(R0.career||"")?(R0.jkw||[]):[]};persist();saveUsDoc("radar",{family:fam,request:Date.now()});closeSheet();toast("📡 Radar on","First results arrive in a few minutes")}},"Save and scan")]})}
 function radarSection(pid){const mine=pid===ME,prof=(P(pid)||{}).radar||{},L=radarItems(pid),R=RAD(),scanning=R.request&&(!R.lastRun||R.request>R.lastRun);
-  if(!prof.about)return mine?h("button",{type:"button",class:"radar setup tap",onclick:radarSetup},h("div",{class:"rdsweep","aria-hidden":"true"}),h("div",{class:"rdtx"},h("small",null,"📡 Opportunity radar"),h("b",null,"Let AI find fellowships and grants for you"),h("span",null,"Write one line about your research, once. It searches every week ›"))):null;
+  if(!prof.about)return mine?h("button",{type:"button",class:"radar setup tap",onclick:radarSetup},h("div",{class:"rdsweep","aria-hidden":"true"}),h("div",{class:"rdtx"},h("small",null,"📡 Life radar"),h("b",null,"Let AI find opportunities for your whole life"),h("span",null,"Funding, jobs, challenges, and remote work for family. Set up once ›"))):null;
   const t=todayK();
   return h("section",{class:"radar"},h("div",{class:"rdsweep","aria-hidden":"true"}),
-    h("div",{class:"rdhead"},h("div",null,h("small",null,"📡 Opportunity radar"+(mine?"":" · "+plainNm(pid))),h("b",null,L.length?L.length+(L.length===1?" match":" matches")+" for "+(mine?"you":plainNm(pid)):scanning?"Scanning…":"Nothing new right now"),
-      h("span",null,R.lastRun?"Last scan "+ago(R.lastRun)+" · Grants.gov":"First scan in a few minutes")),
+    h("div",{class:"rdhead"},h("div",null,h("small",null,"📡 Life radar"+(mine?"":" · "+plainNm(pid))),h("b",null,L.length?L.length+(L.length===1?" match":" matches")+" for "+(mine?"you":plainNm(pid)):scanning?"Scanning…":"Nothing new right now"),
+      h("span",null,R.lastRun?"Last scan "+ago(R.lastRun):"First scan in a few minutes")),
       mine?h("button",{type:"button",class:"rdscan tap",disabled:!!scanning,onclick:()=>{saveUsDoc("radar",{request:Date.now()});toast("📡 Scanning","Results in a few minutes")}},scanning?"…":"Scan now"):null),
+    (()=>{const A=Object.values(R.items||{}).filter(x=>(x.for===pid||(x.for==="us"&&mine))&&!x.skip&&!(x.hide||{})[ME]),n=k=>A.filter(x=>(x.lane||"fund")===k).length;
+      return h("div",{class:"rdlanes"},h("button",{type:"button",class:"rdln tap"+(!ui.rdLane?" on":""),onclick:()=>{ui.rdLane="";render()}},"All"),Object.entries(RLANES).filter(([k])=>n(k)).map(([k,[e,l]])=>h("button",{type:"button",class:"rdln tap"+(ui.rdLane===k?" on":""),onclick:()=>{ui.rdLane=k;render()}},e+" "+l+" "+n(k))))})(),
     L.length?h("div",{class:"rdl"},L.slice(0,6).map(x=>{const d=x.close?daysBetween(t,x.close):null;
-      return h("div",{class:"rdi"},h("a",{class:"rdmain tap",href:x.url,target:"_blank",rel:"noopener"},h("span",{class:"rdsc"},"★".repeat(Math.max(1,Math.min(5,x.score||4)))),h("b",null,x.title),h("small",null,x.agency+(x.num?" · "+x.num:"")),x.why?h("em",null,x.why):null,
-          h("span",{class:"rdfoot"},h("i",{class:"rddl"+(d!=null&&d<=30?" soon":"")},x.close?(d<=0?"Due today":"Due "+shortDate(x.close)+" · "+(d<60?d+" days":ymLeft(t,x.close))):"Rolling / no deadline listed"),h("i",{class:"rdopen"},"Open ↗"))),
+      return h("div",{class:"rdi"},h("a",{class:"rdmain tap",href:x.url,target:"_blank",rel:"noopener"},h("span",{class:"rdsc"},"★".repeat(Math.max(1,Math.min(5,x.score||4)))),h("small",{class:"rdlk"},(RLANES[x.lane||"fund"]||RLANES.fund).join(" ")+(x.fam?" · for "+x.fam:x.for==="us"?" · for you both":"")+" · "+(x.src||"Grants.gov")),h("b",null,x.title),h("small",null,x.agency+(x.num?" · "+x.num:"")),x.why?h("em",null,x.why):null,
+          h("span",{class:"rdfoot"},h("i",{class:"rddl"+(d!=null&&d<=30?" soon":"")},x.close?(d<=0?"Due today":"Due "+shortDate(x.close)+" · "+(d<60?d+" days":ymLeft(t,x.close))):x.lane==="job"||x.lane==="family"?"Open now · apply soon":"See dates on the page"),h("i",{class:"rdopen"},"Open ↗"))),
         mine?h("div",{class:"rdact"},x.close?h("button",{type:"button",class:"tap",onclick:()=>{const p=P(ME);p.countdowns=p.countdowns||[];if(!p.countdowns.some(c=>c.rid===x.id)){p.countdowns.push({id:uid(),rid:x.id,by:ME,title:x.title.slice(0,60),date:x.close,time:"",kind:"deadline",color:"",checkpoints:[]});persist()}toast("⏳ Deadline saved","It's in Coming up")}},"⏳ Track deadline"):null,
           h("button",{type:"button",class:"tap",onclick:()=>saveUsDoc("radar",{items:{[x.id]:{hide:{[ME]:true}}}})},"✕ Not for me")):null)})):null,
     mine?h("button",{type:"button",class:"rdedit",onclick:radarSetup},"✏️ What the radar looks for"):null)}
@@ -6604,7 +6618,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-o";
+const APP_VERSION="2026-12-08-p";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});

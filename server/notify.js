@@ -413,35 +413,79 @@ async function grantsDesc(id) {
   try { const r = await fetch("https://api.grants.gov/v1/api/fetchOpportunity", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ opportunityId: Number(id) }) });
     const s = ((await r.json()).data || {}).synopsis || {}; return (String(s.synopsisDesc || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 500) + " | Eligibility: " + String(s.applicantEligibilityDesc || "").replace(/\s+/g, " ").slice(0, 200)); } catch (e) { return ""; }
 }
+/* ---------- life radar sources (free, keyless, verified in server/apitest.js) ---------- */
+const hid = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
+const clean = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+async function himalayas(q, worldwide) {
+  try { const r = await fetch("https://himalayas.app/jobs/api/search?q=" + encodeURIComponent(q) + (worldwide ? "&worldwide=true" : ""), { headers: { "user-agent": "our-days-radar" } });
+    const j = await r.json(); return (j.jobs || []).slice(0, 12).map(x => { const url = x.applicationLink || x.guid || ("https://himalayas.app/companies/" + x.companySlug + "/jobs");
+      return { id: "hm" + hid(url), title: String(x.title || "").slice(0, 120), agency: x.companyName || "", url, close: x.expiryDate ? new Date(x.expiryDate * (x.expiryDate < 1e12 ? 1000 : 1)).toISOString().slice(0, 10) : "",
+        desc: clean(x.excerpt).slice(0, 300) + " | Where: " + ((x.locationRestrictions || []).join(", ") || "anywhere") + (x.minSalary ? " | Pay: " + x.minSalary + "-" + (x.maxSalary || "") + " " + (x.currency || "") : ""), src: "Himalayas" }; }); } catch (e) { return []; }
+}
+async function devpost() {
+  const out = []; for (const pg of [1, 2, 3]) { try { const j = await (await fetch("https://devpost.com/api/hackathons?status[]=upcoming&status[]=open&page=" + pg, { headers: { "user-agent": "our-days-radar" } })).json();
+    for (const x of j.hackathons || []) out.push({ id: "dp" + x.id, title: String(x.title || "").slice(0, 120), agency: "Devpost · " + ((x.displayed_location || {}).location || ""), url: x.url, close: "",
+      desc: "Dates: " + (x.submission_period_dates || "") + " | Themes: " + (x.themes || []).map(t => t.name).join(", ") + " | Prize: " + clean(x.prize_amount) + " | " + (x.time_left_to_submission || ""), src: "Devpost", when: x.submission_period_dates || "" }); } catch (e) {} }
+  return out;
+}
+const LANES = { fund: "💰 Funding", job: "💼 Career", family: "👨‍👩‍👧 Family", challenge: "🏆 Challenge" };
+async function scoreKeep(tok, cid, lane, about, cand) {
+  if (!cand.length) return [];
+  const scored = await askAI(tok, cid, "radar", { lane, about, items: cand.map(c => ({ id: c.id, title: c.title, org: c.agency, deadline: c.close || "none listed", description: c.desc })) }, "Score these.");
+  return (Array.isArray(scored) ? scored : []).filter(s => s && +s.score >= 4).sort((a, b) => b.score - a.score).slice(0, lane === "fund" ? 6 : 4);
+}
 async function radarCouple(db, cid, members, people, now) {
   const ref = db.doc(`couples/${cid}/us/radar`), R = (await ref.get()).data() || {};
   const due = !R.lastRun || now - R.lastRun > 7 * 864e5 || (R.request && R.request > R.lastRun);
   if (!due) return;
   await ref.set({ lastRun: now }, { merge: true });
-  const today = new Date(now).toISOString().slice(0, 10), have = R.items || {};
+  const today = new Date(now).toISOString().slice(0, 10), have = R.items || {}, add = {}, fresh = {};
+  const take = (lane, forU, cand, keep, extra) => { for (const s of keep) { const c = cand.find(x => x.id === String(s.id)); if (!c) continue;
+      add[c.id] = Object.assign({ for: forU, lane, title: c.title, agency: c.agency, num: c.num || "", close: c.close || "", url: c.url, why: String(s.why || "").slice(0, 200), score: +s.score, at: now, src: c.src }, extra || {}); fresh[forU] = (fresh[forU] || 0) + 1; }
+    for (const c of cand) if (!add[c.id]) add[c.id] = { for: forU, skip: true, at: now }; };
+  let tok0 = null;
   for (const u of members) {
     const prof = (people[u] || {}).radar || {}; if (!prof.about) continue;
     try {
-      const tok = await idTokenFor(u);
-      let kw = Array.isArray(prof.kw) && prof.kw.length ? prof.kw : await askAI(tok, cid, "kw", { about: prof.about }, "Give me search phrases.");
+      const tok = await idTokenFor(u); tok0 = tok0 || tok;
+      /* funding: Grants.gov */
+      let kw = Array.isArray(prof.kw) && prof.kw.length ? prof.kw : await askAI(tok, cid, "kw", { lane: "fund", about: prof.about }, "Give me search phrases.");
       kw = (kw || []).map(String).slice(0, 6);
       if (!(prof.kw || []).length && kw.length) await db.doc(`couples/${cid}/people/${u}`).set({ radar: { kw } }, { merge: true });
       const seen = new Map();
-      for (const k of kw) for (const x of await grantsSearch(k)) { const close = gDate(x.closeDate); if (close && close < today) continue; if (!seen.has(x.id)) seen.set(x.id, { id: String(x.id), title: x.title, agency: x.agency, num: x.number, close, status: x.oppStatus }); }
-      const cand = [...seen.values()].filter(x => !have[x.id]).slice(0, 24);
-      if (!cand.length) continue;
-      for (const c of cand) c.desc = await grantsDesc(c.id);
-      const scored = await askAI(tok, cid, "radar", { about: prof.about, items: cand.map(c => ({ id: c.id, title: c.title, agency: c.agency, number: c.num, deadline: c.close || "none listed", description: c.desc })) }, "Score these for me.");
-      const keep = (Array.isArray(scored) ? scored : []).filter(s => s && +s.score >= 4).sort((a, b) => b.score - a.score).slice(0, 6);
-      const add = {};
-      for (const s of keep) { const c = cand.find(x => x.id === String(s.id)); if (!c) continue; add[c.id] = { for: u, title: c.title, agency: c.agency, num: c.num, close: c.close, url: "https://www.grants.gov/search-results-detail/" + c.id, why: String(s.why || "").slice(0, 200), score: +s.score, at: now, src: "Grants.gov" }; }
-      for (const c of cand) if (!add[c.id]) add[c.id] = { for: u, skip: true, at: now };
-      await ref.set({ items: add }, { merge: true });
-      const fresh = Object.values(add).filter(x => !x.skip).length;
-      if (fresh) await pushTo(db, u, { key: "radar:" + cid + ":" + today, title: "📡 " + fresh + (fresh === 1 ? " new opportunity" : " new opportunities") + " for you", body: Object.values(add).filter(x => !x.skip).map(x => x.title).slice(0, 2).join(" · ").slice(0, 140) });
-      console.log("radar", u.slice(0, 4), "candidates", cand.length, "kept", fresh);
+      for (const k of kw) for (const x of await grantsSearch(k)) { const close = gDate(x.closeDate); if (close && close < today) continue; if (!seen.has(String(x.id))) seen.set(String(x.id), { id: String(x.id), title: x.title, agency: x.agency, num: x.number, close, url: "https://www.grants.gov/search-results-detail/" + x.id, src: "Grants.gov" }); }
+      const fc = [...seen.values()].filter(x => !have[x.id]).slice(0, 20);
+      for (const c of fc) c.desc = await grantsDesc(c.id);
+      take("fund", u, fc, await scoreKeep(tok, cid, "fund", prof.about, fc));
+      /* career: remote and US jobs, internships, postdoc-adjacent roles */
+      const jobAbout = prof.about + (prof.career ? " | Career goals: " + prof.career : "");
+      let jk = Array.isArray(prof.jkw) && prof.jkw.length ? prof.jkw : await askAI(tok, cid, "kw", { lane: "job", about: jobAbout }, "Give me job search phrases.");
+      jk = (jk || []).map(String).slice(0, 4);
+      if (!(prof.jkw || []).length && jk.length) await db.doc(`couples/${cid}/people/${u}`).set({ radar: { jkw: jk } }, { merge: true });
+      const jm = new Map(); for (const k of jk) for (const x of await himalayas(k, false)) if (!have[x.id] && !add[x.id]) jm.set(x.id, x);
+      const jc = [...jm.values()].slice(0, 20);
+      take("job", u, jc, await scoreKeep(tok, cid, "job", jobAbout, jc));
     } catch (e) { console.warn("radar failed", e.message); }
   }
+  if (tok0) {
+    /* challenges: hackathons and competitions both of you could enter, scored against each of you */
+    try { const dc = (await devpost()).filter(x => !have[x.id] && !add[x.id]).slice(0, 24), best = {};
+      for (const u of members) { const prof = (people[u] || {}).radar || {}; if (!prof.about || !dc.length) continue;
+        for (const k of await scoreKeep(tok0, cid, "challenge", prof.about, dc)) { const b = best[k.id]; best[k.id] = b ? { ...k, score: Math.max(b.score, +k.score), why: b.why, u: "us" } : { ...k, u }; } }
+      const keep = Object.values(best).sort((a, b) => b.score - a.score).slice(0, 4);
+      for (const k of keep) take("challenge", k.u, dc, [k]);
+      for (const c of dc) if (!add[c.id]) add[c.id] = { for: "us", skip: true, at: now }; } catch (e) { console.warn("radar challenge", e.message); }
+    /* family: remote jobs open worldwide for the people you're helping */
+    for (const f of (R.family || []).slice(0, 4)) { if (!f || !f.about) continue;
+      try { const fk = ((await askAI(tok0, cid, "kw", { lane: "family", about: f.about }, "Give me job search phrases.")) || []).map(String).slice(0, 3);
+        const fm = new Map(); for (const k of fk) for (const x of await himalayas(k, true)) if (!have[x.id] && !add[x.id]) fm.set(x.id, x);
+        const fc = [...fm.values()].slice(0, 20); take("family", "us", fc, await scoreKeep(tok0, cid, "family", f.about, fc), { fam: String(f.name || "").slice(0, 30) }); } catch (e) { console.warn("radar family", e.message); } }
+  }
+  if (Object.keys(add).length) await ref.set({ items: add }, { merge: true });
+  for (const u of members) { const n = (fresh[u] || 0) + (fresh.us || 0); if (!n) continue;
+    const list = Object.values(add).filter(x => !x.skip && (x.for === u || x.for === "us"));
+    await pushTo(db, u, { key: "radar:" + cid + ":" + today, title: "📡 " + n + (n === 1 ? " new opportunity" : " new opportunities"), body: list.map(x => (LANES[x.lane] || "").split(" ")[0] + " " + x.title).slice(0, 2).join(" · "), url: APP_URL + "#projects" }).catch(() => {}); }
+  console.log("radar kept", JSON.stringify(fresh));
 }
 
 async function main() {
@@ -527,5 +571,5 @@ async function runOnce(db, pushOn) {
   console.log("done, notifications sent:", sent);
 }
 
-module.exports = { radarCouple, grantsSearch, gDate, backupCouple, allDocs, healthCheck, socialEvents, cycleEvents, deadlineHeadsUps, cycCalc, cyclePubFor, dueNotifications, fetchCalendar, wallToMs, parts };
+module.exports = { radarCouple, grantsSearch, gDate, himalayas, devpost, backupCouple, allDocs, healthCheck, socialEvents, cycleEvents, deadlineHeadsUps, cycCalc, cyclePubFor, dueNotifications, fetchCalendar, wallToMs, parts };
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
