@@ -50,6 +50,10 @@ const MODES = {
   data: "MODE: Our data. Answer questions about their own app data precisely. Do the arithmetic carefully and show the numbers you used. If the data doesn't contain the answer, say so.",
   research: "MODE: Research mentor. Be a rigorous but kind PhD mentor. Challenge arguments, find weak assumptions, ask mock defense questions one at a time, or explain one partner's field to the other in plain words. Do not cite specific papers.",
   surprise: "MODE: Surprise me. Give exactly ONE fresh, specific idea (a date for a call or a visit, a small challenge, a 'date your mind' topic, or a sweet gesture), with 2 or 3 short steps. Make it fit the app data and today.",
+  year: `MODE: Our year. Write this couple's year as a short, warm, specific story from the APP DATA only. Never invent events, places, numbers or quotes; if data is thin, keep it short and look forward instead.
+Reply with ONLY a JSON object, no other text:
+{"title":"a short title for their year","chapters":[{"e":"one emoji","h":"a 2 to 5 word heading","t":"2 or 3 sentences, second person plural (you two)"}],"closing":"one line looking ahead to next year"}
+Use 4 to 7 chapters, in time order where possible. Mention real things from the data by name (books, wins, visits, prayers answered, moments). Warm, not cheesy. No hyphens used as dashes.`,
   say: `MODE: Just say it. Turn the person's sentence into ONE app action. Reply with ONLY a JSON object, no other text.
 Types and fields:
 {"type":"task","title":"...","date":"YYYY-MM-DD"}            (a to-do; date defaults to today)
@@ -76,13 +80,13 @@ function textOf(r) {
   if (t && typeof t === "object") t = JSON.stringify(t);
   return String(t || "").replace(/^```(?:json)?\s*|\s*```$/g, "").trim();
 }
-async function run(env, messages, maxTokens, only) {
+async function run(env, messages, maxTokens, only, longer) {
   const errs = [];
   for (const model of only ? [only] : MODELS) {
     try {
       const t0 = Date.now(), last = model === (only || MODELS[MODELS.length - 1]);
       /* a model that thinks too long gives way to the next one, so nobody waits a minute */
-      const r = await Promise.race([env.AI.run(model, { messages, max_tokens: maxTokens, temperature: 0.6 }), new Promise((_, rej) => setTimeout(() => rej(new Error("took too long")), last ? 25000 : 12000))]);
+      const r = await Promise.race([env.AI.run(model, { messages, max_tokens: maxTokens, temperature: 0.6 }), new Promise((_, rej) => setTimeout(() => rej(new Error("took too long")), longer ? 40000 : last ? 25000 : 12000))]);
       const t = textOf(r);
       if (t) return { text: t, model, ms: Date.now() - t0 };
       errs.push(model + ": empty " + JSON.stringify(r).slice(0, 200));
@@ -110,10 +114,10 @@ export default {
     if (n > DAILY_PER_PERSON) return json({ error: "That's a lot of questions today. Try again tomorrow." }, 429, cors);
     counts.set(ck, n);
     const mode = MODES[body.mode] ? body.mode : "us";
-    const sys = BASE + "\n\n" + MODES[mode] + "\n\nAPP DATA (JSON):\n" + String(body.context || "{}").slice(0, 14000);
+    const sys = BASE + "\n\n" + MODES[mode] + "\n\nAPP DATA (JSON):\n" + String(body.context || "{}").slice(0, mode === "year" ? 20000 : 14000);
     try {
       const only = body.model && /^@cf\/[\w.\/-]+$/.test(body.model) ? body.model : null;
-      const out = await run(env, [{ role: "system", content: sys }, ...cleanMsgs(body.messages)], mode === "say" ? 600 : 1200, only);
+      const out = await run(env, [{ role: "system", content: sys }, ...cleanMsgs(body.messages)], mode === "say" ? 600 : mode === "year" ? 2400 : 1200, only, mode === "year");
       return json({ text: out.text, model: out.model, ms: out.ms }, 200, cors);
     } catch (e) {
       console.log("AI failed", JSON.stringify(e.errs || String(e)));

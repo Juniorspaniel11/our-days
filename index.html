@@ -1274,6 +1274,7 @@ html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .yrx{position:absolute;top:calc(4px + env(safe-area-inset-top));right:10px;border:0;background:rgba(255,255,255,.18);color:#fff;width:38px;height:38px;border-radius:50%;font-size:16px;cursor:pointer}
 .yrbody{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:420px;animation:popIn .45s cubic-bezier(.2,.9,.3,1.3)}.yre{filter:drop-shadow(0 10px 20px rgba(0,0,0,.3))}
 .yrk{font-size:13px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;opacity:.85}.yrbody h2{margin:0;font-size:44px;line-height:1.05;font-weight:900;letter-spacing:-.03em}.yrbody p{margin:0;font-size:17px;opacity:.95;line-height:1.4}.yrx2{font-size:15px!important;padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.18)}
+.yrai{margin-top:14px;background:#fff!important;color:#7a2d6b!important}.yrre{margin-top:8px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}
 .yrbody ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}.yrbody li{padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.16);font-weight:700}
 .ledger{padding:14px;border-radius:24px;border:1px solid rgba(47,184,154,.45);background:linear-gradient(180deg,rgba(47,184,154,.12),transparent 70%)}.ledger .sechead{align-items:center}.lgpriv{font-size:12px;font-weight:800;color:var(--muted)}
 .lgq{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:12px 0 6px}
@@ -4401,23 +4402,42 @@ function yearStats(Y){const inY=k=>k&&k.slice(0,4)===String(Y),t=todayK(),end=t.
   const C=US.main.counts||{},pins=pinsAll(),bk=ents(UD("bucket").items).filter(x=>x.done&&x.doneAt&&inY(msKey(x.doneAt)));
   const mom=storyAll().filter(x=>inY(x.date)&&!x.auto);
   return {Y,dTog,visits,W,ch,books,pr,lt,C,pins,bk,mom,words:ents(UD("dict").words).length,songs:ents(UD("songs").songs).length}}
+/* the AI writes the year as chapters, from real app data only; saved in us/year so both see the same story */
+function yearFacts(Y){const s=yearStats(Y),inY=k=>k&&k.slice(0,4)===String(Y),o=PARTNER;
+  return JSON.stringify({year:Y,today:todayK(),couple:[plainNm(ME),plainNm(o)],together_since:US.main.since||null,days_together_this_year:s.dTog,
+    visits:s.visits.map(v=>({title:v.title,date:v.date})),wins:s.W.map(w=>({who:plainNm(w.from),what:winK(w.k)[2],note:w.t||undefined,date:msKey(w.at)})),
+    bible:{chapters_read:{[plainNm(ME)]:s.ch[ME]||0,[plainNm(o)]:s.ch[o]||0},books_finished:s.books.map(b=>b.name)},prayers_answered:s.pr.map(x=>x.text),
+    letters_written:s.lt.length,hearts_sent:(s.C||{}).hearts||0,times_held_hands:(s.C||{}).holds||0,focus_minutes_together:(s.C||{}).focusMin||0,
+    places:pinsAll().map(p=>p.name+" ("+(PINK[p.kind]||PINK.spot)[1]+")"),our_story:storyAll().filter(x=>inY(x.date)).slice(0,30).map(x=>({date:x.date,what:x.t,note:x.note||undefined})),
+    songs:ents(UD("songs").songs).map(x=>x.t),words:ents(UD("dict").words).map(x=>x.w),discoveries:labDiscoveries().map(d=>d[1]+": "+d[2])},(k,v)=>v===undefined||(Array.isArray(v)&&!v.length)?undefined:v)}
+async function yearWrite(Y,btn){if(!AI_URL)return toast("The assistant isn't connected yet","");if(btn){btn.disabled=true;btn.textContent="✨ Writing your story…"}
+  try{const tok=await firebase.auth().currentUser.getIdToken(),r=await fetch(AI_URL+"/ask",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tok},body:JSON.stringify({cid:CID,mode:"year",context:yearFacts(Y),messages:[{role:"user",content:"Write our "+Y+"."}]})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||"busy");const st=JSON.parse((j.text.match(/\{[\s\S]*\}/)||[""])[0]);if(!st.chapters||!st.chapters.length)throw new Error("empty");
+    const rec={title:String(st.title||"").slice(0,80),chapters:st.chapters.slice(0,8).map(c=>({e:String(c.e||"✨").slice(0,4),h:String(c.h||"").slice(0,60),t:String(c.t||"").slice(0,400)})),closing:String(st.closing||"").slice(0,200),at:Date.now(),by:ME};
+    saveUsDoc("year",{[Y]:rec});US.year=Object.assign({},US.year,{[Y]:rec});toast("✨ Your "+Y+" story is ready","");const old=document.querySelector(".yrov");if(old)old.remove();yearReview(Y)}
+  catch(e){toast("Couldn't write it right now","Try again in a minute");if(btn){btn.disabled=false;btn.textContent="✨ Try again"}}}
 function yearReview(Y){const s=yearStats(Y),o=PARTNER,on=plainNm(o),me0=plainNm(ME),n=x=>Number(x||0).toLocaleString();
   const S0=[];const add=(bg,e,k,big,sub,extra)=>S0.push({bg,e,k,big,sub,extra});
-  add("linear-gradient(160deg,#2a1450,#7a2d6b 55%,#ff6f91)","✨","Our "+Y,me0+" & "+on,"The year we built together. Tap to begin.");
-  if(s.dTog)add("linear-gradient(160deg,#ff4f8b,#ff8a5c)","💞","Together",n(s.dTog)+" days","of loving each other in "+Y+(s.visits.length?", and "+s.visits.length+(s.visits.length===1?" visit":" visits")+" in person":""));
-  if(s.W.length){const a=s.W.filter(w=>w.from===ME).length,b=s.W.length-a,top={};s.W.forEach(w=>{top[w.k]=(top[w.k]||0)+1});const tk=Object.entries(top).sort((x,y)=>y[1]-x[1])[0];
+  const AIS=(US.year||{})[Y],GR=["linear-gradient(160deg,#ff4f8b,#ff8a5c)","linear-gradient(160deg,#1d3b8f,#4f6cf0 60%,#8fb3ff)","linear-gradient(160deg,#0f6b5c,#1fae7a 60%,#7ce0b5)","linear-gradient(160deg,#7b1d4f,#e0306f 60%,#ff9cb9)","linear-gradient(160deg,#3a2a7a,#8f6bff)","linear-gradient(160deg,#ff8a3d,#ff4f9a)","linear-gradient(160deg,#5b3b0f,#c99a12)","linear-gradient(160deg,#2a6f97,#4fa3a5)"];
+  add("linear-gradient(160deg,#2a1450,#7a2d6b 55%,#ff6f91)","✨","Our "+Y,AIS&&AIS.title?AIS.title:me0+" & "+on,AIS?me0+" & "+on+" · tap to begin":"The year we built together. Tap to begin.");
+  if(AIS&&AIS.chapters){AIS.chapters.forEach((c,i)=>add(GR[i%GR.length],c.e||"✨","Chapter "+(i+1),c.h,c.t))}
+  if(!(AIS&&AIS.chapters)&&(s.dTog))add("linear-gradient(160deg,#ff4f8b,#ff8a5c)","💞","Together",n(s.dTog)+" days","of loving each other in "+Y+(s.visits.length?", and "+s.visits.length+(s.visits.length===1?" visit":" visits")+" in person":""));
+  if(!(AIS&&AIS.chapters)&&s.W.length){const a=s.W.filter(w=>w.from===ME).length,b=s.W.length-a,top={};s.W.forEach(w=>{top[w.k]=(top[w.k]||0)+1});const tk=Object.entries(top).sort((x,y)=>y[1]-x[1])[0];
     add("linear-gradient(160deg,#ff8a3d,#ff4f9a)","🎉","Wins",n(s.W.length)+" wins",me0+" "+a+" · "+on+" "+b,"Most common: "+winK(tk[0])[1]+" "+winK(tk[0])[2])}
-  const chT=(s.ch[ME]||0)+(s.ch[o]||0);if(chT||s.books.length||s.pr.length)add("linear-gradient(160deg,#1d3b8f,#4f6cf0 60%,#8fb3ff)","🙏","Faith",chT?n(chT)+" chapters":n(s.pr.length)+" answered",[chT?me0+" "+(s.ch[ME]||0)+" · "+on+" "+(s.ch[o]||0):null,s.books.length?s.books.length+(s.books.length===1?" book":" books")+" finished: "+s.books.map(b=>b.name).join(", "):null,s.pr.length?s.pr.length+" answered "+(s.pr.length===1?"prayer":"prayers")+" 🙌":null].filter(Boolean).join(" · "));
-  if(s.lt.length||s.C.hearts||s.C.holds)add("linear-gradient(160deg,#7b1d4f,#e0306f 60%,#ff9cb9)","💌","Love, sent",s.lt.length?n(s.lt.length)+" letters":n(s.C.hearts)+" hearts",[s.C.hearts?n(s.C.hearts)+" thinking-of-you hearts":null,s.C.holds?n(s.C.holds)+" times you held hands across the miles":null,s.C.focusMin?n(s.C.focusMin)+" minutes focusing side by side":null].filter(Boolean).join(" · ")||"Every one of them counted.");
-  if(s.pins.length||s.bk.length)add("linear-gradient(160deg,#0f6b5c,#1fae7a 60%,#7ce0b5)","🗺️","Places and dreams",s.pins.length?n(s.pins.length)+" places pinned":n(s.bk.length)+" dreams ticked off",[s.pins.filter(p=>p.kind==="been").length?s.pins.filter(p=>p.kind==="been").length+" been together":null,s.pins.filter(p=>p.kind==="dream").length?s.pins.filter(p=>p.kind==="dream").length+" dream trips":null,s.bk.length?s.bk.length+" bucket list wins":null].filter(Boolean).join(" · "));
-  if(s.mom.length)add("linear-gradient(160deg,#3a2a7a,#8f6bff)","📖","Moments we saved",n(s.mom.length)+" moments","",s.mom.slice(0,5).map(x=>x.e+" "+x.t));
-  if(s.words)add("linear-gradient(160deg,#5b3b0f,#c99a12)","📕","Our own language",n(s.words)+" words","only the two of us understand");
-  add("linear-gradient(160deg,#120a30,#3b1d6e 50%,#ff6f91)","🥂","Here's to "+(Y+1),"Same team.","Thank you for "+Y+", "+on+". Let's build "+(Y+1)+" together.");
+  const chT=(s.ch[ME]||0)+(s.ch[o]||0);if(!(AIS&&AIS.chapters)&&(chT||s.books.length||s.pr.length))add("linear-gradient(160deg,#1d3b8f,#4f6cf0 60%,#8fb3ff)","🙏","Faith",chT?n(chT)+" chapters":n(s.pr.length)+" answered",[chT?me0+" "+(s.ch[ME]||0)+" · "+on+" "+(s.ch[o]||0):null,s.books.length?s.books.length+(s.books.length===1?" book":" books")+" finished: "+s.books.map(b=>b.name).join(", "):null,s.pr.length?s.pr.length+" answered "+(s.pr.length===1?"prayer":"prayers")+" 🙌":null].filter(Boolean).join(" · "));
+  if(!(AIS&&AIS.chapters)&&(s.lt.length||s.C.hearts||s.C.holds))add("linear-gradient(160deg,#7b1d4f,#e0306f 60%,#ff9cb9)","💌","Love, sent",s.lt.length?n(s.lt.length)+" letters":n(s.C.hearts)+" hearts",[s.C.hearts?n(s.C.hearts)+" thinking-of-you hearts":null,s.C.holds?n(s.C.holds)+" times you held hands across the miles":null,s.C.focusMin?n(s.C.focusMin)+" minutes focusing side by side":null].filter(Boolean).join(" · ")||"Every one of them counted.");
+  if(!(AIS&&AIS.chapters)&&(s.pins.length||s.bk.length))add("linear-gradient(160deg,#0f6b5c,#1fae7a 60%,#7ce0b5)","🗺️","Places and dreams",s.pins.length?n(s.pins.length)+" places pinned":n(s.bk.length)+" dreams ticked off",[s.pins.filter(p=>p.kind==="been").length?s.pins.filter(p=>p.kind==="been").length+" been together":null,s.pins.filter(p=>p.kind==="dream").length?s.pins.filter(p=>p.kind==="dream").length+" dream trips":null,s.bk.length?s.bk.length+" bucket list wins":null].filter(Boolean).join(" · "));
+  if(!(AIS&&AIS.chapters)&&(s.mom.length))add("linear-gradient(160deg,#3a2a7a,#8f6bff)","📖","Moments we saved",n(s.mom.length)+" moments","",s.mom.slice(0,5).map(x=>x.e+" "+x.t));
+  if(!(AIS&&AIS.chapters)&&(s.words))add("linear-gradient(160deg,#5b3b0f,#c99a12)","📕","Our own language",n(s.words)+" words","only the two of us understand");
+  if(AIS&&AIS.chapters)add("linear-gradient(160deg,#120a30,#3b1d6e 50%,#ff6f91)","📊",Y+" in numbers",(s.dTog||0).toLocaleString()+" days",[s.W.length?s.W.length+" wins":null,((s.ch[ME]||0)+(s.ch[o]||0))?((s.ch[ME]||0)+(s.ch[o]||0))+" chapters":null,s.books.length?s.books.length+" books":null,s.pr.length?s.pr.length+" answered prayers":null,(s.C||{}).holds?(s.C||{}).holds+" hand holds":null].filter(Boolean).join(" · ")||"and counting");
+  add("linear-gradient(160deg,#120a30,#3b1d6e 50%,#ff6f91)","🥂","Here's to "+(Y+1),"Same team.",AIS&&AIS.closing?AIS.closing:("Thank you for "+Y+", "+on+". Let's build "+(Y+1)+" together."));
   let i=0;const bars=h("div",{class:"yrbars"},S0.map(()=>h("i",null,h("b"))));
   const body=h("div",{class:"yrbody"}),ov=h("div",{class:"yrov",role:"dialog","aria-label":"Our "+Y},bars,h("button",{type:"button",class:"yrx","aria-label":"Close",onclick:()=>ov.remove()},"✕"),body);
   const show=()=>{const x=S0[i];ov.style.background=x.bg;bars.querySelectorAll("i").forEach((b,j)=>b.className=j<i?"done":j===i?"on":"");
     body.innerHTML="";[h("div",{class:"yre"},emo(x.e,96,true)),h("small",{class:"yrk"},x.k),h("h2",null,x.big),x.sub?h("p",null,x.sub):null,x.extra?(Array.isArray(x.extra)?h("ul",null,x.extra.map(t=>h("li",null,t))):h("p",{class:"yrx2"},x.extra)):null,
-      i===S0.length-1?h("button",{type:"button",class:"primary",style:"margin-top:18px;background:#fff!important;color:#c2387a!important",onclick:()=>{ov.remove();fireworks()}},"🥂 Cheers to us"):null].filter(Boolean).forEach(n=>body.append(n));
+      i===S0.length-1?h("button",{type:"button",class:"primary",style:"margin-top:18px;background:#fff!important;color:#c2387a!important",onclick:()=>{ov.remove();fireworks()}},"🥂 Cheers to us"):null,
+      i===0&&!AIS?h("button",{type:"button",class:"primary yrai",onclick:ev=>{ev.stopPropagation();yearWrite(Y,ev.currentTarget)}},"✨ Let AI write our story"):null,
+      i===S0.length-1&&AIS?h("button",{type:"button",class:"yrre",onclick:ev=>{ev.stopPropagation();yearWrite(Y,ev.currentTarget)}},"✨ Write it again"):null].filter(Boolean).forEach(n=>body.append(n));
     if(i===S0.length-1)setTimeout(fireworks,300)};
   ov.addEventListener("click",e=>{if(e.target.closest("button"))return;const r=ov.getBoundingClientRect();if(e.clientX<r.width*.3){if(i>0)i--}else if(i<S0.length-1)i++;show()});
   document.body.appendChild(ov);show()}
@@ -4929,7 +4949,7 @@ function watchUs(){
   const col=n=>DB.collection("couples/"+CID+"/"+n);
   const list=(n,lim,key)=>unsubs.push(col(n).orderBy("at","desc").limit(lim).onSnapshot(q=>{US[key]=q.docs.map(d=>({id:d.id,...d.data()})).filter(d=>!(d.sendAt&&d.sendAt>Date.now()&&d.from!==ME));usRefresh()},e=>console.warn(e)));
   unsubs.push(usRef().onSnapshot(sn=>{US.main=sn.exists?sn.data():{};usRefresh()},e=>console.warn(e)));
-  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map","story","bucket","dict","songs","repair","decisions","aichat","watch","opps","ideas","lab","focuslog"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map")mapPaint();if((n==="map"||n==="decisions")&&S.tab==="home"&&el("sheet").hidden)softRender();if(n==="aichat"&&aiShared&&!el("sheet").hidden&&sheetFn)refreshSheet();usRefresh()},e=>console.warn(e))));
+  ["home","prayer","visits","books","checkin","evening","duel","money","wish","bible","projects","map","story","bucket","dict","songs","repair","decisions","aichat","watch","opps","ideas","lab","focuslog","year"].forEach(n=>unsubs.push(DB.doc("couples/"+CID+"/us/"+n).onSnapshot(sn=>{US[n]=sn.exists?sn.data():{};if(n==="map")mapPaint();if((n==="map"||n==="decisions")&&S.tab==="home"&&el("sheet").hidden)softRender();if(n==="aichat"&&aiShared&&!el("sheet").hidden&&sheetFn)refreshSheet();usRefresh()},e=>console.warn(e))));
   list("moments",30,"moments");list("letters",200,"letters");list("jar",500,"jar");list("nudges",20,"nudges");
   watchLive();watchPriv();
 }
@@ -6447,7 +6467,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-l";
+const APP_VERSION="2026-12-08-m";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
