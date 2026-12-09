@@ -4433,7 +4433,7 @@ function noteLaterSheet(){let when="now";const o=PARTNER,on=plainNm(o);juSheet("
     mine.length?h("div",{class:"rrpast"},h("small",{class:"lgq"},"Scheduled"),mine.map(n=>h("div",{class:"rragree"},h("small",null,new Date(n.sendAt).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})),h("span",null,n.body),
       h("button",{type:"button",class:"bkx",onclick:()=>{DB.doc("couples/"+CID+"/nudges/"+n.id).delete().catch(syncErr);toast("Cancelled","")}},"×")))):null]})}
 /* ===================== ✨ Ask Our Days: the AI assistant (talks to our private Cloudflare gateway) ===================== */
-let AI_URL="";/* set after the gateway is deployed */
+let AI_URL="https://our-days-ai.joel-fiona.workers.dev";/* our private gateway (ai/ in the repo, deployed by .github/workflows/deploy-ai.yml) */
 const AIMODES=[["us","💞","Us"],["say","⚡","Just say it"],["data","🗂️","Our data"],["research","🎓","Research"],["surprise","🎲","Surprise me"]];
 let aiMode="us",aiShared=false,aiBusy=false;
 const aiPriv=()=>lsGet("od-ai-"+ME,[]),aiPrivSet=a=>lsSet("od-ai-"+ME,a.slice(-30));
@@ -6043,7 +6043,7 @@ setInterval(()=>{if(!S.viewAs)return;const a=document.activeElement;if(!el("shee
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.viewAs)softRender()});
 
 /* ---------- updates: reload when a newer version is published ---------- */
-const APP_VERSION="2026-12-08-e";
+const APP_VERSION="2026-12-08-f";
 async function checkUpdate(){try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VERSION){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}try{if(sessionStorage.getItem("odReload")===v)return;sessionStorage.setItem("odReload",v)}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
