@@ -4305,7 +4305,7 @@ let ML=null,MLEL=null,MLLOAD=null,mlMarkers=[],mlStyleKey="";
 function loadMapLibre(){if(window.maplibregl)return Promise.resolve();if(MLLOAD)return MLLOAD;
   document.head.appendChild(h("link",{rel:"stylesheet",href:"vendor/maplibre-5.24.1/maplibre-gl.css"}));
   return MLLOAD=new Promise((res,rej)=>{const s=h("script",{src:"vendor/maplibre-5.24.1/maplibre-gl.js"});s.onload=res;s.onerror=()=>{MLLOAD=null;rej(new Error("map"))};document.head.appendChild(s)})}
-const mlStyle=()=>"https://tiles.openfreemap.org/styles/"+(darkNow()?"dark":"liberty");
+const mlStyle=()=>"https://tiles.openfreemap.org/styles/liberty";/* the realistic style in both themes; the dark one has no 3D buildings */
 function gcLine(a,b,n=64){const r=x=>x*Math.PI/180,d=x=>x*180/Math.PI,[l1,p1,l2,p2]=[r(a.lng),r(a.lat),r(b.lng),r(b.lat)];
   const D=2*Math.asin(Math.sqrt(Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin((l2-l1)/2)**2))||1e-9,out=[];
   for(let i=0;i<=n;i++){const f=i/n,A=Math.sin((1-f)*D)/Math.sin(D),B=Math.sin(f*D)/Math.sin(D),x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);
