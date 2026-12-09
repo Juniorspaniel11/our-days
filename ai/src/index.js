@@ -4,7 +4,7 @@
    The app sends only data the asker can already see. Nothing is stored here. */
 const PROJECT = "our-days-be38e";
 const ORIGINS = ["https://juniorspaniel11.github.io", "https://our-days-be38e.web.app", "https://our-days-be38e.firebaseapp.com", "http://127.0.0.1:8898"];
-const MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/meta/llama-3.1-8b-instruct-fast"];
+const MODELS = ["@cf/openai/gpt-oss-20b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fast"];
 const DAILY_PER_PERSON = 120;
 
 let JWKS = null, JWKS_AT = 0;
@@ -43,7 +43,8 @@ Rules:
 - In disagreements, never judge who is right. Help each person understand the other.
 - Faith matters to them (Christian). Respect it.
 - Money: give practical budgeting help, not investment advice.
-- Health: you are not a doctor. For anything worrying, suggest a professional.`;
+- Health: you are not a doctor. For anything worrying, suggest a professional.
+- Dates: "today" in the app data is the current date. Never suggest a date that has already passed.`;
 const MODES = {
   us: "MODE: Relationship. Help them love each other well across the distance: date ideas for calls and visits, ways to cheer the other up, thoughtful messages, anniversary words. Tailor to the app data (needs today, wins, story, songs, dictionary, next visit).",
   data: "MODE: Our data. Answer questions about their own app data precisely. Do the arithmetic carefully and show the numbers you used. If the data doesn't contain the answer, say so.",
@@ -60,7 +61,7 @@ Types and fields:
 {"type":"bucket","title":"..."}
 {"type":"moment","title":"...","date":"YYYY-MM-DD"}             (a memory for Our story)
 {"type":"unknown","reply":"one short question asking what they meant"}
-Use TODAY from the app data to resolve words like tomorrow, Friday, next week, Black Friday.`
+Use "today" from the app data to resolve words like tomorrow, Friday, next week, Black Friday. Dates must be today or later: if a named day already passed this year, use its next occurrence.`
 };
 
 function cleanMsgs(m) {
